@@ -960,6 +960,334 @@ html {
 }
 
 /* ==========================================================================
+   4. EVENTS SECTION ("EXPLORE THE BATTLEGROUND") & MODAL
+   ========================================================================== */
+
+.rf-events {
+  position: relative;
+  padding: 5rem 0;
+  background-color: var(--rf-bg-primary);
+  border-top: 1px solid var(--rf-border-glass);
+  background-image:
+    radial-gradient(circle at 15% 20%, rgba(255, 94, 26, 0.1), transparent 40%),
+    radial-gradient(circle at 90% 80%, rgba(255, 94, 26, 0.08), transparent 42%);
+}
+
+.rf-events-header {
+  max-width: 42rem;
+}
+
+/* Toolbar: Filter Pills & Search */
+.rf-events-toolbar {
+  padding: 1.15rem;
+  border-radius: var(--rf-radius-lg);
+  border-color: rgba(255, 94, 26, 0.22);
+}
+
+.rf-filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.rf-filter-btn {
+  padding: 0.5rem 0.95rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--rf-text-secondary);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--rf-border-glass);
+  border-radius: 999px;
+  transition: transform var(--rf-transition), background-color var(--rf-transition),
+    border-color var(--rf-transition), color var(--rf-transition), box-shadow var(--rf-transition);
+}
+
+.rf-filter-btn:hover,
+.rf-filter-btn:focus-visible {
+  color: var(--rf-text-primary);
+  border-color: var(--rf-border-accent);
+  background: rgba(255, 94, 26, 0.12);
+  transform: translateY(-1px);
+}
+
+.rf-filter-btn.active {
+  color: var(--rf-text-primary);
+  background: var(--rf-accent);
+  border-color: var(--rf-accent);
+  box-shadow: 0 6px 18px var(--rf-accent-glow);
+}
+
+/* Search Box */
+.rf-search-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.rf-search-icon {
+  position: absolute;
+  left: 0.95rem;
+  color: var(--rf-accent);
+  pointer-events: none;
+  font-size: 0.9rem;
+}
+
+.rf-search-input {
+  padding: 0.62rem 2.4rem 0.62rem 2.5rem;
+  font-size: 0.9rem;
+  color: var(--rf-text-primary);
+  background: rgba(14, 16, 21, 0.85);
+  border: 1px solid var(--rf-border-glass);
+  border-radius: var(--rf-radius-md);
+  transition: border-color var(--rf-transition), box-shadow var(--rf-transition), background-color var(--rf-transition);
+}
+
+.rf-search-input::placeholder {
+  color: var(--rf-text-muted);
+}
+
+.rf-search-input:focus {
+  color: var(--rf-text-primary);
+  background: rgba(14, 16, 21, 0.95);
+  border-color: var(--rf-accent);
+  box-shadow: 0 0 0 0.2rem var(--rf-accent-glow);
+}
+
+.rf-search-clear {
+  position: absolute;
+  right: 0.65rem;
+  border: none;
+  background: transparent;
+  color: var(--rf-text-muted);
+  padding: 0.25rem 0.4rem;
+  cursor: pointer;
+  transition: color var(--rf-transition);
+}
+
+.rf-search-clear:hover {
+  color: var(--rf-text-primary);
+}
+
+.rf-toolbar-meta {
+  border-top: 1px solid var(--rf-border-glass);
+}
+
+.rf-events-count {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--rf-text-muted);
+}
+
+/* Event Cards */
+.rf-event-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--rf-radius-lg);
+  overflow: hidden;
+  border: 1px solid rgba(255, 94, 26, 0.22);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.38);
+  transition: transform var(--rf-transition), border-color var(--rf-transition), box-shadow var(--rf-transition);
+}
+
+.rf-event-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--rf-accent);
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.52), 0 0 28px rgba(255, 94, 26, 0.22);
+}
+
+.rf-event-media {
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid var(--rf-border-glass);
+}
+
+.rf-event-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.rf-event-card:hover .rf-event-svg {
+  transform: scale(1.04);
+}
+
+.rf-event-badge {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3rem 0.72rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--rf-text-primary);
+  background: rgba(255, 94, 26, 0.2);
+  border: 1px solid var(--rf-border-accent);
+  backdrop-filter: blur(8px);
+}
+
+.rf-event-media .rf-event-badge {
+  position: absolute;
+  top: 0.85rem;
+  left: 0.85rem;
+  z-index: 2;
+}
+
+.rf-event-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  padding: 1.35rem;
+}
+
+.rf-event-title {
+  font-family: var(--rf-font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--rf-text-primary);
+  margin-bottom: 0.65rem;
+}
+
+.rf-event-desc {
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: var(--rf-text-secondary);
+  margin-bottom: 1.35rem;
+}
+
+.rf-event-footer {
+  margin-top: auto;
+}
+
+.rf-btn-details {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.7rem 1.15rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--rf-text-primary);
+  background: rgba(255, 94, 26, 0.14);
+  border: 1px solid var(--rf-border-accent);
+  border-radius: var(--rf-radius-md);
+  transition: background-color var(--rf-transition), border-color var(--rf-transition),
+    transform var(--rf-transition), box-shadow var(--rf-transition);
+}
+
+.rf-btn-details:hover,
+.rf-btn-details:focus-visible {
+  color: var(--rf-text-primary);
+  background: var(--rf-accent);
+  border-color: var(--rf-accent);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px var(--rf-accent-glow);
+}
+
+/* Empty State */
+.rf-events-empty {
+  border-radius: var(--rf-radius-lg);
+  border-color: rgba(255, 94, 26, 0.25);
+}
+
+.rf-empty-icon {
+  font-size: 2rem;
+  color: var(--rf-accent);
+}
+
+.rf-empty-title {
+  font-family: var(--rf-font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--rf-text-primary);
+}
+
+.rf-empty-desc {
+  font-size: 0.94rem;
+  color: var(--rf-text-secondary);
+}
+
+/* Event Details Modal */
+.rf-modal-content {
+  background: rgba(18, 21, 29, 0.95);
+  border: 1px solid var(--rf-border-accent);
+  border-radius: var(--rf-radius-lg);
+  color: var(--rf-text-primary);
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.7), 0 0 38px rgba(255, 94, 26, 0.16);
+}
+
+.rf-modal-header {
+  border-bottom: 1px solid var(--rf-border-glass);
+  padding: 1.35rem 1.5rem;
+}
+
+.rf-modal-title {
+  font-family: var(--rf-font-display);
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--rf-text-primary);
+}
+
+.rf-modal-close {
+  filter: invert(1) grayscale(100%) brightness(200%);
+  opacity: 0.75;
+}
+
+.rf-modal-close:hover {
+  opacity: 1;
+}
+
+.rf-modal-body {
+  padding: 1.5rem;
+}
+
+.rf-modal-desc {
+  font-size: 0.96rem;
+  line-height: 1.7;
+  color: var(--rf-text-secondary);
+}
+
+.rf-modal-meta-box {
+  height: 100%;
+  padding: 0.95rem 1rem;
+  border-radius: var(--rf-radius-md);
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid var(--rf-border-glass);
+}
+
+.rf-modal-rules-box {
+  padding: 1.15rem 1.25rem;
+  border-radius: var(--rf-radius-md);
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid var(--rf-border-glass);
+}
+
+.rf-modal-subtitle {
+  font-family: var(--rf-font-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--rf-text-primary);
+}
+
+.rf-modal-rules {
+  padding-left: 1.15rem;
+  color: var(--rf-text-secondary);
+  font-size: 0.92rem;
+  line-height: 1.75;
+}
+
+.rf-modal-footer {
+  border-top: 1px solid var(--rf-border-glass);
+  padding: 1rem 1.5rem;
+}
+
+/* ==========================================================================
    ANIMATIONS & RESPONSIVE BREAKPOINTS (MOBILE-FIRST)
    ========================================================================== */
 
@@ -1053,7 +1381,8 @@ html {
     display: inline-flex;
   }
 
-  .rf-about {
+  .rf-about,
+  .rf-events {
     padding: 6.5rem 0;
   }
 }
@@ -1082,6 +1411,10 @@ html {
   .rf-card-icon,
   .rf-stat-card,
   .rf-stat-bar-fill,
+  .rf-filter-btn,
+  .rf-event-card,
+  .rf-event-svg,
+  .rf-btn-details,
   .rf-js .rf-scroll-reveal {
     transition: none;
   }

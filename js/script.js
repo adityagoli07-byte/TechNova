@@ -11,6 +11,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initHeroCountdown();
   initScrollAnimations();
   initStatCounters();
+  initEventsSection();
 });
 
 /**
@@ -194,4 +195,243 @@ function initStatCounters() {
   );
 
   statCards.forEach((card) => observer.observe(card));
+}
+
+/**
+ * Placeholder event dataset powering the Event Details modal.
+ * Replace placeholder strings with official event rules, prizes, and contacts.
+ */
+const RF_EVENTS = {
+  "robo-wars": {
+    name: "Robo Wars",
+    category: "Robotics",
+    description:
+      "[EVENT DESCRIPTION PLACEHOLDER] — Custom-built combat robots go head-to-head inside a secured arena. Design for durability, traction, and mechanical dominance.",
+    teamSize: "[TEAM SIZE PLACEHOLDER]",
+    prize: "[PRIZE INFORMATION PLACEHOLDER]",
+    contact: "[COORDINATOR CONTACT PLACEHOLDER]",
+    rules: [
+      "[WEIGHT & DIMENSION LIMITS PLACEHOLDER]",
+      "[ALLOWED WEAPONRY & SAFETY INSPECTION PLACEHOLDER]",
+      "[MATCH DURATION & KNOCKOUT SCORING PLACEHOLDER]",
+      "[BATTERY & VOLTAGE RESTRICTIONS PLACEHOLDER]",
+    ],
+  },
+  "line-follower": {
+    name: "Line Follower Challenge",
+    category: "Robotics",
+    description:
+      "[EVENT DESCRIPTION PLACEHOLDER] — Autonomous robots race along a winding track with sharp turns and intersections using sensor calibration and control algorithms.",
+    teamSize: "[TEAM SIZE PLACEHOLDER]",
+    prize: "[PRIZE INFORMATION PLACEHOLDER]",
+    contact: "[COORDINATOR CONTACT PLACEHOLDER]",
+    rules: [
+      "[BOT DIMENSION & SENSOR PLACEMENT PLACEHOLDER]",
+      "[AUTONOMOUS OPERATION & NO REMOTE CONTROL RULE PLACEHOLDER]",
+      "[TRACK TIME TRIALS & PENALTY SCORING PLACEHOLDER]",
+      "[CALIBRATION & RETRY LIMIT PLACEHOLDER]",
+    ],
+  },
+  "robo-soccer": {
+    name: "Robo Soccer",
+    category: "Robotics",
+    description:
+      "[EVENT DESCRIPTION PLACEHOLDER] — Fast-paced robotic soccer tournament testing maneuvering speed, ball control, and tactical teamwork on the pitch.",
+    teamSize: "[TEAM SIZE PLACEHOLDER]",
+    prize: "[PRIZE INFORMATION PLACEHOLDER]",
+    contact: "[COORDINATOR CONTACT PLACEHOLDER]",
+    rules: [
+      "[BOT SIZE, WEIGHT & KICKER MECHANISM PLACEHOLDER]",
+      "[MATCH HALVES & GOAL SCORING RULES PLACEHOLDER]",
+      "[WIRED / WIRELESS CONTROL GUIDELINES PLACEHOLDER]",
+      "[FOULS, RESTARTS & TIE-BREAKER PLACEHOLDER]",
+    ],
+  },
+  "coding-challenge": {
+    name: "Coding Challenge",
+    category: "Coding",
+    description:
+      "[EVENT DESCRIPTION PLACEHOLDER] — Competitive programming contest focused on algorithms, data structures, and rapid problem-solving.",
+    teamSize: "[TEAM SIZE PLACEHOLDER]",
+    prize: "[PRIZE INFORMATION PLACEHOLDER]",
+    contact: "[COORDINATOR CONTACT PLACEHOLDER]",
+    rules: [
+      "[SUPPORTED PROGRAMMING LANGUAGES PLACEHOLDER]",
+      "[ROUND DURATION & PROBLEM FORMAT PLACEHOLDER]",
+      "[PLAGIARISM & CODE INTEGRITY GUIDELINES PLACEHOLDER]",
+      "[SCORING & TIME-PENALTY TIEBREAKER PLACEHOLDER]",
+    ],
+  },
+  "innovation-expo": {
+    name: "Innovation Expo",
+    category: "Innovation",
+    description:
+      "[EVENT DESCRIPTION PLACEHOLDER] — Exhibition platform for teams to demonstrate working hardware prototypes, robotics solutions, and smart engineering projects.",
+    teamSize: "[TEAM SIZE PLACEHOLDER]",
+    prize: "[PRIZE INFORMATION PLACEHOLDER]",
+    contact: "[COORDINATOR CONTACT PLACEHOLDER]",
+    rules: [
+      "[PROTOTYPE READINESS & DEMO SETUP PLACEHOLDER]",
+      "[PITCH DURATION & Q&A FORMAT PLACEHOLDER]",
+      "[JUDGING CRITERIA: INNOVATION, FEASIBILITY, IMPACT PLACEHOLDER]",
+      "[POWER & TABLE SPACE ALLOCATION PLACEHOLDER]",
+    ],
+  },
+  "tech-quiz": {
+    name: "Tech Quiz",
+    category: "Quiz",
+    description:
+      "[EVENT DESCRIPTION PLACEHOLDER] — Multi-round quiz covering robotics, AI, electronics, computing breakthroughs, and engineering trivia.",
+    teamSize: "[TEAM SIZE PLACEHOLDER]",
+    prize: "[PRIZE INFORMATION PLACEHOLDER]",
+    contact: "[COORDINATOR CONTACT PLACEHOLDER]",
+    rules: [
+      "[PRELIMINARY & FINALS ROUND STRUCTURE PLACEHOLDER]",
+      "[BUZZER & NEGATIVE MARKING RULES PLACEHOLDER]",
+      "[NO EXTERNAL ELECTRONIC DEVICES POLICY PLACEHOLDER]",
+      "[QUIZMASTER FINAL DECISION CLAUSE PLACEHOLDER]",
+    ],
+  },
+};
+
+/**
+ * Powers category filtering, live name search, empty-state reset,
+ * and dynamic population of the Bootstrap 5 Event Details modal.
+ */
+function initEventsSection() {
+  const grid = document.getElementById("rfEventsGrid");
+  if (!grid) return;
+
+  const eventCols = Array.from(grid.querySelectorAll(".rf-event-col"));
+  const filterButtons = Array.from(document.querySelectorAll(".rf-filter-btn"));
+  const searchInput = document.getElementById("rfEventSearch");
+  const clearSearchBtn = document.getElementById("rfEventSearchClear");
+  const countEl = document.getElementById("rfEventsCount");
+  const emptyEl = document.getElementById("rfEventsEmpty");
+  const resetBtn = document.getElementById("rfResetEventsBtn");
+
+  let activeCategory = "all";
+  let searchQuery = "";
+
+  const applyFilters = () => {
+    let visibleCount = 0;
+
+    eventCols.forEach((col) => {
+      const category = col.dataset.category || "";
+      const name = (col.dataset.eventName || "").toLowerCase();
+      const matchesCategory = activeCategory === "all" || category === activeCategory;
+      const matchesSearch = !searchQuery || name.includes(searchQuery);
+      const isMatch = matchesCategory && matchesSearch;
+
+      col.classList.toggle("d-none", !isMatch);
+      if (isMatch) {
+        visibleCount += 1;
+        const card = col.querySelector(".rf-scroll-reveal");
+        if (card) card.classList.add("is-visible");
+      }
+    });
+
+    if (countEl) {
+      countEl.textContent = `Showing ${visibleCount} of ${eventCols.length} events`;
+    }
+    if (emptyEl) {
+      emptyEl.classList.toggle("d-none", visibleCount > 0);
+    }
+    if (clearSearchBtn) {
+      clearSearchBtn.classList.toggle("d-none", searchQuery.length === 0);
+    }
+  };
+
+  filterButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      activeCategory = btn.dataset.filter || "all";
+      filterButtons.forEach((item) => {
+        const isSelected = item === btn;
+        item.classList.toggle("active", isSelected);
+        item.setAttribute("aria-pressed", String(isSelected));
+      });
+      applyFilters();
+    });
+  });
+
+  if (searchInput) {
+    searchInput.addEventListener("input", (event) => {
+      searchQuery = event.target.value.trim().toLowerCase();
+      applyFilters();
+    });
+  }
+
+  const resetAll = () => {
+    activeCategory = "all";
+    searchQuery = "";
+    if (searchInput) searchInput.value = "";
+    filterButtons.forEach((btn) => {
+      const isAll = btn.dataset.filter === "all";
+      btn.classList.toggle("active", isAll);
+      btn.setAttribute("aria-pressed", String(isAll));
+    });
+    applyFilters();
+  };
+
+  if (clearSearchBtn) {
+    clearSearchBtn.addEventListener("click", () => {
+      searchQuery = "";
+      if (searchInput) {
+        searchInput.value = "";
+        searchInput.focus();
+      }
+      applyFilters();
+    });
+  }
+
+  if (resetBtn) {
+    resetBtn.addEventListener("click", resetAll);
+  }
+
+  // Event Details Modal wiring
+  const modalEl = document.getElementById("rfEventModal");
+  const modalTitle = document.getElementById("rfModalTitle");
+  const modalCategory = document.getElementById("rfModalCategory");
+  const modalDesc = document.getElementById("rfModalDesc");
+  const modalTeamSize = document.getElementById("rfModalTeamSize");
+  const modalPrize = document.getElementById("rfModalPrize");
+  const modalContact = document.getElementById("rfModalContact");
+  const modalRules = document.getElementById("rfModalRules");
+  const modalRegisterBtn = document.getElementById("rfModalRegisterBtn");
+
+  if (!modalEl || typeof window.bootstrap === "undefined") return;
+
+  const modalInstance = window.bootstrap.Modal.getOrCreateInstance(modalEl);
+
+  document.querySelectorAll("[data-event-details]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const eventKey = btn.dataset.eventDetails;
+      const eventData = RF_EVENTS[eventKey];
+      if (!eventData) return;
+
+      if (modalTitle) modalTitle.textContent = eventData.name;
+      if (modalCategory) modalCategory.textContent = eventData.category;
+      if (modalDesc) modalDesc.textContent = eventData.description;
+      if (modalTeamSize) modalTeamSize.textContent = eventData.teamSize;
+      if (modalPrize) modalPrize.textContent = eventData.prize;
+      if (modalContact) modalContact.textContent = eventData.contact;
+
+      if (modalRules) {
+        modalRules.innerHTML = "";
+        eventData.rules.forEach((rule) => {
+          const li = document.createElement("li");
+          li.textContent = rule;
+          modalRules.appendChild(li);
+        });
+      }
+
+      modalInstance.show();
+    });
+  });
+
+  if (modalRegisterBtn) {
+    modalRegisterBtn.addEventListener("click", () => {
+      modalInstance.hide();
+    });
+  }
 }

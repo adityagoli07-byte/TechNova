@@ -581,7 +581,362 @@
         </div>
       </div>
     </section>
+
+    <!-- ===================================================================
+         EVENTS SECTION ("EXPLORE THE BATTLEGROUND")
+         =================================================================== -->
+    <section id="events" class="rf-events" aria-labelledby="events-heading">
+      <div class="container position-relative">
+        <!-- Section Header -->
+        <div class="rf-events-header text-center mx-auto mb-4 mb-lg-5 rf-scroll-reveal">
+          <div class="rf-section-eyebrow justify-content-center mb-3">
+            <span class="rf-eyebrow-line" aria-hidden="true"></span>
+            <span>COMPETITIONS &amp; SHOWCASES</span>
+            <span class="rf-eyebrow-line" aria-hidden="true"></span>
+          </div>
+          <h2 id="events-heading" class="rf-section-title mb-3">
+            EXPLORE THE <span class="rf-title-accent">BATTLEGROUND</span>
+          </h2>
+          <p class="rf-section-lead mx-auto mb-0">
+            Discover competitions, showcase your skills and experience the future of robotics.
+          </p>
+        </div>
+
+        <!-- Filter & Search Toolbar -->
+        <div class="rf-events-toolbar glass-surface mb-4 mb-lg-5 rf-scroll-reveal" data-reveal-delay="80">
+          <div class="row g-3 align-items-center">
+            <!-- Category Filter Pills -->
+            <div class="col-12 col-lg-7">
+              <div class="rf-filter-group" role="group" aria-label="Filter events by category">
+                <button type="button" class="btn rf-filter-btn active" data-filter="all" aria-pressed="true">
+                  All Events
+                </button>
+                <button type="button" class="btn rf-filter-btn" data-filter="robotics" aria-pressed="false">
+                  <i class="fa-solid fa-robot me-1" aria-hidden="true"></i>Robotics
+                </button>
+                <button type="button" class="btn rf-filter-btn" data-filter="coding" aria-pressed="false">
+                  <i class="fa-solid fa-code me-1" aria-hidden="true"></i>Coding
+                </button>
+                <button type="button" class="btn rf-filter-btn" data-filter="innovation" aria-pressed="false">
+                  <i class="fa-solid fa-lightbulb me-1" aria-hidden="true"></i>Innovation
+                </button>
+                <button type="button" class="btn rf-filter-btn" data-filter="quiz" aria-pressed="false">
+                  <i class="fa-solid fa-brain me-1" aria-hidden="true"></i>Quiz
+                </button>
+              </div>
+            </div>
+
+            <!-- Event Search Input -->
+            <div class="col-12 col-lg-5">
+              <div class="rf-search-box">
+                <i class="fa-solid fa-magnifying-glass rf-search-icon" aria-hidden="true"></i>
+                <label for="rfEventSearch" class="visually-hidden">Search events by name</label>
+                <input
+                  type="search"
+                  id="rfEventSearch"
+                  class="form-control rf-search-input"
+                  placeholder="Search events by name..."
+                  autocomplete="off"
+                />
+                <button
+                  type="button"
+                  id="rfEventSearchClear"
+                  class="rf-search-clear d-none"
+                  aria-label="Clear search"
+                >
+                  <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="rf-toolbar-meta mt-3 pt-2">
+            <span id="rfEventsCount" class="rf-events-count">Showing 6 of 6 events</span>
+          </div>
+        </div>
+
+        <!-- 6 Event Cards Grid -->
+        <div class="row g-4" id="rfEventsGrid">
+          <!-- 1. Robo Wars -->
+          <div class="col-12 col-md-6 col-lg-4 rf-event-col" data-category="robotics" data-event-name="robo wars">
+            <article class="rf-event-card glass-surface rf-scroll-reveal h-100" data-reveal-delay="0">
+              <div class="rf-event-media">
+                <span class="rf-event-badge">Robotics</span>
+                <svg class="rf-event-svg" viewBox="0 0 360 190" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <rect width="360" height="190" fill="#0F1219" />
+                  <circle cx="180" cy="95" r="78" fill="rgba(255,94,26,0.12)" />
+                  <path d="M20 155H340" stroke="rgba(255,255,255,0.12)" stroke-dasharray="4 6" />
+                  <path d="M98 134L126 78H234L262 134H98Z" fill="#181C26" stroke="#FFFFFF" stroke-opacity="0.7" stroke-width="2" />
+                  <path d="M138 78L152 54H208L222 78" stroke="#FF5E1A" stroke-width="2.2" />
+                  <circle cx="128" cy="140" r="16" fill="#0D0F15" stroke="#FF5E1A" stroke-width="2.5" />
+                  <circle cx="232" cy="140" r="16" fill="#0D0F15" stroke="#FF5E1A" stroke-width="2.5" />
+                  <path d="M62 108L98 100M298 108L262 100" stroke="#FF5E1A" stroke-width="3" stroke-linecap="round" />
+                  <path d="M168 96L182 86L176 102L192 94" stroke="#FF5E1A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </div>
+              <div class="rf-event-body">
+                <h3 class="rf-event-title">Robo Wars</h3>
+                <p class="rf-event-desc">
+                  [EVENT DESCRIPTION PLACEHOLDER] Custom combat robots clash inside a reinforced arena in a battle of engineering and durability.
+                </p>
+                <div class="rf-event-footer">
+                  <button type="button" class="btn rf-btn-details w-100" data-event-details="robo-wars">
+                    <span>View Details</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square ms-2" aria-hidden="true"></i>
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- 2. Line Follower Challenge -->
+          <div class="col-12 col-md-6 col-lg-4 rf-event-col" data-category="robotics" data-event-name="line follower challenge">
+            <article class="rf-event-card glass-surface rf-scroll-reveal h-100" data-reveal-delay="80">
+              <div class="rf-event-media">
+                <span class="rf-event-badge">Robotics</span>
+                <svg class="rf-event-svg" viewBox="0 0 360 190" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <rect width="360" height="190" fill="#0F1219" />
+                  <path d="M24 146C95 146 105 56 178 56C250 56 260 132 336 132" stroke="rgba(255,255,255,0.22)" stroke-width="14" stroke-linecap="round" />
+                  <path d="M24 146C95 146 105 56 178 56C250 56 260 132 336 132" stroke="#FF5E1A" stroke-width="2.5" stroke-dasharray="8 6" stroke-linecap="round" />
+                  <rect x="148" y="42" width="60" height="36" rx="8" fill="#181C26" stroke="#FFFFFF" stroke-opacity="0.75" stroke-width="2" />
+                  <circle cx="164" cy="60" r="4" fill="#FF5E1A" />
+                  <circle cx="178" cy="60" r="4" fill="#FF5E1A" />
+                  <circle cx="192" cy="60" r="4" fill="#FF5E1A" />
+                  <path d="M168 78L160 96M188 78L196 96" stroke="#FF5E1A" stroke-width="1.8" stroke-linecap="round" />
+                </svg>
+              </div>
+              <div class="rf-event-body">
+                <h3 class="rf-event-title">Line Follower Challenge</h3>
+                <p class="rf-event-desc">
+                  [EVENT DESCRIPTION PLACEHOLDER] High-speed autonomous bots track intricate paths using precision sensor arrays and PID control.
+                </p>
+                <div class="rf-event-footer">
+                  <button type="button" class="btn rf-btn-details w-100" data-event-details="line-follower">
+                    <span>View Details</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square ms-2" aria-hidden="true"></i>
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- 3. Robo Soccer -->
+          <div class="col-12 col-md-6 col-lg-4 rf-event-col" data-category="robotics" data-event-name="robo soccer">
+            <article class="rf-event-card glass-surface rf-scroll-reveal h-100" data-reveal-delay="160">
+              <div class="rf-event-media">
+                <span class="rf-event-badge">Robotics</span>
+                <svg class="rf-event-svg" viewBox="0 0 360 190" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <rect width="360" height="190" fill="#0F1219" />
+                  <rect x="34" y="28" width="292" height="134" rx="10" stroke="rgba(255,255,255,0.16)" stroke-width="1.5" />
+                  <line x1="180" y1="28" x2="180" y2="162" stroke="rgba(255,255,255,0.14)" />
+                  <circle cx="180" cy="95" r="30" stroke="rgba(255,94,26,0.45)" stroke-width="1.5" />
+                  <rect x="82" y="76" width="44" height="38" rx="6" fill="#181C26" stroke="#FFFFFF" stroke-opacity="0.75" stroke-width="2" />
+                  <circle cx="180" cy="95" r="10" fill="#FF5E1A" />
+                  <rect x="234" y="76" width="44" height="38" rx="6" fill="#181C26" stroke="#FF5E1A" stroke-width="2" />
+                  <path d="M132 95H162" stroke="#FF5E1A" stroke-width="2" stroke-dasharray="4 4" />
+                </svg>
+              </div>
+              <div class="rf-event-body">
+                <h3 class="rf-event-title">Robo Soccer</h3>
+                <p class="rf-event-desc">
+                  [EVENT DESCRIPTION PLACEHOLDER] Agile manual or autonomous bots dribble, defend, and score in a fast-paced robotic pitch showdown.
+                </p>
+                <div class="rf-event-footer">
+                  <button type="button" class="btn rf-btn-details w-100" data-event-details="robo-soccer">
+                    <span>View Details</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square ms-2" aria-hidden="true"></i>
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- 4. Coding Challenge -->
+          <div class="col-12 col-md-6 col-lg-4 rf-event-col" data-category="coding" data-event-name="coding challenge">
+            <article class="rf-event-card glass-surface rf-scroll-reveal h-100" data-reveal-delay="0">
+              <div class="rf-event-media">
+                <span class="rf-event-badge">Coding</span>
+                <svg class="rf-event-svg" viewBox="0 0 360 190" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <rect width="360" height="190" fill="#0F1219" />
+                  <rect x="44" y="30" width="272" height="130" rx="10" fill="#151923" stroke="rgba(255,255,255,0.18)" stroke-width="1.6" />
+                  <circle cx="64" cy="48" r="4" fill="#FF5E1A" />
+                  <circle cx="78" cy="48" r="4" fill="rgba(255,255,255,0.35)" />
+                  <circle cx="92" cy="48" r="4" fill="rgba(255,255,255,0.2)" />
+                  <path d="M126 86L104 104L126 122" stroke="#FF5E1A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M234 86L256 104L234 122" stroke="#FF5E1A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M192 78L168 130" stroke="#FFFFFF" stroke-opacity="0.85" stroke-width="3" stroke-linecap="round" />
+                </svg>
+              </div>
+              <div class="rf-event-body">
+                <h3 class="rf-event-title">Coding Challenge</h3>
+                <p class="rf-event-desc">
+                  [EVENT DESCRIPTION PLACEHOLDER] Solve algorithmic puzzles, optimize logic, and race the clock in a high-stakes programming sprint.
+                </p>
+                <div class="rf-event-footer">
+                  <button type="button" class="btn rf-btn-details w-100" data-event-details="coding-challenge">
+                    <span>View Details</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square ms-2" aria-hidden="true"></i>
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- 5. Innovation Expo -->
+          <div class="col-12 col-md-6 col-lg-4 rf-event-col" data-category="innovation" data-event-name="innovation expo">
+            <article class="rf-event-card glass-surface rf-scroll-reveal h-100" data-reveal-delay="80">
+              <div class="rf-event-media">
+                <span class="rf-event-badge">Innovation</span>
+                <svg class="rf-event-svg" viewBox="0 0 360 190" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <rect width="360" height="190" fill="#0F1219" />
+                  <circle cx="180" cy="88" r="58" fill="rgba(255,94,26,0.14)" />
+                  <path d="M180 42C155.147 42 135 62.147 135 87C135 103.3 143.7 117.5 156.8 125.4V138H203.2V125.4C216.3 117.5 225 103.3 225 87C225 62.147 204.853 42 180 42Z" stroke="#FFFFFF" stroke-opacity="0.82" stroke-width="2.2" />
+                  <path d="M164 148H196M170 158H190" stroke="#FF5E1A" stroke-width="2.5" stroke-linecap="round" />
+                  <circle cx="180" cy="86" r="14" stroke="#FF5E1A" stroke-width="2" />
+                  <circle cx="180" cy="86" r="5" fill="#FF5E1A" />
+                </svg>
+              </div>
+              <div class="rf-event-body">
+                <h3 class="rf-event-title">Innovation Expo</h3>
+                <p class="rf-event-desc">
+                  [EVENT DESCRIPTION PLACEHOLDER] Present working hardware prototypes, smart IoT systems, and disruptive tech ideas to judges.
+                </p>
+                <div class="rf-event-footer">
+                  <button type="button" class="btn rf-btn-details w-100" data-event-details="innovation-expo">
+                    <span>View Details</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square ms-2" aria-hidden="true"></i>
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- 6. Tech Quiz -->
+          <div class="col-12 col-md-6 col-lg-4 rf-event-col" data-category="quiz" data-event-name="tech quiz">
+            <article class="rf-event-card glass-surface rf-scroll-reveal h-100" data-reveal-delay="160">
+              <div class="rf-event-media">
+                <span class="rf-event-badge">Quiz</span>
+                <svg class="rf-event-svg" viewBox="0 0 360 190" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <rect width="360" height="190" fill="#0F1219" />
+                  <polygon points="180,32 238,65 238,125 180,158 122,125 122,65" fill="#181C26" stroke="rgba(255,94,26,0.65)" stroke-width="2" />
+                  <path d="M166 78C166 70.268 172.268 64 180 64C187.732 64 194 70.268 194 78C194 84 189 87.5 184 91C180.5 93.4 180 96 180 101" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" />
+                  <circle cx="180" cy="116" r="3.5" fill="#FF5E1A" />
+                  <path d="M72 95H108M252 95H288" stroke="rgba(255,255,255,0.28)" stroke-width="1.8" stroke-dasharray="4 4" />
+                </svg>
+              </div>
+              <div class="rf-event-body">
+                <h3 class="rf-event-title">Tech Quiz</h3>
+                <p class="rf-event-desc">
+                  [EVENT DESCRIPTION PLACEHOLDER] Put your knowledge of robotics, AI, computing history, and emerging tech to the ultimate test.
+                </p>
+                <div class="rf-event-footer">
+                  <button type="button" class="btn rf-btn-details w-100" data-event-details="tech-quiz">
+                    <span>View Details</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square ms-2" aria-hidden="true"></i>
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Empty Search/Filter State -->
+        <div id="rfEventsEmpty" class="rf-events-empty glass-surface text-center p-4 p-md-5 mt-4 d-none">
+          <i class="fa-solid fa-satellite-dish rf-empty-icon mb-3" aria-hidden="true"></i>
+          <h3 class="rf-empty-title mb-2">No Matching Events Found</h3>
+          <p class="rf-empty-desc mb-3">
+            Try another event name or reset the category filter to view all competitions.
+          </p>
+          <button type="button" id="rfResetEventsBtn" class="btn rf-btn-secondary">
+            <i class="fa-solid fa-rotate-left me-2" aria-hidden="true"></i>
+            Reset Filters
+          </button>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <!-- =====================================================================
+       EVENT DETAILS MODAL
+       ===================================================================== -->
+  <div
+    class="modal fade rf-modal"
+    id="rfEventModal"
+    tabindex="-1"
+    aria-labelledby="rfModalTitle"
+    aria-hidden="true"
+  >
+    <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
+      <div class="modal-content rf-modal-content glass-surface">
+        <div class="modal-header rf-modal-header">
+          <div>
+            <span class="rf-event-badge mb-2 d-inline-block" id="rfModalCategory">Category</span>
+            <h3 class="modal-title rf-modal-title" id="rfModalTitle">Event Name</h3>
+          </div>
+          <button
+            type="button"
+            class="btn-close rf-modal-close"
+            data-bs-dismiss="modal"
+            aria-label="Close event details"
+          ></button>
+        </div>
+
+        <div class="modal-body rf-modal-body">
+          <p class="rf-modal-desc mb-4" id="rfModalDesc"></p>
+
+          <!-- Key Event Placeholders -->
+          <div class="row g-3 mb-4">
+            <div class="col-12 col-md-4">
+              <div class="rf-modal-meta-box">
+                <span class="rf-meta-label">
+                  <i class="fa-solid fa-users rf-accent-text me-1" aria-hidden="true"></i>
+                  Team Size
+                </span>
+                <strong class="rf-meta-value" id="rfModalTeamSize">[TEAM SIZE PLACEHOLDER]</strong>
+              </div>
+            </div>
+            <div class="col-12 col-md-4">
+              <div class="rf-modal-meta-box">
+                <span class="rf-meta-label">
+                  <i class="fa-solid fa-trophy rf-accent-text me-1" aria-hidden="true"></i>
+                  Prize Pool
+                </span>
+                <strong class="rf-meta-value" id="rfModalPrize">[PRIZE PLACEHOLDER]</strong>
+              </div>
+            </div>
+            <div class="col-12 col-md-4">
+              <div class="rf-modal-meta-box">
+                <span class="rf-meta-label">
+                  <i class="fa-solid fa-phone rf-accent-text me-1" aria-hidden="true"></i>
+                  Contact
+                </span>
+                <strong class="rf-meta-value" id="rfModalContact">[CONTACT PLACEHOLDER]</strong>
+              </div>
+            </div>
+          </div>
+
+          <!-- Placeholder Rules List -->
+          <div class="rf-modal-rules-box">
+            <h4 class="rf-modal-subtitle mb-3">
+              <i class="fa-solid fa-shield-halved rf-accent-text me-2" aria-hidden="true"></i>
+              Rules &amp; Guidelines
+            </h4>
+            <ul class="rf-modal-rules mb-0" id="rfModalRules"></ul>
+          </div>
+        </div>
+
+        <div class="modal-footer rf-modal-footer">
+          <button type="button" class="btn rf-btn-secondary" data-bs-dismiss="modal">
+            Close
+          </button>
+          <a href="#register" class="btn rf-btn-primary" id="rfModalRegisterBtn">
+            <i class="fa-solid fa-bolt me-2" aria-hidden="true"></i>
+            Register Now
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- Bootstrap 5 Bundle JS (includes Popper) -->
   <script
