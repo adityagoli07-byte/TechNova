@@ -12,6 +12,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initScrollAnimations();
   initStatCounters();
   initEventsSection();
+  initScheduleSection();
 });
 
 /**
@@ -434,4 +435,39 @@ function initEventsSection() {
       modalInstance.hide();
     });
   }
+}
+
+/**
+ * Handles Day 1 / Day 2 schedule tab switching with accessible ARIA states.
+ */
+function initScheduleSection() {
+  const tabButtons = Array.from(document.querySelectorAll("[data-schedule-tab]"));
+  const day1Panel = document.getElementById("rfScheduleDay1");
+  const day2Panel = document.getElementById("rfScheduleDay2");
+
+  if (!tabButtons.length || !day1Panel || !day2Panel) return;
+
+  const panels = {
+    day1: day1Panel,
+    day2: day2Panel,
+  };
+
+  tabButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const targetKey = btn.dataset.scheduleTab;
+      if (!targetKey || !panels[targetKey]) return;
+
+      tabButtons.forEach((tab) => {
+        const isActive = tab === btn;
+        tab.classList.toggle("active", isActive);
+        tab.setAttribute("aria-selected", String(isActive));
+      });
+
+      Object.entries(panels).forEach(([key, panel]) => {
+        const show = key === targetKey;
+        panel.classList.toggle("d-none", !show);
+        panel.classList.toggle("is-active", show);
+      });
+    });
+  });
 }
