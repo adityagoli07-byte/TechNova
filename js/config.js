@@ -18,9 +18,9 @@ window.ROBOFIESTA_CONFIG = {
     organizedBy: "Organized by RVITM",
     institutionShort: "RVITM",
     institutionFull: "R.V. Institute of Technology and Management (RVITM)",
-    location: "Bengaluru, Karnataka",
+    location: "Bengaluru, Karnataka, India",
     festType: "Technical and Robotics Fest",
-    heroEyebrow: "TECHNICAL & ROBOTICS FEST • BENGALURU, KARNATAKA",
+    heroEyebrow: "TECHNICAL & ROBOTICS FEST • BENGALURU, KARNATAKA, INDIA",
     heroHeadingLead: "WHERE INNOVATION MEETS",
     heroHeadingAccent: "ROBOTICS",
     heroSubtitle:
@@ -64,11 +64,11 @@ window.ROBOFIESTA_CONFIG = {
     },
     {
       id: "events",
-      label: "Number of Events",
+      label: "Total Events",
       icon: "fa-solid fa-calendar-check",
       target: null,
       suffix: "+",
-      placeholder: "[NUMBER OF EVENTS]",
+      placeholder: "[TOTAL EVENTS]",
     },
     {
       id: "colleges",
@@ -96,11 +96,11 @@ window.ROBOFIESTA_CONFIG = {
     },
     {
       id: "workshops",
-      label: "Number of Workshops",
+      label: "Workshops",
       icon: "fa-solid fa-gears",
       target: null,
       suffix: "+",
-      placeholder: "[NUMBER OF WORKSHOPS]",
+      placeholder: "[WORKSHOPS]",
     },
   ],
 

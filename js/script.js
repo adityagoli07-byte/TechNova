@@ -463,14 +463,49 @@ function initEventsSection() {
   const emptyEl = document.getElementById("rfEventsEmpty");
   const resetBtn = document.getElementById("rfResetEventsBtn");
 
-  // Sync event card descriptions from central config
+  // Sync event card descriptions and inline specs (team size, prize, coordinator, rules preview)
   eventCols.forEach((col) => {
     const detailsBtn = col.querySelector("[data-event-details]");
     const descEl = col.querySelector(".rf-event-desc");
-    if (!detailsBtn || !descEl) return;
+    const specsEl = col.querySelector("[data-event-specs]");
+    if (!detailsBtn) return;
+
     const cfgEvent = eventsCatalog[detailsBtn.dataset.eventDetails];
-    if (cfgEvent && cfgEvent.shortDescription) {
+    if (!cfgEvent) return;
+
+    if (descEl && cfgEvent.shortDescription) {
       descEl.textContent = cfgEvent.shortDescription;
+    }
+
+    if (specsEl) {
+      specsEl.innerHTML = "";
+      const rows = [
+        { icon: "fa-solid fa-users", label: "Team Size", value: cfgEvent.teamSize },
+        { icon: "fa-solid fa-trophy", label: "Prize", value: cfgEvent.prizeMoney },
+        { icon: "fa-solid fa-phone", label: "Coordinator", value: cfgEvent.coordinator },
+        {
+          icon: "fa-solid fa-shield-halved",
+          label: "Rules",
+          value: Array.isArray(cfgEvent.rules) && cfgEvent.rules.length
+            ? `${cfgEvent.rules[0]} (+${cfgEvent.rules.length - 1} more in Details)`
+            : "[RULES PLACEHOLDER]",
+        },
+      ];
+
+      rows.forEach((row) => {
+        const item = document.createElement("div");
+        item.className = "rf-event-spec-row";
+        const icon = document.createElement("i");
+        icon.className = `${row.icon} rf-accent-text`;
+        icon.setAttribute("aria-hidden", "true");
+        const textWrap = document.createElement("span");
+        const strongLabel = document.createElement("strong");
+        strongLabel.textContent = `${row.label}: `;
+        const valText = document.createTextNode(row.value || "[PLACEHOLDER]");
+        textWrap.append(strongLabel, valText);
+        item.append(icon, textWrap);
+        specsEl.appendChild(item);
+      });
     }
   });
 

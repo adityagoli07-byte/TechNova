@@ -55,7 +55,7 @@
   />
 
   <!-- Custom Stylesheet -->
-  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/style.css?v=2027.3" />
 
   <!-- Restore saved theme preference before paint (defaults to dark mode) -->
   <script>
@@ -76,7 +76,7 @@
   <header class="rf-header" id="rfHeader">
     <nav class="navbar navbar-expand-lg rf-navbar" aria-label="Primary Navigation">
       <div class="container">
-        <!-- Brand Logo with Custom Robotics Icon -->
+        <!-- Brand Logo with Custom Robotics Icon & RVITM Identity -->
         <a class="navbar-brand rf-brand d-inline-flex align-items-center gap-2" href="#home">
           <span class="rf-logo-mark" aria-hidden="true">
             <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -92,7 +92,12 @@
               <path d="M20 8V14M13 29H27" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
             </svg>
           </span>
-          <span class="rf-brand-text">ROBO<span class="rf-accent-text">FIESTA</span></span>
+          <span class="rf-brand-stack">
+            <span class="rf-brand-text">ROBO<span class="rf-accent-text">FIESTA</span></span>
+            <span class="rf-brand-sub" data-config="branding.institutionFull">
+              R.V. Institute of Technology and Management (RVITM)
+            </span>
+          </span>
         </a>
 
         <!-- Right Utility Controls: Theme Toggle & Mobile Hamburger -->
@@ -411,11 +416,11 @@
               </h2>
 
               <p class="rf-section-lead mb-4">
-                RoboFiesta brings together curious minds, creative thinkers and technology enthusiasts to explore robotics, innovation and the future of intelligent machines.
+                RoboFiesta is the flagship technical and robotics fest of R.V. Institute of Technology and Management (RVITM), Bengaluru, Karnataka, India—bringing together curious minds, creative thinkers, and technology enthusiasts to explore intelligent machines.
               </p>
 
               <p class="rf-about-body mb-4">
-                Designed as an immersive arena for builders, coders, and hardware pioneers, RoboFiesta bridges classroom theory with real-world engineering. From autonomous navigation to rapid prototyping, every challenge sparks bold experimentation.
+                Hosted on the RVITM campus, RoboFiesta bridges academic foundations with hands-on engineering across autonomous robotics, competitive coding, and hardware prototyping—inviting innovators across colleges to build, compete, and collaborate.
               </p>
 
               <div class="rf-about-highlights">
@@ -571,12 +576,12 @@
               </div>
             </div>
 
-            <!-- Stat 2: Number of Events -->
+            <!-- Stat 2: Total Events -->
             <div class="col-12 col-sm-6 col-lg-4">
               <div class="rf-stat-card glass-surface rf-scroll-reveal h-100" data-stat-id="events" data-reveal-delay="70" data-stat-target="" data-stat-suffix="+">
                 <div class="rf-stat-icon"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i></div>
-                <div class="rf-stat-value" data-stat-display>[NUMBER OF EVENTS]</div>
-                <div class="rf-stat-label">Number of Events</div>
+                <div class="rf-stat-value" data-stat-display>[TOTAL EVENTS]</div>
+                <div class="rf-stat-label">Total Events</div>
                 <div class="rf-stat-bar" aria-hidden="true"><span class="rf-stat-bar-fill"></span></div>
               </div>
             </div>
@@ -611,12 +616,12 @@
               </div>
             </div>
 
-            <!-- Stat 6: Number of Workshops -->
+            <!-- Stat 6: Workshops -->
             <div class="col-12 col-sm-6 col-lg-4">
               <div class="rf-stat-card glass-surface rf-scroll-reveal h-100" data-stat-id="workshops" data-reveal-delay="350" data-stat-target="" data-stat-suffix="+">
                 <div class="rf-stat-icon"><i class="fa-solid fa-gears" aria-hidden="true"></i></div>
-                <div class="rf-stat-value" data-stat-display>[NUMBER OF WORKSHOPS]</div>
-                <div class="rf-stat-label">Number of Workshops</div>
+                <div class="rf-stat-value" data-stat-display>[WORKSHOPS]</div>
+                <div class="rf-stat-label">Workshops</div>
                 <div class="rf-stat-bar" aria-hidden="true"><span class="rf-stat-bar-fill"></span></div>
               </div>
             </div>
@@ -887,6 +892,7 @@
                 <p class="rf-event-desc">
                   [EVENT DESCRIPTION PLACEHOLDER] Custom combat robots clash inside a reinforced arena in a battle of engineering and durability.
                 </p>
+                <div class="rf-event-specs" data-event-specs="robo-wars"></div>
                 <div class="rf-event-footer">
                   <button type="button" class="btn rf-btn-details w-100" data-event-details="robo-wars">
                     <span>View Details</span>
@@ -918,6 +924,7 @@
                 <p class="rf-event-desc">
                   [EVENT DESCRIPTION PLACEHOLDER] High-speed autonomous bots track intricate paths using precision sensor arrays and PID control.
                 </p>
+                <div class="rf-event-specs" data-event-specs="line-follower"></div>
                 <div class="rf-event-footer">
                   <button type="button" class="btn rf-btn-details w-100" data-event-details="line-follower">
                     <span>View Details</span>
@@ -949,6 +956,7 @@
                 <p class="rf-event-desc">
                   [EVENT DESCRIPTION PLACEHOLDER] Agile manual or autonomous bots dribble, defend, and score in a fast-paced robotic pitch showdown.
                 </p>
+                <div class="rf-event-specs" data-event-specs="robo-soccer"></div>
                 <div class="rf-event-footer">
                   <button type="button" class="btn rf-btn-details w-100" data-event-details="robo-soccer">
                     <span>View Details</span>
@@ -980,6 +988,7 @@
                 <p class="rf-event-desc">
                   [EVENT DESCRIPTION PLACEHOLDER] Solve algorithmic puzzles, optimize logic, and race the clock in a high-stakes programming sprint.
                 </p>
+                <div class="rf-event-specs" data-event-specs="coding-challenge"></div>
                 <div class="rf-event-footer">
                   <button type="button" class="btn rf-btn-details w-100" data-event-details="coding-challenge">
                     <span>View Details</span>
@@ -1009,6 +1018,7 @@
                 <p class="rf-event-desc">
                   [EVENT DESCRIPTION PLACEHOLDER] Present working hardware prototypes, smart IoT systems, and disruptive tech ideas to judges.
                 </p>
+                <div class="rf-event-specs" data-event-specs="innovation-expo"></div>
                 <div class="rf-event-footer">
                   <button type="button" class="btn rf-btn-details w-100" data-event-details="innovation-expo">
                     <span>View Details</span>
@@ -1037,6 +1047,7 @@
                 <p class="rf-event-desc">
                   [EVENT DESCRIPTION PLACEHOLDER] Put your knowledge of robotics, AI, computing history, and emerging tech to the ultimate test.
                 </p>
+                <div class="rf-event-specs" data-event-specs="tech-quiz"></div>
                 <div class="rf-event-footer">
                   <button type="button" class="btn rf-btn-details w-100" data-event-details="tech-quiz">
                     <span>View Details</span>
@@ -2800,11 +2811,17 @@
        FOOTER LANDMARK
        ===================================================================== -->
   <footer class="rf-footer py-4">
-    <div class="container d-flex flex-column flex-md-row align-items-center justify-content-between gap-3">
-      <p class="rf-footer-copy mb-0">
-        &copy; ROBOFIESTA 2027 &bull; Organized by RVITM, Bengaluru
-      </p>
-      <nav aria-label="Footer Navigation" class="rf-footer-links d-flex flex-wrap justify-content-center gap-3">
+    <div class="container d-flex flex-column flex-lg-row align-items-start align-items-lg-center justify-content-between gap-3">
+      <div class="rf-footer-brand">
+        <p class="rf-footer-title mb-1">ROBO<span class="rf-accent-text">FIESTA</span></p>
+        <p class="rf-footer-copy mb-0">
+          Organized by R.V. Institute of Technology and Management
+        </p>
+        <p class="rf-footer-copy mb-0">
+          Bengaluru, Karnataka, India.
+        </p>
+      </div>
+      <nav aria-label="Footer Navigation" class="rf-footer-links d-flex flex-wrap justify-content-start justify-content-lg-end gap-3">
         <a href="#home" class="rf-footer-link rf-inline-scroll">Home</a>
         <a href="#about" class="rf-footer-link rf-inline-scroll">About</a>
         <a href="#rvitm" class="rf-footer-link rf-inline-scroll">RVITM</a>
@@ -2828,7 +2845,7 @@
   ></script>
 
   <!-- Central Fest Configuration & Main Application Script -->
-  <script src="js/config.js" defer></script>
-  <script src="js/script.js" defer></script>
+  <script src="js/config.js?v=2027.3" defer></script>
+  <script src="js/script.js?v=2027.3" defer></script>
 </body>
 </html>

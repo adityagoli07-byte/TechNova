@@ -162,6 +162,8 @@ button:focus-visible {
 .rf-brand {
   color: var(--rf-text-primary);
   text-decoration: none;
+  min-width: 0;
+  max-width: calc(100% - 6.5rem);
 }
 
 .rf-brand:hover,
@@ -170,6 +172,7 @@ button:focus-visible {
 }
 
 .rf-logo-mark {
+  flex: 0 0 auto;
   display: inline-flex;
   width: 2.2rem;
   height: 2.2rem;
@@ -181,11 +184,26 @@ button:focus-visible {
   transform: rotate(-6deg) scale(1.05);
 }
 
+.rf-brand-stack {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.15;
+}
+
 .rf-brand-text {
   font-family: var(--rf-font-display);
   font-weight: 800;
-  font-size: 1.15rem;
+  font-size: 1.05rem;
   letter-spacing: 0.08em;
+}
+
+.rf-brand-sub {
+  font-size: 0.58rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: var(--rf-text-secondary);
+  line-height: 1.25;
 }
 
 /* Mobile Hamburger Toggle */
@@ -1294,7 +1312,37 @@ button:focus-visible {
   font-size: 0.92rem;
   line-height: 1.65;
   color: var(--rf-text-secondary);
-  margin-bottom: 1.35rem;
+  margin-bottom: 1rem;
+}
+
+.rf-event-specs {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 0.75rem 0.85rem;
+  margin-bottom: 1.15rem;
+  border-radius: var(--rf-radius-md);
+  background: var(--rf-surface-subtle);
+  border: 1px solid var(--rf-border-glass);
+}
+
+.rf-event-spec-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: var(--rf-text-secondary);
+  overflow-wrap: anywhere;
+}
+
+.rf-event-spec-row i {
+  margin-top: 0.18rem;
+  flex: 0 0 auto;
+}
+
+.rf-event-spec-row strong {
+  color: var(--rf-text-primary);
 }
 
 .rf-event-footer {
@@ -2590,8 +2638,17 @@ button:focus-visible {
     padding: 7.5rem 0 4rem;
   }
 
+  .rf-brand {
+    max-width: none;
+  }
+
   .rf-brand-text {
-    font-size: 1.25rem;
+    font-size: 1.2rem;
+  }
+
+  .rf-brand-sub {
+    font-size: 0.68rem;
+    white-space: nowrap;
   }
 
   .rf-hero-subtitle {
@@ -2870,8 +2927,17 @@ button:focus-visible {
   transition: var(--rf-theme-transition);
 }
 
+.rf-footer-title {
+  font-family: var(--rf-font-display);
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--rf-text-primary);
+}
+
 .rf-footer-copy {
-  font-size: 0.82rem;
+  font-size: 0.84rem;
+  line-height: 1.55;
   color: var(--rf-text-muted);
 }
 
