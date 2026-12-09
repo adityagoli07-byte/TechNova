@@ -1,0 +1,232 @@
+/* ==========================================================================
+   RoboFiesta - Design System & Mobile-First Base Styles
+   ========================================================================== */
+
+:root {
+  /* Core Palette */
+  --rf-bg-primary: #111318;
+  --rf-bg-secondary: #181b22;
+  --rf-bg-elevated: rgba(28, 32, 41, 0.65);
+
+  /* Accent Colors */
+  --rf-accent: #ff5e1a;
+  --rf-accent-hover: #ff773d;
+  --rf-accent-glow: rgba(255, 94, 26, 0.35);
+
+  /* Typography Colors */
+  --rf-text-primary: #ffffff;
+  --rf-text-secondary: #c5cbd8;
+  --rf-text-muted: #8b94a7;
+
+  /* Borders & Glassmorphism */
+  --rf-border-glass: rgba(255, 255, 255, 0.12);
+  --rf-border-accent: rgba(255, 94, 26, 0.45);
+  --rf-glass-blur: 16px;
+
+  /* Typography Families */
+  --rf-font-display: "Orbitron", sans-serif;
+  --rf-font-body: "Inter", system-ui, -apple-system, sans-serif;
+
+  /* Radii & Motion */
+  --rf-radius-lg: 1rem;
+  --rf-radius-md: 0.75rem;
+  --rf-transition: 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Mobile-First Base Reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+.rf-body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  font-family: var(--rf-font-body);
+  color: var(--rf-text-primary);
+  background-color: var(--rf-bg-primary);
+  background-image:
+    radial-gradient(circle at 15% 15%, rgba(255, 94, 26, 0.14), transparent 40%),
+    radial-gradient(circle at 85% 80%, rgba(255, 94, 26, 0.08), transparent 45%),
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+  -webkit-font-smoothing: antialiased;
+}
+
+.rf-main {
+  flex: 1 0 auto;
+}
+
+/* Header & Brand */
+.rf-header {
+  border-bottom: 1px solid var(--rf-border-glass);
+  background: rgba(17, 19, 24, 0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.rf-brand {
+  font-family: var(--rf-font-display);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  font-size: 1.125rem;
+  color: var(--rf-text-primary);
+}
+
+.rf-accent-text,
+.rf-accent-icon {
+  color: var(--rf-accent);
+}
+
+.rf-status-badge {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--rf-text-secondary);
+  background: rgba(255, 94, 26, 0.14);
+  border: 1px solid var(--rf-border-accent);
+  padding: 0.4rem 0.75rem;
+  border-radius: 999px;
+}
+
+/* Typography (Mobile-First Scale) */
+.rf-eyebrow {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--rf-accent);
+}
+
+.rf-title {
+  font-family: var(--rf-font-display);
+  font-weight: 800;
+  font-size: clamp(2rem, 6vw, 3.5rem);
+  letter-spacing: 0.06em;
+  line-height: 1.15;
+}
+
+.rf-subtitle {
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--rf-text-secondary);
+  max-width: 38rem;
+  margin-inline: auto;
+}
+
+/* Glassmorphism Components */
+.glass-card {
+  background: var(--rf-bg-elevated);
+  border: 1px solid var(--rf-border-glass);
+  border-radius: var(--rf-radius-lg);
+  backdrop-filter: blur(var(--rf-glass-blur));
+  -webkit-backdrop-filter: blur(var(--rf-glass-blur));
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+  transition: transform var(--rf-transition), border-color var(--rf-transition);
+}
+
+.glass-card:hover {
+  border-color: var(--rf-border-accent);
+}
+
+.glass-subcard {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--rf-border-glass);
+  border-radius: var(--rf-radius-md);
+}
+
+.rf-meta-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--rf-text-muted);
+}
+
+.rf-meta-value {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--rf-text-primary);
+}
+
+/* Buttons */
+.rf-btn-primary {
+  background-color: var(--rf-accent);
+  border: 1px solid var(--rf-accent);
+  color: var(--rf-text-primary);
+  font-weight: 600;
+  padding: 0.7rem 1.5rem;
+  border-radius: var(--rf-radius-md);
+  box-shadow: 0 8px 24px var(--rf-accent-glow);
+  transition: transform var(--rf-transition), background-color var(--rf-transition), box-shadow var(--rf-transition);
+}
+
+.rf-btn-primary:hover,
+.rf-btn-primary:focus-visible {
+  background-color: var(--rf-accent-hover);
+  border-color: var(--rf-accent-hover);
+  color: var(--rf-text-primary);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px var(--rf-accent-glow);
+}
+
+.rf-js-status {
+  min-height: 1.5rem;
+  font-size: 0.875rem;
+  color: var(--rf-text-secondary);
+}
+
+/* Footer */
+.rf-footer {
+  border-top: 1px solid var(--rf-border-glass);
+  background: rgba(17, 19, 24, 0.75);
+}
+
+.rf-muted-text {
+  color: var(--rf-text-muted);
+}
+
+/* Animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in-up {
+  animation: fadeInUp 0.6s ease-out both;
+}
+
+/* Responsive Breakpoints (Mobile-First) */
+@media (min-width: 768px) {
+  .rf-brand {
+    font-size: 1.25rem;
+  }
+
+  .rf-subtitle {
+    font-size: 1.05rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .fade-in-up,
+  .glass-card,
+  .rf-btn-primary {
+    animation: none;
+    transition: none;
+  }
+}
