@@ -15,10 +15,11 @@ Official frontend website for **RoboFiesta**, a college robotics festival and ha
 
 ```text
 RoboFiesta/
-├── index.html          # Complete single-page website (Home, About, Events, Schedule, Registration, Sponsors, FAQ, Contact)
+├── index.html          # Complete single-page website (Home, About, RVITM, Events, Schedule, Registration, Sponsors, Team, FAQ, Contact)
 ├── css/
 │   └── style.css       # Design system, dark/light theme tokens, animations, responsive styles
 ├── js/
+│   ├── config.js       # Central editable configuration for all RoboFiesta 2027 & RVITM fest details
 │   └── script.js       # Theme toggle, live countdown, scroll animations, event filter/modal, schedule tabs, form validation
 ├── assets/
 │   └── images/         # Media & image assets directory

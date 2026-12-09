@@ -5,18 +5,19 @@
 "use strict";
 
 /**
- * Single-source live countdown configuration.
- * Replace `targetDate` with the confirmed official opening ISO date/time,
- * e.g., "2026-04-10T09:00:00". Keep `null` while using the rolling placeholder.
+ * Fallback countdown configuration if `window.ROBOFIESTA_CONFIG` is absent.
+ * All primary fest data should be edited in `js/config.js`.
  */
-const RF_COUNTDOWN_CONFIG = {
-  targetDate: null, // [PLACEHOLDER DATE — SET OFFICIAL OPENING DATE HERE]
+const RF_DEFAULT_COUNTDOWN = {
+  targetDate: null,
   placeholderDaysAhead: 30,
-  completedMessage: "RoboFiesta Has Officially Begun!",
+  targetLabel: "[OFFICIAL 2027 DATE PLACEHOLDER]",
+  completedMessage: "RoboFiesta 2027 Has Officially Begun!",
 };
 
 document.addEventListener("DOMContentLoaded", () => {
   document.documentElement.classList.add("rf-js");
+  applyCentralConfig();
   initThemeToggle();
   initStickyNavbar();
   initSmoothNavigation();
@@ -29,6 +30,103 @@ document.addEventListener("DOMContentLoaded", () => {
   initSponsorLinks();
   initContactForm();
 });
+
+/**
+ * Hydrates configurable text, statistics, RVITM links, organizing team,
+ * and contact social links from `window.ROBOFIESTA_CONFIG` (js/config.js).
+ */
+function applyCentralConfig() {
+  const cfg = window.ROBOFIESTA_CONFIG;
+  if (!cfg) return;
+
+  const resolvePath = (obj, path) =>
+    path.split(".").reduce((acc, key) => (acc && acc[key] !== undefined ? acc[key] : undefined), obj);
+
+  document.querySelectorAll("[data-config]").forEach((el) => {
+    const val = resolvePath(cfg, el.dataset.config);
+    if (typeof val === "string" && val.trim() !== "") {
+      el.textContent = val;
+    }
+  });
+
+  // Hydrate Statistics cards (6 cards)
+  if (Array.isArray(cfg.statistics)) {
+    cfg.statistics.forEach((stat) => {
+      const card = document.querySelector(`[data-stat-id="${stat.id}"]`);
+      if (!card) return;
+      card.dataset.statTarget = stat.target !== null && stat.target !== undefined ? String(stat.target) : "";
+      card.dataset.statSuffix = stat.suffix || "";
+      const displayEl = card.querySelector("[data-stat-display]");
+      if (displayEl && stat.placeholder) displayEl.textContent = stat.placeholder;
+      const labelEl = card.querySelector(".rf-stat-label");
+      if (labelEl && stat.label) labelEl.textContent = stat.label;
+    });
+  }
+
+  // Hydrate RVITM & Maps links
+  if (cfg.rvitm) {
+    const webLink = document.getElementById("rfRvitmWebsiteLink");
+    if (webLink && cfg.rvitm.officialWebsite) webLink.href = cfg.rvitm.officialWebsite;
+    const mapsLink = document.getElementById("rfRvitmMapsLink");
+    if (mapsLink && cfg.rvitm.mapsDirectionsUrl) mapsLink.href = cfg.rvitm.mapsDirectionsUrl;
+  }
+
+  if (cfg.contact) {
+    const contactMaps = document.getElementById("rfContactMapsLink");
+    if (contactMaps && cfg.contact.mapsDirectionsUrl) contactMaps.href = cfg.contact.mapsDirectionsUrl;
+
+    if (cfg.contact.socials) {
+      Object.entries(cfg.contact.socials).forEach(([key, url]) => {
+        const socialLink = document.querySelector(`[data-social-key="${key}"]`);
+        if (socialLink && typeof url === "string" && /^https?:\/\//i.test(url.trim())) {
+          socialLink.href = url.trim();
+          socialLink.removeAttribute("data-placeholder-link");
+          socialLink.removeAttribute("aria-disabled");
+        }
+      });
+    }
+  }
+
+  // Hydrate Organizing Team cards
+  const teamGrid = document.getElementById("rfTeamGrid");
+  if (teamGrid && Array.isArray(cfg.organizingTeam) && cfg.organizingTeam.length) {
+    teamGrid.innerHTML = "";
+    cfg.organizingTeam.forEach((member, idx) => {
+      const col = document.createElement("div");
+      col.className = "col-12 col-sm-6 col-lg-3";
+      const card = document.createElement("article");
+      card.className = "rf-team-card glass-surface rf-scroll-reveal h-100";
+      card.dataset.revealDelay = String(idx * 80);
+
+      const avatar = document.createElement("div");
+      avatar.className = "rf-team-avatar";
+      const icon = document.createElement("i");
+      icon.className = member.icon || "fa-solid fa-user";
+      icon.setAttribute("aria-hidden", "true");
+      avatar.appendChild(icon);
+
+      const role = document.createElement("span");
+      role.className = "rf-sponsor-cat";
+      role.textContent = member.role;
+
+      const name = document.createElement("h3");
+      name.className = "rf-team-name";
+      name.textContent = member.name;
+
+      const affil = document.createElement("p");
+      affil.className = "rf-team-affil mb-2";
+      affil.textContent = member.affiliation;
+
+      const contact = document.createElement("span");
+      contact.className = "rf-team-contact";
+      contact.textContent = member.contact;
+
+      card.append(avatar, role, name, affil, contact);
+      col.appendChild(card);
+      teamGrid.appendChild(col);
+    });
+  }
+}
 
 /**
  * Toggles the frosted glass background on scroll.
@@ -185,20 +283,26 @@ function initHeroCountdown() {
 
   if (!daysEl || !hoursEl || !minutesEl || !secondsEl) return;
 
-  const targetDateObj = RF_COUNTDOWN_CONFIG.targetDate
-    ? new Date(RF_COUNTDOWN_CONFIG.targetDate)
-    : new Date(Date.now() + RF_COUNTDOWN_CONFIG.placeholderDaysAhead * 24 * 60 * 60 * 1000);
+  const countdownCfg = (window.ROBOFIESTA_CONFIG && window.ROBOFIESTA_CONFIG.countdown) || RF_DEFAULT_COUNTDOWN;
+
+  const targetDateObj = countdownCfg.targetDate
+    ? new Date(countdownCfg.targetDate)
+    : new Date(Date.now() + (countdownCfg.placeholderDaysAhead || 30) * 24 * 60 * 60 * 1000);
 
   const targetMs = Number.isFinite(targetDateObj.getTime())
     ? targetDateObj.getTime()
     : Date.now();
 
-  if (targetLabelEl && RF_COUNTDOWN_CONFIG.targetDate && Number.isFinite(targetDateObj.getTime())) {
-    targetLabelEl.textContent = targetDateObj.toLocaleDateString(undefined, {
-      year: "numeric",
-      month: "short",
-      day: "numeric",
-    });
+  if (targetLabelEl) {
+    if (countdownCfg.targetDate && Number.isFinite(targetDateObj.getTime())) {
+      targetLabelEl.textContent = targetDateObj.toLocaleDateString(undefined, {
+        year: "numeric",
+        month: "short",
+        day: "numeric",
+      });
+    } else if (countdownCfg.targetLabel) {
+      targetLabelEl.textContent = countdownCfg.targetLabel;
+    }
   }
 
   const pad = (value) => String(Math.max(0, value)).padStart(2, "0");
@@ -214,7 +318,7 @@ function initHeroCountdown() {
       secondsEl.textContent = "00";
       if (wrapEl) wrapEl.classList.add("is-complete");
       if (messageEl) {
-        messageEl.textContent = RF_COUNTDOWN_CONFIG.completedMessage;
+        messageEl.textContent = countdownCfg.completedMessage || RF_DEFAULT_COUNTDOWN.completedMessage;
         messageEl.classList.remove("d-none");
       }
       if (timerId !== null) {
@@ -335,98 +439,12 @@ function initStatCounters() {
  * Placeholder event dataset powering the Event Details modal.
  * Replace placeholder strings with official event rules, prizes, and contacts.
  */
-const RF_EVENTS = {
-  "robo-wars": {
-    name: "Robo Wars",
-    category: "Robotics",
-    description:
-      "[EVENT DESCRIPTION PLACEHOLDER] — Custom-built combat robots go head-to-head inside a secured arena. Design for durability, traction, and mechanical dominance.",
-    teamSize: "[TEAM SIZE PLACEHOLDER]",
-    prize: "[PRIZE INFORMATION PLACEHOLDER]",
-    contact: "[COORDINATOR CONTACT PLACEHOLDER]",
-    rules: [
-      "[WEIGHT & DIMENSION LIMITS PLACEHOLDER]",
-      "[ALLOWED WEAPONRY & SAFETY INSPECTION PLACEHOLDER]",
-      "[MATCH DURATION & KNOCKOUT SCORING PLACEHOLDER]",
-      "[BATTERY & VOLTAGE RESTRICTIONS PLACEHOLDER]",
-    ],
-  },
-  "line-follower": {
-    name: "Line Follower Challenge",
-    category: "Robotics",
-    description:
-      "[EVENT DESCRIPTION PLACEHOLDER] — Autonomous robots race along a winding track with sharp turns and intersections using sensor calibration and control algorithms.",
-    teamSize: "[TEAM SIZE PLACEHOLDER]",
-    prize: "[PRIZE INFORMATION PLACEHOLDER]",
-    contact: "[COORDINATOR CONTACT PLACEHOLDER]",
-    rules: [
-      "[BOT DIMENSION & SENSOR PLACEMENT PLACEHOLDER]",
-      "[AUTONOMOUS OPERATION & NO REMOTE CONTROL RULE PLACEHOLDER]",
-      "[TRACK TIME TRIALS & PENALTY SCORING PLACEHOLDER]",
-      "[CALIBRATION & RETRY LIMIT PLACEHOLDER]",
-    ],
-  },
-  "robo-soccer": {
-    name: "Robo Soccer",
-    category: "Robotics",
-    description:
-      "[EVENT DESCRIPTION PLACEHOLDER] — Fast-paced robotic soccer tournament testing maneuvering speed, ball control, and tactical teamwork on the pitch.",
-    teamSize: "[TEAM SIZE PLACEHOLDER]",
-    prize: "[PRIZE INFORMATION PLACEHOLDER]",
-    contact: "[COORDINATOR CONTACT PLACEHOLDER]",
-    rules: [
-      "[BOT SIZE, WEIGHT & KICKER MECHANISM PLACEHOLDER]",
-      "[MATCH HALVES & GOAL SCORING RULES PLACEHOLDER]",
-      "[WIRED / WIRELESS CONTROL GUIDELINES PLACEHOLDER]",
-      "[FOULS, RESTARTS & TIE-BREAKER PLACEHOLDER]",
-    ],
-  },
-  "coding-challenge": {
-    name: "Coding Challenge",
-    category: "Coding",
-    description:
-      "[EVENT DESCRIPTION PLACEHOLDER] — Competitive programming contest focused on algorithms, data structures, and rapid problem-solving.",
-    teamSize: "[TEAM SIZE PLACEHOLDER]",
-    prize: "[PRIZE INFORMATION PLACEHOLDER]",
-    contact: "[COORDINATOR CONTACT PLACEHOLDER]",
-    rules: [
-      "[SUPPORTED PROGRAMMING LANGUAGES PLACEHOLDER]",
-      "[ROUND DURATION & PROBLEM FORMAT PLACEHOLDER]",
-      "[PLAGIARISM & CODE INTEGRITY GUIDELINES PLACEHOLDER]",
-      "[SCORING & TIME-PENALTY TIEBREAKER PLACEHOLDER]",
-    ],
-  },
-  "innovation-expo": {
-    name: "Innovation Expo",
-    category: "Innovation",
-    description:
-      "[EVENT DESCRIPTION PLACEHOLDER] — Exhibition platform for teams to demonstrate working hardware prototypes, robotics solutions, and smart engineering projects.",
-    teamSize: "[TEAM SIZE PLACEHOLDER]",
-    prize: "[PRIZE INFORMATION PLACEHOLDER]",
-    contact: "[COORDINATOR CONTACT PLACEHOLDER]",
-    rules: [
-      "[PROTOTYPE READINESS & DEMO SETUP PLACEHOLDER]",
-      "[PITCH DURATION & Q&A FORMAT PLACEHOLDER]",
-      "[JUDGING CRITERIA: INNOVATION, FEASIBILITY, IMPACT PLACEHOLDER]",
-      "[POWER & TABLE SPACE ALLOCATION PLACEHOLDER]",
-    ],
-  },
-  "tech-quiz": {
-    name: "Tech Quiz",
-    category: "Quiz",
-    description:
-      "[EVENT DESCRIPTION PLACEHOLDER] — Multi-round quiz covering robotics, AI, electronics, computing breakthroughs, and engineering trivia.",
-    teamSize: "[TEAM SIZE PLACEHOLDER]",
-    prize: "[PRIZE INFORMATION PLACEHOLDER]",
-    contact: "[COORDINATOR CONTACT PLACEHOLDER]",
-    rules: [
-      "[PRELIMINARY & FINALS ROUND STRUCTURE PLACEHOLDER]",
-      "[BUZZER & NEGATIVE MARKING RULES PLACEHOLDER]",
-      "[NO EXTERNAL ELECTRONIC DEVICES POLICY PLACEHOLDER]",
-      "[QUIZMASTER FINAL DECISION CLAUSE PLACEHOLDER]",
-    ],
-  },
-};
+function getEventsCatalog() {
+  if (window.ROBOFIESTA_CONFIG && window.ROBOFIESTA_CONFIG.events) {
+    return window.ROBOFIESTA_CONFIG.events;
+  }
+  return {};
+}
 
 /**
  * Powers category filtering, live name search, empty-state reset,
@@ -436,6 +454,7 @@ function initEventsSection() {
   const grid = document.getElementById("rfEventsGrid");
   if (!grid) return;
 
+  const eventsCatalog = getEventsCatalog();
   const eventCols = Array.from(grid.querySelectorAll(".rf-event-col"));
   const filterButtons = Array.from(document.querySelectorAll(".rf-filter-btn"));
   const searchInput = document.getElementById("rfEventSearch");
@@ -443,6 +462,17 @@ function initEventsSection() {
   const countEl = document.getElementById("rfEventsCount");
   const emptyEl = document.getElementById("rfEventsEmpty");
   const resetBtn = document.getElementById("rfResetEventsBtn");
+
+  // Sync event card descriptions from central config
+  eventCols.forEach((col) => {
+    const detailsBtn = col.querySelector("[data-event-details]");
+    const descEl = col.querySelector(".rf-event-desc");
+    if (!detailsBtn || !descEl) return;
+    const cfgEvent = eventsCatalog[detailsBtn.dataset.eventDetails];
+    if (cfgEvent && cfgEvent.shortDescription) {
+      descEl.textContent = cfgEvent.shortDescription;
+    }
+  });
 
   let activeCategory = "all";
   let searchQuery = "";
@@ -528,6 +558,7 @@ function initEventsSection() {
   const modalCategory = document.getElementById("rfModalCategory");
   const modalDesc = document.getElementById("rfModalDesc");
   const modalTeamSize = document.getElementById("rfModalTeamSize");
+  const modalFee = document.getElementById("rfModalFee");
   const modalPrize = document.getElementById("rfModalPrize");
   const modalContact = document.getElementById("rfModalContact");
   const modalRules = document.getElementById("rfModalRules");
@@ -540,19 +571,20 @@ function initEventsSection() {
   document.querySelectorAll("[data-event-details]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const eventKey = btn.dataset.eventDetails;
-      const eventData = RF_EVENTS[eventKey];
+      const eventData = eventsCatalog[eventKey];
       if (!eventData) return;
 
       if (modalTitle) modalTitle.textContent = eventData.name;
-      if (modalCategory) modalCategory.textContent = eventData.category;
+      if (modalCategory) modalCategory.textContent = eventData.categoryLabel || eventData.category;
       if (modalDesc) modalDesc.textContent = eventData.description;
       if (modalTeamSize) modalTeamSize.textContent = eventData.teamSize;
-      if (modalPrize) modalPrize.textContent = eventData.prize;
-      if (modalContact) modalContact.textContent = eventData.contact;
+      if (modalFee) modalFee.textContent = eventData.registrationFee || "[REGISTRATION FEE PLACEHOLDER]";
+      if (modalPrize) modalPrize.textContent = eventData.prizeMoney || "[PRIZE MONEY PLACEHOLDER]";
+      if (modalContact) modalContact.textContent = eventData.coordinator || "[COORDINATOR PLACEHOLDER]";
 
       if (modalRules) {
         modalRules.innerHTML = "";
-        eventData.rules.forEach((rule) => {
+        (eventData.rules || []).forEach((rule) => {
           const li = document.createElement("li");
           li.textContent = rule;
           modalRules.appendChild(li);
@@ -609,14 +641,16 @@ function initScheduleSection() {
  * Placeholder team size limits per event for frontend validation.
  * Replace limits once official event rulebooks are finalized.
  */
-const RF_EVENT_TEAM_LIMITS = {
-  "robo-wars": { label: "Robo Wars", min: 2, max: 5 },
-  "line-follower": { label: "Line Follower Challenge", min: 1, max: 4 },
-  "robo-soccer": { label: "Robo Soccer", min: 2, max: 4 },
-  "coding-challenge": { label: "Coding Challenge", min: 1, max: 2 },
-  "innovation-expo": { label: "Innovation Expo", min: 1, max: 4 },
-  "tech-quiz": { label: "Tech Quiz", min: 1, max: 2 },
-};
+function getEventTeamLimits() {
+  const eventsCfg = window.ROBOFIESTA_CONFIG && window.ROBOFIESTA_CONFIG.events;
+  if (!eventsCfg) return {};
+  return Object.fromEntries(
+    Object.entries(eventsCfg).map(([key, ev]) => [
+      key,
+      { label: ev.name, min: ev.minTeamSize || 1, max: ev.maxTeamSize || 10 },
+    ])
+  );
+}
 
 /**
  * Updates validation classes, ARIA error state, and error message text for a field.
@@ -695,12 +729,13 @@ function initRegistrationForm() {
   const registerAnotherBtn = document.getElementById("rfRegisterAnotherBtn");
 
   // Allow Event Details modal "Register Now" CTA to pre-select that event
+  const eventTeamLimits = getEventTeamLimits();
   const modalRegisterBtn = document.getElementById("rfModalRegisterBtn");
   const modalTitleEl = document.getElementById("rfModalTitle");
   if (modalRegisterBtn && modalTitleEl && eventSelectEl) {
     modalRegisterBtn.addEventListener("click", () => {
       const currentTitle = modalTitleEl.textContent.trim();
-      const matchedEntry = Object.entries(RF_EVENT_TEAM_LIMITS).find(
+      const matchedEntry = Object.entries(eventTeamLimits).find(
         ([, cfg]) => cfg.label === currentTitle
       );
       if (matchedEntry) {
@@ -716,7 +751,7 @@ function initRegistrationForm() {
   const updateTeamSizeConstraint = () => {
     if (!eventSelectEl || !teamSizeEl || !teamLimitHintEl) return;
     const selectedKey = eventSelectEl.value;
-    const limit = RF_EVENT_TEAM_LIMITS[selectedKey];
+    const limit = eventTeamLimits[selectedKey];
 
     if (!limit) {
       teamSizeEl.min = "1";
@@ -743,7 +778,7 @@ function initRegistrationForm() {
     }
 
     const selectedKey = eventSelectEl ? eventSelectEl.value : "";
-    const limit = RF_EVENT_TEAM_LIMITS[selectedKey];
+    const limit = eventTeamLimits[selectedKey];
     if (limit && (numericValue < limit.min || numericValue > limit.max)) {
       return setFormFieldState(
         teamSizeEl,
@@ -891,8 +926,8 @@ function initRegistrationForm() {
     const participantName = fullNameEl ? fullNameEl.value.trim() : "Participant";
     const selectedEventKey = eventSelectEl ? eventSelectEl.value : "";
     const selectedEventLabel =
-      (RF_EVENT_TEAM_LIMITS[selectedEventKey] && RF_EVENT_TEAM_LIMITS[selectedEventKey].label) ||
-      "RoboFiesta";
+      (eventTeamLimits[selectedEventKey] && eventTeamLimits[selectedEventKey].label) ||
+      "RoboFiesta 2027";
 
     isSubmitting = true;
     setFormSubmittingState(submitBtn, true);

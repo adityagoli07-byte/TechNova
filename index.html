@@ -5,18 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta
     name="description"
-    content="RoboFiesta — Experience the future of technology, creativity and intelligent machines. [COLLEGE NAME PLACEHOLDER]."
+    content="RoboFiesta 2027 — Technical and Robotics Fest organized by R.V. Institute of Technology and Management (RVITM), Bengaluru, Karnataka."
   />
   <meta
     name="keywords"
-    content="RoboFiesta, robotics festival, college hackathon, robo wars, line follower, robo soccer, innovation expo"
+    content="RoboFiesta 2027, RVITM, R.V. Institute of Technology and Management, Bengaluru, robotics fest, technical fest, robo wars"
   />
   <meta name="robots" content="index, follow" />
   <meta name="theme-color" content="#0e1015" />
-  <meta property="og:title" content="RoboFiesta | Where Innovation Meets Robotics" />
+  <meta property="og:title" content="RoboFiesta 2027 | Organized by RVITM, Bengaluru" />
   <meta
     property="og:description"
-    content="Experience the future of technology, creativity and intelligent machines at RoboFiesta."
+    content="Experience the future of technology, creativity and intelligent machines at RoboFiesta 2027, organized by RVITM, Bengaluru."
   />
   <meta property="og:type" content="website" />
   <link
@@ -24,7 +24,7 @@
     type="image/svg+xml"
     href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%230e1015'/%3E%3Crect x='9' y='13' width='22' height='14' rx='5' fill='none' stroke='%23ff5e1a' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='20' r='2.3' fill='%23ff5e1a'/%3E%3Ccircle cx='24' cy='20' r='2.3' fill='%23ff5e1a'/%3E%3C/svg%3E"
   />
-  <title>RoboFiesta | Where Innovation Meets Robotics</title>
+  <title>RoboFiesta 2027 | RVITM Technical &amp; Robotics Fest</title>
 
   <!-- CDN Preconnects for faster asset loading -->
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
@@ -134,6 +134,9 @@
               <a class="nav-link rf-nav-link" href="#about">About</a>
             </li>
             <li class="nav-item">
+              <a class="nav-link rf-nav-link" href="#rvitm">RVITM</a>
+            </li>
+            <li class="nav-item">
               <a class="nav-link rf-nav-link" href="#events">Events</a>
             </li>
             <li class="nav-item">
@@ -183,7 +186,15 @@
             <div class="rf-hero-content">
               <div class="rf-eyebrow-pill rf-reveal mb-3">
                 <span class="rf-pulse-dot" aria-hidden="true"></span>
-                <span>[COLLEGE NAME PLACEHOLDER] &bull; ROBOTICS FEST</span>
+                <span data-config="branding.heroEyebrow">TECHNICAL &amp; ROBOTICS FEST &bull; BENGALURU, KARNATAKA</span>
+              </div>
+
+              <div class="rf-hero-fest-id rf-reveal rf-delay-1 mb-3">
+                <p class="rf-hero-fest-name mb-1" data-config="branding.festTitle">ROBOFIESTA 2027</p>
+                <p class="rf-hero-org mb-1" data-config="branding.organizedBy">Organized by RVITM</p>
+                <p class="rf-hero-inst mb-0" data-config="branding.institutionFull">
+                  R.V. Institute of Technology and Management (RVITM)
+                </p>
               </div>
 
               <h1 id="hero-heading" class="rf-hero-title rf-reveal rf-delay-1 mb-3">
@@ -191,8 +202,8 @@
                 <span class="rf-title-accent">ROBOTICS</span>
               </h1>
 
-              <p class="rf-hero-subtitle rf-reveal rf-delay-2 mb-4">
-                Experience the future of technology, creativity and intelligent machines at RoboFiesta.
+              <p class="rf-hero-subtitle rf-reveal rf-delay-2 mb-4" data-config="branding.heroSubtitle">
+                Experience the future of technology, creativity and intelligent machines at RoboFiesta 2027.
               </p>
 
               <!-- Fest Date & Venue Placeholders -->
@@ -201,14 +212,14 @@
                   <i class="fa-regular fa-calendar-days rf-accent-text" aria-hidden="true"></i>
                   <div>
                     <span class="rf-meta-label">Fest Date</span>
-                    <strong class="rf-meta-value">[DATE PLACEHOLDER]</strong>
+                    <strong class="rf-meta-value" data-config="festInfo.dates">[FEST DATES 2027 PLACEHOLDER]</strong>
                   </div>
                 </div>
                 <div class="rf-meta-chip glass-surface">
                   <i class="fa-solid fa-location-dot rf-accent-text" aria-hidden="true"></i>
                   <div>
                     <span class="rf-meta-label">Venue</span>
-                    <strong class="rf-meta-value">[VENUE PLACEHOLDER]</strong>
+                    <strong class="rf-meta-value" data-config="festInfo.venue">RVITM Campus, Bengaluru — [AUDITORIUM / ARENA PLACEHOLDER]</strong>
                   </div>
                 </div>
               </div>
@@ -352,7 +363,7 @@
                   </div>
                   <div class="text-end">
                     <span class="rf-telemetry-label">EDITION</span>
-                    <span class="rf-telemetry-val">[EDITION PLACEHOLDER]</span>
+                    <span class="rf-telemetry-val" data-config="branding.editionTag">2027 EDITION</span>
                   </div>
                 </div>
               </div>
@@ -545,83 +556,232 @@
         </div>
 
         <!-- ===============================================================
-             SECTION 2: ANIMATED STATISTICS
-             To animate a live number later, set data-stat-target="25" (etc.)
+             SECTION 2: ANIMATED STATISTICS (6 CARDS)
+             Editable in js/config.js -> ROBOFIESTA_CONFIG.statistics
              =============================================================== -->
-        <div class="rf-stats-block" aria-label="RoboFiesta Key Statistics">
-          <div class="row g-3 g-lg-4">
-            <!-- Stat 1: Events -->
-            <div class="col-12 col-sm-6 col-lg-3">
-              <div
-                class="rf-stat-card glass-surface rf-scroll-reveal h-100"
-                data-reveal-delay="0"
-                data-stat-target=""
-                data-stat-suffix="+"
-              >
-                <div class="rf-stat-icon">
-                  <i class="fa-solid fa-calendar-check" aria-hidden="true"></i>
-                </div>
+        <div class="rf-stats-block mb-5" aria-label="RoboFiesta Key Statistics">
+          <div class="row g-3 g-lg-4" id="rfStatsGrid">
+            <!-- Stat 1: Total Participants -->
+            <div class="col-12 col-sm-6 col-lg-4">
+              <div class="rf-stat-card glass-surface rf-scroll-reveal h-100" data-stat-id="participants" data-reveal-delay="0" data-stat-target="" data-stat-suffix="+">
+                <div class="rf-stat-icon"><i class="fa-solid fa-users" aria-hidden="true"></i></div>
+                <div class="rf-stat-value" data-stat-display>[TOTAL PARTICIPANTS]</div>
+                <div class="rf-stat-label">Total Participants</div>
+                <div class="rf-stat-bar" aria-hidden="true"><span class="rf-stat-bar-fill"></span></div>
+              </div>
+            </div>
+
+            <!-- Stat 2: Number of Events -->
+            <div class="col-12 col-sm-6 col-lg-4">
+              <div class="rf-stat-card glass-surface rf-scroll-reveal h-100" data-stat-id="events" data-reveal-delay="70" data-stat-target="" data-stat-suffix="+">
+                <div class="rf-stat-icon"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i></div>
                 <div class="rf-stat-value" data-stat-display>[NUMBER OF EVENTS]</div>
-                <div class="rf-stat-label">Events</div>
-                <div class="rf-stat-bar" aria-hidden="true">
-                  <span class="rf-stat-bar-fill"></span>
-                </div>
+                <div class="rf-stat-label">Number of Events</div>
+                <div class="rf-stat-bar" aria-hidden="true"><span class="rf-stat-bar-fill"></span></div>
               </div>
             </div>
 
-            <!-- Stat 2: Participants -->
-            <div class="col-12 col-sm-6 col-lg-3">
-              <div
-                class="rf-stat-card glass-surface rf-scroll-reveal h-100"
-                data-reveal-delay="100"
-                data-stat-target=""
-                data-stat-suffix="+"
-              >
-                <div class="rf-stat-icon">
-                  <i class="fa-solid fa-users" aria-hidden="true"></i>
-                </div>
-                <div class="rf-stat-value" data-stat-display>[NUMBER OF PARTICIPANTS]</div>
-                <div class="rf-stat-label">Participants</div>
-                <div class="rf-stat-bar" aria-hidden="true">
-                  <span class="rf-stat-bar-fill"></span>
-                </div>
+            <!-- Stat 3: Participating Colleges -->
+            <div class="col-12 col-sm-6 col-lg-4">
+              <div class="rf-stat-card glass-surface rf-scroll-reveal h-100" data-stat-id="colleges" data-reveal-delay="140" data-stat-target="" data-stat-suffix="+">
+                <div class="rf-stat-icon"><i class="fa-solid fa-building-columns" aria-hidden="true"></i></div>
+                <div class="rf-stat-value" data-stat-display>[PARTICIPATING COLLEGES]</div>
+                <div class="rf-stat-label">Participating Colleges</div>
+                <div class="rf-stat-bar" aria-hidden="true"><span class="rf-stat-bar-fill"></span></div>
               </div>
             </div>
 
-            <!-- Stat 3: Workshops -->
-            <div class="col-12 col-sm-6 col-lg-3">
-              <div
-                class="rf-stat-card glass-surface rf-scroll-reveal h-100"
-                data-reveal-delay="200"
-                data-stat-target=""
-                data-stat-suffix="+"
-              >
-                <div class="rf-stat-icon">
-                  <i class="fa-solid fa-gears" aria-hidden="true"></i>
-                </div>
+            <!-- Stat 4: Total Teams -->
+            <div class="col-12 col-sm-6 col-lg-4">
+              <div class="rf-stat-card glass-surface rf-scroll-reveal h-100" data-stat-id="teams" data-reveal-delay="210" data-stat-target="" data-stat-suffix="+">
+                <div class="rf-stat-icon"><i class="fa-solid fa-people-group" aria-hidden="true"></i></div>
+                <div class="rf-stat-value" data-stat-display>[TOTAL TEAMS]</div>
+                <div class="rf-stat-label">Total Teams</div>
+                <div class="rf-stat-bar" aria-hidden="true"><span class="rf-stat-bar-fill"></span></div>
+              </div>
+            </div>
+
+            <!-- Stat 5: Total Prize Pool -->
+            <div class="col-12 col-sm-6 col-lg-4">
+              <div class="rf-stat-card glass-surface rf-scroll-reveal h-100" data-stat-id="prizes" data-reveal-delay="280" data-stat-target="" data-stat-suffix="+">
+                <div class="rf-stat-icon"><i class="fa-solid fa-trophy" aria-hidden="true"></i></div>
+                <div class="rf-stat-value" data-stat-display>[TOTAL PRIZE POOL]</div>
+                <div class="rf-stat-label">Total Prize Pool</div>
+                <div class="rf-stat-bar" aria-hidden="true"><span class="rf-stat-bar-fill"></span></div>
+              </div>
+            </div>
+
+            <!-- Stat 6: Number of Workshops -->
+            <div class="col-12 col-sm-6 col-lg-4">
+              <div class="rf-stat-card glass-surface rf-scroll-reveal h-100" data-stat-id="workshops" data-reveal-delay="350" data-stat-target="" data-stat-suffix="+">
+                <div class="rf-stat-icon"><i class="fa-solid fa-gears" aria-hidden="true"></i></div>
                 <div class="rf-stat-value" data-stat-display>[NUMBER OF WORKSHOPS]</div>
-                <div class="rf-stat-label">Workshops</div>
-                <div class="rf-stat-bar" aria-hidden="true">
-                  <span class="rf-stat-bar-fill"></span>
+                <div class="rf-stat-label">Number of Workshops</div>
+                <div class="rf-stat-bar" aria-hidden="true"><span class="rf-stat-bar-fill"></span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===============================================================
+             FEST INFORMATION GRID
+             =============================================================== -->
+        <div class="rf-fest-info-block rf-scroll-reveal" id="fest-info" aria-labelledby="fest-info-heading">
+          <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+            <h3 id="fest-info-heading" class="rf-info-block-title mb-0">
+              <i class="fa-solid fa-circle-nodes rf-accent-text me-2" aria-hidden="true"></i>
+              Fest Information
+            </h3>
+            <span class="rf-countdown-note">Editable centrally in js/config.js</span>
+          </div>
+
+          <div class="row g-3">
+            <div class="col-12 col-md-6 col-lg-4">
+              <div class="rf-info-card glass-surface h-100">
+                <span class="rf-info-icon" aria-hidden="true"><i class="fa-regular fa-calendar-days"></i></span>
+                <div>
+                  <span class="rf-meta-label">Official Fest Dates</span>
+                  <strong class="rf-meta-value" data-config="festInfo.dates">[FEST DATES 2027 PLACEHOLDER]</strong>
                 </div>
               </div>
             </div>
 
-            <!-- Stat 4: Prizes -->
-            <div class="col-12 col-sm-6 col-lg-3">
-              <div
-                class="rf-stat-card glass-surface rf-scroll-reveal h-100"
-                data-reveal-delay="300"
-                data-stat-target=""
-                data-stat-suffix="+"
-              >
-                <div class="rf-stat-icon">
-                  <i class="fa-solid fa-award" aria-hidden="true"></i>
+            <div class="col-12 col-md-6 col-lg-4">
+              <div class="rf-info-card glass-surface h-100">
+                <span class="rf-info-icon" aria-hidden="true"><i class="fa-solid fa-location-dot"></i></span>
+                <div>
+                  <span class="rf-meta-label">RVITM Campus Venue</span>
+                  <strong class="rf-meta-value" data-config="festInfo.venue">RVITM Campus, Bengaluru — [AUDITORIUM / ARENA PLACEHOLDER]</strong>
                 </div>
-                <div class="rf-stat-value" data-stat-display>[NUMBER OF PRIZES]</div>
-                <div class="rf-stat-label">Prizes</div>
-                <div class="rf-stat-bar" aria-hidden="true">
-                  <span class="rf-stat-bar-fill"></span>
+              </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-4">
+              <div class="rf-info-card glass-surface h-100">
+                <span class="rf-info-icon" aria-hidden="true"><i class="fa-solid fa-hourglass-half"></i></span>
+                <div>
+                  <span class="rf-meta-label">Registration Deadline</span>
+                  <strong class="rf-meta-value" data-config="festInfo.registrationDeadline">[REGISTRATION DEADLINE PLACEHOLDER]</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-4">
+              <div class="rf-info-card glass-surface h-100">
+                <span class="rf-info-icon" aria-hidden="true"><i class="fa-solid fa-ticket"></i></span>
+                <div>
+                  <span class="rf-meta-label">Registration Fees</span>
+                  <strong class="rf-meta-value" data-config="festInfo.registrationFees">[REGISTRATION FEES PLACEHOLDER]</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-4">
+              <div class="rf-info-card glass-surface h-100">
+                <span class="rf-info-icon" aria-hidden="true"><i class="fa-regular fa-clock"></i></span>
+                <div>
+                  <span class="rf-meta-label">Event Timings</span>
+                  <strong class="rf-meta-value" data-config="festInfo.eventTimings">[EVENT TIMINGS PLACEHOLDER]</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-4">
+              <div class="rf-info-card glass-surface h-100">
+                <span class="rf-info-icon" aria-hidden="true"><i class="fa-solid fa-microchip"></i></span>
+                <div>
+                  <span class="rf-meta-label">Organizing Department</span>
+                  <strong class="rf-meta-value" data-config="festInfo.organizingDepartment">[ORGANIZING DEPARTMENT PLACEHOLDER]</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         RVITM INFORMATION SECTION
+         =================================================================== -->
+    <section id="rvitm" class="rf-rvitm" aria-labelledby="rvitm-heading">
+      <div class="container position-relative">
+        <div class="row align-items-center gy-4">
+          <div class="col-12 col-lg-7">
+            <div class="rf-scroll-reveal">
+              <div class="rf-section-eyebrow mb-3">
+                <span class="rf-eyebrow-line" aria-hidden="true"></span>
+                <span>HOST INSTITUTION</span>
+              </div>
+              <h2 id="rvitm-heading" class="rf-section-title mb-3">
+                HOSTED AT <span class="rf-title-accent">RVITM, BENGALURU</span>
+              </h2>
+              <h3 class="rf-rvitm-name mb-3" data-config="rvitm.name">
+                R.V. Institute of Technology and Management (RVITM)
+              </h3>
+              <p class="rf-section-lead mb-3" data-config="rvitm.overview">
+                R.V. Institute of Technology and Management (RVITM), located in JP Nagar 8th Phase, Bengaluru, is an engineering institution dedicated to hands-on technical education, applied research, and interdisciplinary innovation.
+              </p>
+              <p class="rf-about-body mb-4" data-config="rvitm.campusInfo">
+                The RVITM Bengaluru campus hosts RoboFiesta 2027 across its laboratories, seminar halls, and open innovation arenas — [SPECIFIC CAMPUS HALLS PLACEHOLDER].
+              </p>
+
+              <div class="rf-rvitm-address glass-surface mb-4">
+                <i class="fa-solid fa-map-pin rf-accent-text" aria-hidden="true"></i>
+                <div>
+                  <span class="rf-meta-label">Campus Location</span>
+                  <strong class="rf-meta-value" data-config="rvitm.address">
+                    Chaithanya Layout, 8th Phase, JP Nagar, Bengaluru, Karnataka – 560076
+                  </strong>
+                </div>
+              </div>
+
+              <div class="d-flex flex-wrap gap-3">
+                <a
+                  href="https://rvitm.edu.in/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn rf-btn-primary"
+                  id="rfRvitmWebsiteLink"
+                >
+                  <i class="fa-solid fa-globe me-2" aria-hidden="true"></i>
+                  Official RVITM Website
+                </a>
+                <a
+                  href="https://www.google.com/maps/search/?api=1&query=RV+Institute+of+Technology+and+Management+JP+Nagar+Bengaluru+560076"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn rf-btn-secondary"
+                  id="rfRvitmMapsLink"
+                >
+                  <i class="fa-solid fa-diamond-turn-right me-2" aria-hidden="true"></i>
+                  Google Maps Directions
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-lg-5">
+            <div class="rf-rvitm-card glass-surface rf-scroll-reveal" data-reveal-delay="120">
+              <div class="rf-about-visual-header mb-3">
+                <span class="rf-mech-tag">INSTITUTION // RVITM BENGALURU</span>
+                <span class="rf-mech-status">
+                  <span class="rf-pulse-dot" aria-hidden="true"></span>
+                  HOST CAMPUS
+                </span>
+              </div>
+              <div class="rf-rvitm-emblem-box mb-3" role="img" aria-label="RVITM host campus vector graphic placeholder">
+                <i class="fa-solid fa-building-columns rf-rvitm-icon" aria-hidden="true"></i>
+                <span class="rf-rvitm-monogram">RVITM</span>
+                <span class="rf-rvitm-city">Bengaluru, Karnataka</span>
+              </div>
+              <div class="rf-about-visual-footer">
+                <div>
+                  <span class="rf-telemetry-label">FEST TYPE</span>
+                  <span class="rf-telemetry-val" data-config="branding.festType">Technical and Robotics Fest</span>
+                </div>
+                <div class="text-end">
+                  <span class="rf-telemetry-label">OFFICIAL SITE</span>
+                  <span class="rf-telemetry-val">rvitm.edu.in</span>
                 </div>
               </div>
             </div>
@@ -930,7 +1090,7 @@
         <!-- Day 1 / Day 2 Tabs -->
         <div class="rf-schedule-tabs-wrap d-flex justify-content-center mb-5 rf-scroll-reveal" data-reveal-delay="80">
           <div class="rf-schedule-tabs glass-surface" role="tablist" aria-label="Festival schedule days">
-            <button
+              <button
               type="button"
               id="rfTabDay1"
               class="btn rf-day-tab active"
@@ -940,7 +1100,7 @@
               data-schedule-tab="day1"
             >
               <span class="rf-day-label">Day 1</span>
-              <span class="rf-day-date">[DAY 1 DATE PLACEHOLDER]</span>
+              <span class="rf-day-date" data-config="schedule.day1DatePlaceholder">[DAY 1 DATE PLACEHOLDER]</span>
             </button>
             <button
               type="button"
@@ -952,7 +1112,7 @@
               data-schedule-tab="day2"
             >
               <span class="rf-day-label">Day 2</span>
-              <span class="rf-day-date">[DAY 2 DATE PLACEHOLDER]</span>
+              <span class="rf-day-date" data-config="schedule.day2DatePlaceholder">[DAY 2 DATE PLACEHOLDER]</span>
             </button>
           </div>
         </div>
@@ -1870,6 +2030,67 @@
     </section>
 
     <!-- ===================================================================
+         ORGANIZING TEAM SECTION
+         =================================================================== -->
+    <section id="team" class="rf-team" aria-labelledby="team-heading">
+      <div class="container position-relative">
+        <div class="rf-team-header text-center mx-auto mb-5 rf-scroll-reveal">
+          <div class="rf-section-eyebrow justify-content-center mb-3">
+            <span class="rf-eyebrow-line" aria-hidden="true"></span>
+            <span>ORGANIZING COMMITTEE</span>
+            <span class="rf-eyebrow-line" aria-hidden="true"></span>
+          </div>
+          <h2 id="team-heading" class="rf-section-title mb-3">
+            MEET THE <span class="rf-title-accent">ORGANIZING TEAM</span>
+          </h2>
+          <p class="rf-section-lead mx-auto mb-0">
+            Core coordinators leading RoboFiesta 2027 at RVITM, Bengaluru (editable placeholders in js/config.js).
+          </p>
+        </div>
+
+        <div class="row g-4" id="rfTeamGrid">
+          <!-- Populated cleanly from ROBOFIESTA_CONFIG.organizingTeam with static fallback -->
+          <div class="col-12 col-sm-6 col-lg-3">
+            <article class="rf-team-card glass-surface rf-scroll-reveal h-100">
+              <div class="rf-team-avatar"><i class="fa-solid fa-chalkboard-user" aria-hidden="true"></i></div>
+              <span class="rf-sponsor-cat">Faculty Coordinator</span>
+              <h3 class="rf-team-name">[FACULTY COORDINATOR NAME]</h3>
+              <p class="rf-team-affil mb-2">RVITM &bull; [DEPARTMENT PLACEHOLDER]</p>
+              <span class="rf-team-contact">[COORDINATOR EMAIL / PHONE PLACEHOLDER]</span>
+            </article>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-3">
+            <article class="rf-team-card glass-surface rf-scroll-reveal h-100" data-reveal-delay="80">
+              <div class="rf-team-avatar"><i class="fa-solid fa-user-astronaut" aria-hidden="true"></i></div>
+              <span class="rf-sponsor-cat">Student Lead</span>
+              <h3 class="rf-team-name">[STUDENT LEAD NAME]</h3>
+              <p class="rf-team-affil mb-2">RVITM &bull; [BRANCH &amp; YEAR PLACEHOLDER]</p>
+              <span class="rf-team-contact">[STUDENT LEAD CONTACT PLACEHOLDER]</span>
+            </article>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-3">
+            <article class="rf-team-card glass-surface rf-scroll-reveal h-100" data-reveal-delay="160">
+              <div class="rf-team-avatar"><i class="fa-solid fa-microchip" aria-hidden="true"></i></div>
+              <span class="rf-sponsor-cat">Technical Head</span>
+              <h3 class="rf-team-name">[TECHNICAL HEAD NAME]</h3>
+              <p class="rf-team-affil mb-2">RVITM &bull; [BRANCH &amp; YEAR PLACEHOLDER]</p>
+              <span class="rf-team-contact">[TECHNICAL HEAD CONTACT PLACEHOLDER]</span>
+            </article>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-3">
+            <article class="rf-team-card glass-surface rf-scroll-reveal h-100" data-reveal-delay="240">
+              <div class="rf-team-avatar"><i class="fa-solid fa-robot" aria-hidden="true"></i></div>
+              <span class="rf-sponsor-cat">Robotics &amp; Arena Lead</span>
+              <h3 class="rf-team-name">[ROBOTICS LEAD NAME]</h3>
+              <p class="rf-team-affil mb-2">RVITM &bull; [BRANCH &amp; YEAR PLACEHOLDER]</p>
+              <span class="rf-team-contact">[ROBOTICS LEAD CONTACT PLACEHOLDER]</span>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
          FAQ SECTION ("QUESTIONS? WE HAVE ANSWERS.")
          =================================================================== -->
     <section id="faq" class="rf-faq" aria-labelledby="faq-heading">
@@ -1919,9 +2140,10 @@
                   data-bs-parent="#rfFaqAccordion"
                 >
                   <div class="accordion-body rf-faq-body">
-                    RoboFiesta is a college robotics festival and hackathon hosted at
-                    <strong>[COLLEGE NAME PLACEHOLDER]</strong>, bringing together innovators,
-                    developers, and robotics enthusiasts for competitions, workshops, and showcases.
+                    RoboFiesta 2027 is the technical and robotics fest organized by
+                    <strong>R.V. Institute of Technology and Management (RVITM)</strong>, Bengaluru,
+                    bringing together innovators, developers, and robotics enthusiasts for competitions,
+                    workshops, and showcases.
                   </div>
                 </div>
               </div>
@@ -2208,7 +2430,7 @@
                     </span>
                     <div>
                       <span class="rf-meta-label">Organizer Contact</span>
-                      <strong class="rf-meta-value">[ORGANIZER NAME PLACEHOLDER]</strong>
+                      <strong class="rf-meta-value" data-config="contact.organizerName">[FEST COORDINATOR NAME PLACEHOLDER]</strong>
                     </div>
                   </div>
 
@@ -2218,7 +2440,7 @@
                     </span>
                     <div>
                       <span class="rf-meta-label">Email</span>
-                      <strong class="rf-meta-value">[CONTACT EMAIL PLACEHOLDER]</strong>
+                      <strong class="rf-meta-value" data-config="contact.email">[FEST CONTACT EMAIL PLACEHOLDER]</strong>
                     </div>
                   </div>
 
@@ -2228,7 +2450,7 @@
                     </span>
                     <div>
                       <span class="rf-meta-label">Phone Number</span>
-                      <strong class="rf-meta-value">[PHONE NUMBER PLACEHOLDER]</strong>
+                      <strong class="rf-meta-value" data-config="contact.phone">[FEST CONTACT PHONE PLACEHOLDER]</strong>
                     </div>
                   </div>
 
@@ -2238,7 +2460,9 @@
                     </span>
                     <div>
                       <span class="rf-meta-label">College / Institute Address</span>
-                      <strong class="rf-meta-value">[COLLEGE / INSTITUTE ADDRESS PLACEHOLDER]</strong>
+                      <strong class="rf-meta-value" data-config="contact.address">
+                        R.V. Institute of Technology and Management (RVITM), Chaithanya Layout, 8th Phase, JP Nagar, Bengaluru, Karnataka – 560076
+                      </strong>
                     </div>
                   </div>
                 </div>
@@ -2250,6 +2474,7 @@
                     <a
                       href="#contact"
                       class="rf-social-btn"
+                      data-social-key="instagram"
                       data-placeholder-link
                       aria-label="Instagram placeholder link"
                       title="[INSTAGRAM URL PLACEHOLDER]"
@@ -2259,6 +2484,7 @@
                     <a
                       href="#contact"
                       class="rf-social-btn"
+                      data-social-key="linkedin"
                       data-placeholder-link
                       aria-label="LinkedIn placeholder link"
                       title="[LINKEDIN URL PLACEHOLDER]"
@@ -2268,6 +2494,7 @@
                     <a
                       href="#contact"
                       class="rf-social-btn"
+                      data-social-key="twitter"
                       data-placeholder-link
                       aria-label="X Twitter placeholder link"
                       title="[X / TWITTER URL PLACEHOLDER]"
@@ -2277,27 +2504,44 @@
                     <a
                       href="#contact"
                       class="rf-social-btn"
+                      data-social-key="github"
                       data-placeholder-link
                       aria-label="GitHub placeholder link"
                       title="[GITHUB URL PLACEHOLDER]"
                     >
                       <i class="fa-brands fa-github" aria-hidden="true"></i>
                     </a>
+                    <a
+                      href="#contact"
+                      class="rf-social-btn"
+                      data-social-key="youtube"
+                      data-placeholder-link
+                      aria-label="YouTube placeholder link"
+                      title="[YOUTUBE URL PLACEHOLDER]"
+                    >
+                      <i class="fa-brands fa-youtube" aria-hidden="true"></i>
+                    </a>
                   </div>
                 </div>
               </div>
 
-              <!-- Google Maps Location Placeholder Card -->
+              <!-- Google Maps Location Card -->
               <div class="rf-map-card glass-surface flex-grow-1">
                 <div class="rf-map-grid" aria-hidden="true"></div>
                 <div class="rf-map-content text-center">
                   <div class="rf-map-pin mb-2" aria-hidden="true">
                     <i class="fa-solid fa-map-location-dot"></i>
                   </div>
-                  <h4 class="rf-map-title mb-1">Venue Map</h4>
-                  <p class="rf-map-sub mb-3">[GOOGLE MAPS LOCATION PLACEHOLDER]</p>
-                  <a href="#contact" class="rf-sponsor-link" data-placeholder-link>
-                    <span>[OPEN IN GOOGLE MAPS PLACEHOLDER]</span>
+                  <h4 class="rf-map-title mb-1">RVITM Bengaluru Campus</h4>
+                  <p class="rf-map-sub mb-3">JP Nagar 8th Phase, Bengaluru, Karnataka – 560076</p>
+                  <a
+                    href="https://www.google.com/maps/search/?api=1&query=RV+Institute+of+Technology+and+Management+JP+Nagar+Bengaluru+560076"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="rf-sponsor-link"
+                    id="rfContactMapsLink"
+                  >
+                    <span>Open in Google Maps</span>
                     <i class="fa-solid fa-arrow-up-right-from-square ms-2" aria-hidden="true"></i>
                   </a>
                 </div>
@@ -2491,7 +2735,7 @@
 
           <!-- Key Event Placeholders -->
           <div class="row g-3 mb-4">
-            <div class="col-12 col-md-4">
+            <div class="col-12 col-sm-6">
               <div class="rf-modal-meta-box">
                 <span class="rf-meta-label">
                   <i class="fa-solid fa-users rf-accent-text me-1" aria-hidden="true"></i>
@@ -2500,22 +2744,31 @@
                 <strong class="rf-meta-value" id="rfModalTeamSize">[TEAM SIZE PLACEHOLDER]</strong>
               </div>
             </div>
-            <div class="col-12 col-md-4">
+            <div class="col-12 col-sm-6">
+              <div class="rf-modal-meta-box">
+                <span class="rf-meta-label">
+                  <i class="fa-solid fa-ticket rf-accent-text me-1" aria-hidden="true"></i>
+                  Registration Fee
+                </span>
+                <strong class="rf-meta-value" id="rfModalFee">[REGISTRATION FEE PLACEHOLDER]</strong>
+              </div>
+            </div>
+            <div class="col-12 col-sm-6">
               <div class="rf-modal-meta-box">
                 <span class="rf-meta-label">
                   <i class="fa-solid fa-trophy rf-accent-text me-1" aria-hidden="true"></i>
-                  Prize Pool
+                  Prize Money
                 </span>
-                <strong class="rf-meta-value" id="rfModalPrize">[PRIZE PLACEHOLDER]</strong>
+                <strong class="rf-meta-value" id="rfModalPrize">[PRIZE MONEY PLACEHOLDER]</strong>
               </div>
             </div>
-            <div class="col-12 col-md-4">
+            <div class="col-12 col-sm-6">
               <div class="rf-modal-meta-box">
                 <span class="rf-meta-label">
                   <i class="fa-solid fa-phone rf-accent-text me-1" aria-hidden="true"></i>
-                  Contact
+                  Coordinator Details
                 </span>
-                <strong class="rf-meta-value" id="rfModalContact">[CONTACT PLACEHOLDER]</strong>
+                <strong class="rf-meta-value" id="rfModalContact">[COORDINATOR PLACEHOLDER]</strong>
               </div>
             </div>
           </div>
@@ -2549,15 +2802,17 @@
   <footer class="rf-footer py-4">
     <div class="container d-flex flex-column flex-md-row align-items-center justify-content-between gap-3">
       <p class="rf-footer-copy mb-0">
-        &copy; RoboFiesta &bull; [COLLEGE NAME PLACEHOLDER]
+        &copy; ROBOFIESTA 2027 &bull; Organized by RVITM, Bengaluru
       </p>
       <nav aria-label="Footer Navigation" class="rf-footer-links d-flex flex-wrap justify-content-center gap-3">
         <a href="#home" class="rf-footer-link rf-inline-scroll">Home</a>
         <a href="#about" class="rf-footer-link rf-inline-scroll">About</a>
+        <a href="#rvitm" class="rf-footer-link rf-inline-scroll">RVITM</a>
         <a href="#events" class="rf-footer-link rf-inline-scroll">Events</a>
         <a href="#schedule" class="rf-footer-link rf-inline-scroll">Schedule</a>
         <a href="#register" class="rf-footer-link rf-inline-scroll">Register</a>
         <a href="#sponsors" class="rf-footer-link rf-inline-scroll">Sponsors</a>
+        <a href="#team" class="rf-footer-link rf-inline-scroll">Team</a>
         <a href="#faq" class="rf-footer-link rf-inline-scroll">FAQ</a>
         <a href="#contact" class="rf-footer-link rf-inline-scroll">Contact</a>
       </nav>
@@ -2572,7 +2827,8 @@
     defer
   ></script>
 
-  <!-- Custom JavaScript -->
+  <!-- Central Fest Configuration & Main Application Script -->
+  <script src="js/config.js" defer></script>
   <script src="js/script.js" defer></script>
 </body>
 </html>
