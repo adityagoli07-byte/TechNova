@@ -192,17 +192,31 @@ button:focus-visible {
 }
 
 .rf-brand-text {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
   font-family: var(--rf-font-display);
   font-weight: 800;
   font-size: 1.05rem;
   letter-spacing: 0.08em;
 }
 
+.rf-brand-rvitm-pill {
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  padding: 0.14rem 0.45rem;
+  border-radius: 999px;
+  color: var(--rf-on-accent);
+  background: var(--rf-accent);
+}
+
 .rf-brand-sub {
-  font-size: 0.58rem;
-  font-weight: 500;
+  font-size: 0.66rem;
+  font-weight: 600;
   letter-spacing: 0.01em;
-  color: var(--rf-text-secondary);
+  color: var(--rf-text-primary);
+  opacity: 0.9;
   line-height: 1.25;
 }
 
@@ -486,16 +500,23 @@ button:focus-visible {
 }
 
 .rf-hero-org {
-  font-size: 0.95rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  color: var(--rf-text-primary);
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--rf-text-secondary);
 }
 
 .rf-hero-inst {
-  font-size: 0.86rem;
-  font-weight: 500;
-  color: var(--rf-text-secondary);
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--rf-text-primary);
+}
+
+.rf-hero-loc {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--rf-accent);
 }
 
 .rf-hero-title {
@@ -693,6 +714,97 @@ button:focus-visible {
   color: var(--rf-on-accent);
   background: var(--rf-accent);
   box-shadow: 0 6px 18px var(--rf-accent-glow);
+}
+
+/* Live IST Clock Strip */
+.rf-ist-strip {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  border-top: 1px solid var(--rf-border-glass);
+}
+
+.rf-ist-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--rf-text-muted);
+}
+
+.rf-ist-time {
+  font-family: var(--rf-font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  font-variant-numeric: tabular-nums;
+  color: var(--rf-text-primary);
+}
+
+/* Registration Deadline Countdown Banner */
+.rf-reg-countdown {
+  padding: 1.25rem 1.35rem;
+  border-radius: var(--rf-radius-lg);
+  border: 1px solid rgba(255, 94, 26, 0.28);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35), 0 0 22px rgba(255, 94, 26, 0.08);
+}
+
+.rf-reg-deadline-text {
+  font-size: 0.88rem;
+  color: var(--rf-text-secondary);
+}
+
+.rf-reg-deadline-text strong {
+  color: var(--rf-text-primary);
+}
+
+.rf-reg-timer-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.65rem;
+}
+
+.rf-reg-status-msg {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--rf-accent);
+}
+
+/* Schedule Venue & Status Variants */
+.rf-schedule-ist {
+  font-family: var(--rf-font-display);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--rf-accent);
+  padding-left: 0.5rem;
+  border-left: 1px solid var(--rf-border-glass);
+}
+
+.rf-timeline-venue {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--rf-text-secondary);
+  margin-bottom: 0.45rem;
+}
+
+.rf-status-pill.rf-status-completed {
+  color: var(--rf-text-muted);
+  background: var(--rf-surface-subtle);
+  border-color: var(--rf-border-glass);
+}
+
+.rf-status-pill.rf-status-upcoming {
+  color: var(--rf-text-primary);
+  background: var(--rf-accent-soft);
+  border-color: var(--rf-border-accent);
 }
 
 /* ==========================================================================
@@ -2647,7 +2759,7 @@ button:focus-visible {
   }
 
   .rf-brand-sub {
-    font-size: 0.68rem;
+    font-size: 0.74rem;
     white-space: nowrap;
   }
 

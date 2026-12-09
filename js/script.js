@@ -9,10 +9,14 @@
  * All primary fest data should be edited in `js/config.js`.
  */
 const RF_DEFAULT_COUNTDOWN = {
-  targetDate: null,
-  placeholderDaysAhead: 30,
-  targetLabel: "[OFFICIAL 2027 DATE PLACEHOLDER]",
-  completedMessage: "RoboFiesta 2027 Has Officially Begun!",
+  timezone: "Asia/Kolkata",
+  startDateTime: "2027-01-10T10:00:00+05:30",
+  endDateTime: "2027-01-11T18:00:00+05:30",
+  registrationDeadline: "2027-01-08T23:59:59+05:30",
+  targetLabel: "10/01/2027 • 10:00 AM IST (Tentative)",
+  liveMessage: "Registration/Fest is Live!",
+  completedMessage: "Event Completed",
+  registrationClosedMessage: "Registration Deadline Reached",
 };
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -21,7 +25,9 @@ document.addEventListener("DOMContentLoaded", () => {
   initThemeToggle();
   initStickyNavbar();
   initSmoothNavigation();
+  initLiveIstClock();
   initHeroCountdown();
+  initRegistrationCountdown();
   initScrollAnimations();
   initStatCounters();
   initEventsSection();
@@ -272,6 +278,70 @@ function initThemeToggle() {
  * Live countdown timer using JavaScript Date and single-place config.
  * Handles zero cleanly by stopping the interval and displaying a status message.
  */
+/**
+ * Formats and updates the live Indian Standard Time (Asia/Kolkata) clock every second.
+ */
+function initLiveIstClock() {
+  const heroClockEl = document.getElementById("rfLiveIstClock");
+  const scheduleClockEl = document.getElementById("rfScheduleIstClock");
+  if (!heroClockEl && !scheduleClockEl) return;
+
+  const tz =
+    (window.ROBOFIESTA_CONFIG &&
+      window.ROBOFIESTA_CONFIG.countdown &&
+      window.ROBOFIESTA_CONFIG.countdown.timezone) ||
+    "Asia/Kolkata";
+
+  const fullFormatter = new Intl.DateTimeFormat("en-IN", {
+    timeZone: tz,
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    hour12: true,
+  });
+
+  const timeFormatter = new Intl.DateTimeFormat("en-IN", {
+    timeZone: tz,
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    hour12: true,
+  });
+
+  const updateClock = () => {
+    const now = new Date();
+    if (heroClockEl) heroClockEl.textContent = `${fullFormatter.format(now)} IST`;
+    if (scheduleClockEl) scheduleClockEl.textContent = `IST ${timeFormatter.format(now)}`;
+    window.setTimeout(updateClock, 1000 - now.getMilliseconds() + 20);
+  };
+
+  updateClock();
+}
+
+/**
+ * Computes countdown breakdown clamped to zero (never negative).
+ */
+function computeRemainingParts(remainingMs) {
+  const safeMs = Math.max(0, remainingMs);
+  const totalSeconds = Math.floor(safeMs / 1000);
+  return {
+    days: Math.floor(totalSeconds / 86400),
+    hours: Math.floor((totalSeconds % 86400) / 3600),
+    minutes: Math.floor((totalSeconds % 3600) / 60),
+    seconds: totalSeconds % 60,
+  };
+}
+
+/**
+ * Live hero countdown timer in Asia/Kolkata timezone.
+ * States:
+ *  - Before startDateTime: counts down Days, Hours, Minutes, Seconds.
+ *  - Between startDateTime & endDateTime: displays "Registration/Fest is Live!".
+ *  - At/after endDateTime: displays "Event Completed" and stops timer.
+ */
 function initHeroCountdown() {
   const wrapEl = document.getElementById("rfCountdownWrap");
   const daysEl = document.getElementById("rfDays");
@@ -283,42 +353,32 @@ function initHeroCountdown() {
 
   if (!daysEl || !hoursEl || !minutesEl || !secondsEl) return;
 
-  const countdownCfg = (window.ROBOFIESTA_CONFIG && window.ROBOFIESTA_CONFIG.countdown) || RF_DEFAULT_COUNTDOWN;
+  const cfg = (window.ROBOFIESTA_CONFIG && window.ROBOFIESTA_CONFIG.countdown) || RF_DEFAULT_COUNTDOWN;
+  const startMs = Date.parse(cfg.startDateTime || RF_DEFAULT_COUNTDOWN.startDateTime);
+  const endMs = Date.parse(cfg.endDateTime || RF_DEFAULT_COUNTDOWN.endDateTime);
 
-  const targetDateObj = countdownCfg.targetDate
-    ? new Date(countdownCfg.targetDate)
-    : new Date(Date.now() + (countdownCfg.placeholderDaysAhead || 30) * 24 * 60 * 60 * 1000);
-
-  const targetMs = Number.isFinite(targetDateObj.getTime())
-    ? targetDateObj.getTime()
-    : Date.now();
-
-  if (targetLabelEl) {
-    if (countdownCfg.targetDate && Number.isFinite(targetDateObj.getTime())) {
-      targetLabelEl.textContent = targetDateObj.toLocaleDateString(undefined, {
-        year: "numeric",
-        month: "short",
-        day: "numeric",
-      });
-    } else if (countdownCfg.targetLabel) {
-      targetLabelEl.textContent = countdownCfg.targetLabel;
-    }
+  if (targetLabelEl && cfg.targetLabel) {
+    targetLabelEl.textContent = cfg.targetLabel;
   }
 
   const pad = (value) => String(Math.max(0, value)).padStart(2, "0");
   let timerId = null;
 
-  const renderTick = () => {
-    const remaining = targetMs - Date.now();
+  const setZeroDisplay = () => {
+    daysEl.textContent = "00";
+    hoursEl.textContent = "00";
+    minutesEl.textContent = "00";
+    secondsEl.textContent = "00";
+  };
 
-    if (remaining <= 0) {
-      daysEl.textContent = "00";
-      hoursEl.textContent = "00";
-      minutesEl.textContent = "00";
-      secondsEl.textContent = "00";
+  const renderTick = () => {
+    const now = Date.now();
+
+    if (Number.isFinite(endMs) && now >= endMs) {
+      setZeroDisplay();
       if (wrapEl) wrapEl.classList.add("is-complete");
       if (messageEl) {
-        messageEl.textContent = countdownCfg.completedMessage || RF_DEFAULT_COUNTDOWN.completedMessage;
+        messageEl.textContent = cfg.completedMessage || RF_DEFAULT_COUNTDOWN.completedMessage;
         messageEl.classList.remove("d-none");
       }
       if (timerId !== null) {
@@ -328,23 +388,91 @@ function initHeroCountdown() {
       return;
     }
 
-    const totalSeconds = Math.floor(remaining / 1000);
-    const days = Math.floor(totalSeconds / 86400);
-    const hours = Math.floor((totalSeconds % 86400) / 3600);
-    const minutes = Math.floor((totalSeconds % 3600) / 60);
-    const seconds = totalSeconds % 60;
+    if (Number.isFinite(startMs) && now >= startMs) {
+      setZeroDisplay();
+      if (wrapEl) wrapEl.classList.add("is-complete");
+      if (messageEl) {
+        messageEl.textContent = cfg.liveMessage || RF_DEFAULT_COUNTDOWN.liveMessage;
+        messageEl.classList.remove("d-none");
+      }
+      const remainingToEnd = Math.max(1000, endMs - now);
+      timerId = window.setTimeout(renderTick, Math.min(remainingToEnd, 1000));
+      return;
+    }
+
+    const remaining = Math.max(0, startMs - now);
+    const { days, hours, minutes, seconds } = computeRemainingParts(remaining);
 
     daysEl.textContent = pad(days);
     hoursEl.textContent = pad(hours);
     minutesEl.textContent = pad(minutes);
     secondsEl.textContent = pad(seconds);
 
-    // Align next tick just past the next whole-second boundary to prevent timer drift
+    if (wrapEl) wrapEl.classList.remove("is-complete");
+    if (messageEl) messageEl.classList.add("d-none");
+
     const msToNextSecond = (remaining % 1000) || 1000;
     timerId = window.setTimeout(renderTick, msToNextSecond + 20);
   };
 
   renderTick();
+}
+
+/**
+ * Separate countdown timer for the Registration Deadline (Days & Hours remaining).
+ * Never displays negative numbers and focuses the registration form on CTA click.
+ */
+function initRegistrationCountdown() {
+  const daysEl = document.getElementById("rfRegDays");
+  const hoursEl = document.getElementById("rfRegHours");
+  const msgEl = document.getElementById("rfRegCountdownMsg");
+  const focusBtn = document.getElementById("rfRegFocusBtn");
+
+  if (focusBtn) {
+    focusBtn.addEventListener("click", () => {
+      const formEl = document.getElementById("rfRegisterForm");
+      const nameInput = document.getElementById("rfFullName");
+      if (formEl) {
+        formEl.classList.remove("d-none");
+        const headerOffset = document.getElementById("rfHeader")?.offsetHeight || 0;
+        window.scrollTo({
+          top: Math.max(0, formEl.getBoundingClientRect().top + window.scrollY - headerOffset - 16),
+          behavior: "smooth",
+        });
+      }
+      if (nameInput) nameInput.focus({ preventScroll: true });
+    });
+  }
+
+  if (!daysEl || !hoursEl) return;
+
+  const cfg = (window.ROBOFIESTA_CONFIG && window.ROBOFIESTA_CONFIG.countdown) || RF_DEFAULT_COUNTDOWN;
+  const deadlineMs = Date.parse(cfg.registrationDeadline || RF_DEFAULT_COUNTDOWN.registrationDeadline);
+  const pad = (value) => String(Math.max(0, value)).padStart(2, "0");
+
+  const updateRegCountdown = () => {
+    const now = Date.now();
+    const remaining = Math.max(0, deadlineMs - now);
+
+    if (remaining <= 0) {
+      daysEl.textContent = "00";
+      hoursEl.textContent = "00";
+      if (msgEl) {
+        msgEl.textContent = cfg.registrationClosedMessage || RF_DEFAULT_COUNTDOWN.registrationClosedMessage;
+        msgEl.classList.remove("d-none");
+      }
+      return;
+    }
+
+    const { days, hours } = computeRemainingParts(remaining);
+    daysEl.textContent = pad(days);
+    hoursEl.textContent = pad(hours);
+    if (msgEl) msgEl.classList.add("d-none");
+
+    window.setTimeout(updateRegCountdown, 60000);
+  };
+
+  updateRegCountdown();
 }
 
 /**
@@ -638,14 +766,121 @@ function initEventsSection() {
 }
 
 /**
- * Handles Day 1 / Day 2 schedule tab switching with accessible ARIA states.
+ * Determines live status ("Upcoming", "Ongoing", "Completed") for a schedule slot.
+ */
+function getScheduleSlotStatus(startIso, endIso, nowMs) {
+  const startMs = Date.parse(startIso);
+  const endMs = Date.parse(endIso);
+  if (!Number.isFinite(startMs) || !Number.isFinite(endMs)) {
+    return { label: "Upcoming", className: "rf-status-upcoming", isCurrent: false };
+  }
+  if (nowMs >= endMs) {
+    return { label: "Completed", className: "rf-status-completed", isCurrent: false };
+  }
+  if (nowMs >= startMs) {
+    return { label: "Ongoing", className: "rf-status-live", isCurrent: true };
+  }
+  return { label: "Upcoming", className: "rf-status-upcoming", isCurrent: false };
+}
+
+/**
+ * Renders Day 1 & Day 2 timelines from `ROBOFIESTA_CONFIG.schedule` with
+ * starting/ending times, venue, live status badges, and accessible tab switching.
  */
 function initScheduleSection() {
   const tabButtons = Array.from(document.querySelectorAll("[data-schedule-tab]"));
   const day1Panel = document.getElementById("rfScheduleDay1");
   const day2Panel = document.getElementById("rfScheduleDay2");
+  const day1Timeline = document.getElementById("rfTimelineDay1");
+  const day2Timeline = document.getElementById("rfTimelineDay2");
 
   if (!tabButtons.length || !day1Panel || !day2Panel) return;
+
+  const scheduleDays =
+    window.ROBOFIESTA_CONFIG &&
+    window.ROBOFIESTA_CONFIG.schedule &&
+    window.ROBOFIESTA_CONFIG.schedule.days;
+
+  const renderTimeline = (container, slots) => {
+    if (!container || !Array.isArray(slots)) return;
+    const nowMs = Date.now();
+    container.innerHTML = "";
+
+    slots.forEach((slot) => {
+      const status = getScheduleSlotStatus(slot.startIso, slot.endIso, nowMs);
+
+      const article = document.createElement("article");
+      article.className = `rf-timeline-item${status.isCurrent ? " is-current" : ""}`;
+
+      const node = document.createElement("div");
+      node.className = "rf-timeline-node";
+      node.setAttribute("aria-hidden", "true");
+      const nodeIcon = document.createElement("i");
+      nodeIcon.className = slot.icon || "fa-solid fa-clock";
+      node.appendChild(nodeIcon);
+
+      const card = document.createElement("div");
+      card.className = "rf-timeline-card glass-surface";
+
+      const meta = document.createElement("div");
+      meta.className = "rf-timeline-meta";
+
+      const timeBadge = document.createElement("span");
+      timeBadge.className = "rf-time-badge";
+      const clockIcon = document.createElement("i");
+      clockIcon.className = "fa-regular fa-clock me-1";
+      clockIcon.setAttribute("aria-hidden", "true");
+      timeBadge.append(clockIcon, document.createTextNode(`${slot.startTime} – ${slot.endTime}`));
+
+      const badgeGroup = document.createElement("div");
+      badgeGroup.className = "d-flex flex-wrap align-items-center gap-2";
+
+      const statusPill = document.createElement("span");
+      statusPill.className = `rf-status-pill ${status.className}`;
+      if (status.isCurrent) {
+        const dot = document.createElement("span");
+        dot.className = "rf-pulse-dot";
+        dot.setAttribute("aria-hidden", "true");
+        statusPill.appendChild(dot);
+      }
+      statusPill.appendChild(document.createTextNode(status.label));
+
+      const catPill = document.createElement("span");
+      catPill.className = `rf-cat-pill${slot.category === "Break" ? " rf-cat-muted" : ""}`;
+      catPill.textContent = slot.category;
+
+      badgeGroup.append(statusPill, catPill);
+      meta.append(timeBadge, badgeGroup);
+
+      const title = document.createElement("h3");
+      title.className = "rf-timeline-title";
+      title.textContent = slot.name;
+
+      const venue = document.createElement("div");
+      venue.className = "rf-timeline-venue";
+      const pinIcon = document.createElement("i");
+      pinIcon.className = "fa-solid fa-location-dot rf-accent-text";
+      pinIcon.setAttribute("aria-hidden", "true");
+      venue.append(pinIcon, document.createTextNode(slot.venue));
+
+      const desc = document.createElement("p");
+      desc.className = "rf-timeline-desc mb-0";
+      desc.textContent = slot.description;
+
+      card.append(meta, title, venue, desc);
+      article.append(node, card);
+      container.appendChild(article);
+    });
+  };
+
+  const renderAllDays = () => {
+    if (!scheduleDays) return;
+    if (scheduleDays.day1) renderTimeline(day1Timeline, scheduleDays.day1.slots);
+    if (scheduleDays.day2) renderTimeline(day2Timeline, scheduleDays.day2.slots);
+  };
+
+  renderAllDays();
+  window.setInterval(renderAllDays, 30000);
 
   const panels = {
     day1: day1Panel,

@@ -55,7 +55,7 @@
   />
 
   <!-- Custom Stylesheet -->
-  <link rel="stylesheet" href="css/style.css?v=2027.3" />
+  <link rel="stylesheet" href="css/style.css?v=2027.4" />
 
   <!-- Restore saved theme preference before paint (defaults to dark mode) -->
   <script>
@@ -93,7 +93,7 @@
             </svg>
           </span>
           <span class="rf-brand-stack">
-            <span class="rf-brand-text">ROBO<span class="rf-accent-text">FIESTA</span></span>
+            <span class="rf-brand-text">ROBO<span class="rf-accent-text">FIESTA</span> <span class="rf-brand-rvitm-pill">RVITM</span></span>
             <span class="rf-brand-sub" data-config="branding.institutionFull">
               R.V. Institute of Technology and Management (RVITM)
             </span>
@@ -196,9 +196,12 @@
 
               <div class="rf-hero-fest-id rf-reveal rf-delay-1 mb-3">
                 <p class="rf-hero-fest-name mb-1" data-config="branding.festTitle">ROBOFIESTA 2027</p>
-                <p class="rf-hero-org mb-1" data-config="branding.organizedBy">Organized by RVITM</p>
-                <p class="rf-hero-inst mb-0" data-config="branding.institutionFull">
+                <p class="rf-hero-org mb-1" data-config="branding.organizedByPrefix">Organized by RVITM</p>
+                <p class="rf-hero-inst mb-1" data-config="branding.institutionFull">
                   R.V. Institute of Technology and Management (RVITM)
+                </p>
+                <p class="rf-hero-loc mb-0" data-config="branding.locationShort">
+                  Bengaluru, Karnataka, India
                 </p>
               </div>
 
@@ -211,20 +214,20 @@
                 Experience the future of technology, creativity and intelligent machines at RoboFiesta 2027.
               </p>
 
-              <!-- Fest Date & Venue Placeholders -->
+              <!-- Fest Date & Venue Chips -->
               <div class="rf-meta-row rf-reveal rf-delay-2 mb-4">
                 <div class="rf-meta-chip glass-surface">
                   <i class="fa-regular fa-calendar-days rf-accent-text" aria-hidden="true"></i>
                   <div>
                     <span class="rf-meta-label">Fest Date</span>
-                    <strong class="rf-meta-value" data-config="festInfo.dates">[FEST DATES 2027 PLACEHOLDER]</strong>
+                    <strong class="rf-meta-value" data-config="festInfo.dates">10/01/2027 – 11/01/2027 (Tentative)</strong>
                   </div>
                 </div>
                 <div class="rf-meta-chip glass-surface">
                   <i class="fa-solid fa-location-dot rf-accent-text" aria-hidden="true"></i>
                   <div>
                     <span class="rf-meta-label">Venue</span>
-                    <strong class="rf-meta-value" data-config="festInfo.venue">RVITM Campus, Bengaluru — [AUDITORIUM / ARENA PLACEHOLDER]</strong>
+                    <strong class="rf-meta-value" data-config="festInfo.venueFull">Auditorium, RVITM • Bengaluru, Karnataka, India</strong>
                   </div>
                 </div>
               </div>
@@ -241,14 +244,14 @@
                 </a>
               </div>
 
-              <!-- Live Countdown Timer -->
+              <!-- Live Countdown Timer + Live IST Clock -->
               <div class="rf-countdown-wrap glass-surface rf-reveal rf-delay-4" id="rfCountdownWrap" aria-label="Event countdown timer">
                 <div class="rf-countdown-header">
                   <span class="rf-countdown-label">
                     <i class="fa-regular fa-clock me-1 rf-accent-text" aria-hidden="true"></i>
                     THE FUTURE BEGINS IN
                   </span>
-                  <span class="rf-countdown-note" id="rfCountdownTargetLabel">[TARGET DATE PLACEHOLDER]</span>
+                  <span class="rf-countdown-note" id="rfCountdownTargetLabel">10/01/2027 &bull; 10:00 AM IST (Tentative)</span>
                 </div>
                 <div class="rf-countdown-grid" id="rfCountdown">
                   <div class="rf-time-cell">
@@ -267,6 +270,13 @@
                     <span class="rf-time-value" id="rfSeconds">00</span>
                     <span class="rf-time-unit">Seconds</span>
                   </div>
+                </div>
+                <div class="rf-ist-strip mt-3 pt-2" aria-live="off">
+                  <span class="rf-ist-label">
+                    <span class="rf-pulse-dot" aria-hidden="true"></span>
+                    IST (Asia/Kolkata)
+                  </span>
+                  <strong class="rf-ist-time" id="rfLiveIstClock">--:--:-- -- IST</strong>
                 </div>
                 <p id="rfCountdownMessage" class="rf-countdown-message d-none mt-3 mb-0" role="status" aria-live="polite"></p>
               </div>
@@ -415,8 +425,8 @@
                 <span class="rf-title-accent">IT'S A MOVEMENT.</span>
               </h2>
 
-              <p class="rf-section-lead mb-4">
-                RoboFiesta is the flagship technical and robotics fest of R.V. Institute of Technology and Management (RVITM), Bengaluru, Karnataka, India—bringing together curious minds, creative thinkers, and technology enthusiasts to explore intelligent machines.
+              <p class="rf-section-lead mb-4" data-config="branding.aboutSummary">
+                RoboFiesta is a technical and robotics fest organized by R.V. Institute of Technology and Management (RVITM), Bengaluru.
               </p>
 
               <p class="rf-about-body mb-4">
@@ -629,15 +639,15 @@
         </div>
 
         <!-- ===============================================================
-             FEST INFORMATION GRID
+             FEST DATE & DETAILS SECTION
              =============================================================== -->
         <div class="rf-fest-info-block rf-scroll-reveal" id="fest-info" aria-labelledby="fest-info-heading">
           <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
             <h3 id="fest-info-heading" class="rf-info-block-title mb-0">
               <i class="fa-solid fa-circle-nodes rf-accent-text me-2" aria-hidden="true"></i>
-              Fest Information
+              Fest Dates, Timings &amp; Venue
             </h3>
-            <span class="rf-countdown-note">Editable centrally in js/config.js</span>
+            <span class="rf-countdown-note">Configurable in js/config.js (Subject to official confirmation)</span>
           </div>
 
           <div class="row g-3">
@@ -645,18 +655,18 @@
               <div class="rf-info-card glass-surface h-100">
                 <span class="rf-info-icon" aria-hidden="true"><i class="fa-regular fa-calendar-days"></i></span>
                 <div>
-                  <span class="rf-meta-label">Official Fest Dates</span>
-                  <strong class="rf-meta-value" data-config="festInfo.dates">[FEST DATES 2027 PLACEHOLDER]</strong>
+                  <span class="rf-meta-label">Starting Date</span>
+                  <strong class="rf-meta-value" data-config="festInfo.startingDate">10/01/2027 (Tentative — To Be Confirmed)</strong>
                 </div>
               </div>
             </div>
 
             <div class="col-12 col-md-6 col-lg-4">
               <div class="rf-info-card glass-surface h-100">
-                <span class="rf-info-icon" aria-hidden="true"><i class="fa-solid fa-location-dot"></i></span>
+                <span class="rf-info-icon" aria-hidden="true"><i class="fa-regular fa-calendar-check"></i></span>
                 <div>
-                  <span class="rf-meta-label">RVITM Campus Venue</span>
-                  <strong class="rf-meta-value" data-config="festInfo.venue">RVITM Campus, Bengaluru — [AUDITORIUM / ARENA PLACEHOLDER]</strong>
+                  <span class="rf-meta-label">Ending Date</span>
+                  <strong class="rf-meta-value" data-config="festInfo.endingDate">11/01/2027 (Tentative — To Be Confirmed)</strong>
                 </div>
               </div>
             </div>
@@ -666,17 +676,7 @@
                 <span class="rf-info-icon" aria-hidden="true"><i class="fa-solid fa-hourglass-half"></i></span>
                 <div>
                   <span class="rf-meta-label">Registration Deadline</span>
-                  <strong class="rf-meta-value" data-config="festInfo.registrationDeadline">[REGISTRATION DEADLINE PLACEHOLDER]</strong>
-                </div>
-              </div>
-            </div>
-
-            <div class="col-12 col-md-6 col-lg-4">
-              <div class="rf-info-card glass-surface h-100">
-                <span class="rf-info-icon" aria-hidden="true"><i class="fa-solid fa-ticket"></i></span>
-                <div>
-                  <span class="rf-meta-label">Registration Fees</span>
-                  <strong class="rf-meta-value" data-config="festInfo.registrationFees">[REGISTRATION FEES PLACEHOLDER]</strong>
+                  <strong class="rf-meta-value" data-config="festInfo.registrationDeadline">08/01/2027 (Tentative)</strong>
                 </div>
               </div>
             </div>
@@ -685,8 +685,18 @@
               <div class="rf-info-card glass-surface h-100">
                 <span class="rf-info-icon" aria-hidden="true"><i class="fa-regular fa-clock"></i></span>
                 <div>
-                  <span class="rf-meta-label">Event Timings</span>
-                  <strong class="rf-meta-value" data-config="festInfo.eventTimings">[EVENT TIMINGS PLACEHOLDER]</strong>
+                  <span class="rf-meta-label">Daily Event Timings</span>
+                  <strong class="rf-meta-value" data-config="festInfo.eventTimings">10:00 AM – 6:00 PM IST (Daily)</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-4">
+              <div class="rf-info-card glass-surface h-100">
+                <span class="rf-info-icon" aria-hidden="true"><i class="fa-solid fa-location-dot"></i></span>
+                <div>
+                  <span class="rf-meta-label">Venue &amp; Location</span>
+                  <strong class="rf-meta-value" data-config="festInfo.venueFull">Auditorium, RVITM &bull; Bengaluru, Karnataka, India</strong>
                 </div>
               </div>
             </div>
@@ -1092,9 +1102,10 @@
           <p class="rf-section-lead mx-auto mb-3">
             Every moment brings a new opportunity to explore, compete and innovate.
           </p>
-          <div class="rf-schedule-notice glass-surface d-inline-flex align-items-center gap-2">
+          <div class="rf-schedule-notice glass-surface d-inline-flex flex-wrap justify-content-center align-items-center gap-2">
             <i class="fa-solid fa-circle-info rf-accent-text" aria-hidden="true"></i>
-            <span>Sample schedule &amp; timings — placeholders to be confirmed by organizers.</span>
+            <span>Sample schedule (10:00 AM – 6:00 PM IST) — placeholders to be confirmed.</span>
+            <span class="rf-schedule-ist" id="rfScheduleIstClock">IST --:--:--</span>
           </div>
         </div>
 
@@ -1111,7 +1122,7 @@
               data-schedule-tab="day1"
             >
               <span class="rf-day-label">Day 1</span>
-              <span class="rf-day-date" data-config="schedule.day1DatePlaceholder">[DAY 1 DATE PLACEHOLDER]</span>
+              <span class="rf-day-date" data-config="schedule.day1DatePlaceholder">10/01/2027 (Tentative)</span>
             </button>
             <button
               type="button"
@@ -1123,321 +1134,29 @@
               data-schedule-tab="day2"
             >
               <span class="rf-day-label">Day 2</span>
-              <span class="rf-day-date" data-config="schedule.day2DatePlaceholder">[DAY 2 DATE PLACEHOLDER]</span>
+              <span class="rf-day-date" data-config="schedule.day2DatePlaceholder">11/01/2027 (Tentative)</span>
             </button>
           </div>
         </div>
 
-        <!-- DAY 1 TIMELINE PANEL -->
+        <!-- DAY 1 TIMELINE PANEL (Hydrated dynamically with live status by js/script.js) -->
         <div
           id="rfScheduleDay1"
           class="rf-timeline-panel is-active"
           role="tabpanel"
           aria-labelledby="rfTabDay1"
         >
-          <div class="rf-timeline">
-            <!-- 1. 09:00 AM – Registration and Welcome -->
-            <article class="rf-timeline-item is-current">
-              <div class="rf-timeline-node" aria-hidden="true">
-                <i class="fa-solid fa-id-badge"></i>
-              </div>
-              <div class="rf-timeline-card glass-surface">
-                <div class="rf-timeline-meta">
-                  <span class="rf-time-badge">
-                    <i class="fa-regular fa-clock me-1" aria-hidden="true"></i>
-                    09:00 AM
-                  </span>
-                  <div class="d-flex flex-wrap align-items-center gap-2">
-                    <span class="rf-status-pill rf-status-live">
-                      <span class="rf-pulse-dot" aria-hidden="true"></span>
-                      Upcoming
-                    </span>
-                    <span class="rf-cat-pill">General</span>
-                  </div>
-                </div>
-                <h3 class="rf-timeline-title">Registration and Welcome</h3>
-                <p class="rf-timeline-desc mb-0">
-                  [SAMPLE SLOT] Participant check-in, kit distribution, and welcome briefing at the main reception desk.
-                </p>
-              </div>
-            </article>
-
-            <!-- 2. 10:00 AM – Inauguration Ceremony -->
-            <article class="rf-timeline-item">
-              <div class="rf-timeline-node" aria-hidden="true">
-                <i class="fa-solid fa-microphone-lines"></i>
-              </div>
-              <div class="rf-timeline-card glass-surface">
-                <div class="rf-timeline-meta">
-                  <span class="rf-time-badge">
-                    <i class="fa-regular fa-clock me-1" aria-hidden="true"></i>
-                    10:00 AM
-                  </span>
-                  <span class="rf-cat-pill">Ceremony</span>
-                </div>
-                <h3 class="rf-timeline-title">Inauguration Ceremony</h3>
-                <p class="rf-timeline-desc mb-0">
-                  [SAMPLE SLOT] Official opening address, keynote remarks, and kickoff of RoboFiesta.
-                </p>
-              </div>
-            </article>
-
-            <!-- 3. 11:00 AM – Robotics Workshop -->
-            <article class="rf-timeline-item">
-              <div class="rf-timeline-node" aria-hidden="true">
-                <i class="fa-solid fa-microchip"></i>
-              </div>
-              <div class="rf-timeline-card glass-surface">
-                <div class="rf-timeline-meta">
-                  <span class="rf-time-badge">
-                    <i class="fa-regular fa-clock me-1" aria-hidden="true"></i>
-                    11:00 AM
-                  </span>
-                  <span class="rf-cat-pill">Workshop</span>
-                </div>
-                <h3 class="rf-timeline-title">Robotics Workshop</h3>
-                <p class="rf-timeline-desc mb-0">
-                  [SAMPLE SLOT] Hands-on technical session covering sensors, microcontrollers, and autonomous motion basics.
-                </p>
-              </div>
-            </article>
-
-            <!-- 4. 12:30 PM – Lunch Break -->
-            <article class="rf-timeline-item">
-              <div class="rf-timeline-node" aria-hidden="true">
-                <i class="fa-solid fa-utensils"></i>
-              </div>
-              <div class="rf-timeline-card glass-surface">
-                <div class="rf-timeline-meta">
-                  <span class="rf-time-badge">
-                    <i class="fa-regular fa-clock me-1" aria-hidden="true"></i>
-                    12:30 PM
-                  </span>
-                  <span class="rf-cat-pill rf-cat-muted">Break</span>
-                </div>
-                <h3 class="rf-timeline-title">Lunch Break</h3>
-                <p class="rf-timeline-desc mb-0">
-                  [SAMPLE SLOT] Midday break for refreshments, networking, and afternoon bot calibration.
-                </p>
-              </div>
-            </article>
-
-            <!-- 5. 01:30 PM – Robo Wars -->
-            <article class="rf-timeline-item">
-              <div class="rf-timeline-node" aria-hidden="true">
-                <i class="fa-solid fa-robot"></i>
-              </div>
-              <div class="rf-timeline-card glass-surface">
-                <div class="rf-timeline-meta">
-                  <span class="rf-time-badge">
-                    <i class="fa-regular fa-clock me-1" aria-hidden="true"></i>
-                    01:30 PM
-                  </span>
-                  <span class="rf-cat-pill">Robotics</span>
-                </div>
-                <h3 class="rf-timeline-title">Robo Wars</h3>
-                <p class="rf-timeline-desc mb-0">
-                  [SAMPLE SLOT] High-energy arena combat rounds featuring custom-engineered battle robots.
-                </p>
-              </div>
-            </article>
-
-            <!-- 6. 03:00 PM – Coding Challenge -->
-            <article class="rf-timeline-item">
-              <div class="rf-timeline-node" aria-hidden="true">
-                <i class="fa-solid fa-code"></i>
-              </div>
-              <div class="rf-timeline-card glass-surface">
-                <div class="rf-timeline-meta">
-                  <span class="rf-time-badge">
-                    <i class="fa-regular fa-clock me-1" aria-hidden="true"></i>
-                    03:00 PM
-                  </span>
-                  <span class="rf-cat-pill">Coding</span>
-                </div>
-                <h3 class="rf-timeline-title">Coding Challenge</h3>
-                <p class="rf-timeline-desc mb-0">
-                  [SAMPLE SLOT] Timed algorithmic coding sprint testing logic, optimization, and speed.
-                </p>
-              </div>
-            </article>
-
-            <!-- 7. 04:30 PM – Day 1 Closing -->
-            <article class="rf-timeline-item">
-              <div class="rf-timeline-node" aria-hidden="true">
-                <i class="fa-solid fa-flag-checkered"></i>
-              </div>
-              <div class="rf-timeline-card glass-surface">
-                <div class="rf-timeline-meta">
-                  <span class="rf-time-badge">
-                    <i class="fa-regular fa-clock me-1" aria-hidden="true"></i>
-                    04:30 PM
-                  </span>
-                  <span class="rf-cat-pill">Ceremony</span>
-                </div>
-                <h3 class="rf-timeline-title">Day 1 Closing</h3>
-                <p class="rf-timeline-desc mb-0">
-                  [SAMPLE SLOT] Day 1 wrap-up, leaderboard summary, and announcements for Day 2.
-                </p>
-              </div>
-            </article>
-          </div>
+          <div class="rf-timeline" id="rfTimelineDay1"></div>
         </div>
 
-        <!-- DAY 2 TIMELINE PANEL -->
+        <!-- DAY 2 TIMELINE PANEL (Hydrated dynamically with live status by js/script.js) -->
         <div
           id="rfScheduleDay2"
           class="rf-timeline-panel d-none"
           role="tabpanel"
           aria-labelledby="rfTabDay2"
         >
-          <div class="rf-timeline">
-            <!-- 1. 09:00 AM – Welcome -->
-            <article class="rf-timeline-item is-current">
-              <div class="rf-timeline-node" aria-hidden="true">
-                <i class="fa-solid fa-door-open"></i>
-              </div>
-              <div class="rf-timeline-card glass-surface">
-                <div class="rf-timeline-meta">
-                  <span class="rf-time-badge">
-                    <i class="fa-regular fa-clock me-1" aria-hidden="true"></i>
-                    09:00 AM
-                  </span>
-                  <div class="d-flex flex-wrap align-items-center gap-2">
-                    <span class="rf-status-pill rf-status-live">
-                      <span class="rf-pulse-dot" aria-hidden="true"></span>
-                      Day 2 Kickoff
-                    </span>
-                    <span class="rf-cat-pill">General</span>
-                  </div>
-                </div>
-                <h3 class="rf-timeline-title">Welcome</h3>
-                <p class="rf-timeline-desc mb-0">
-                  [SAMPLE SLOT] Morning check-in, track inspection, and Day 2 competition briefing.
-                </p>
-              </div>
-            </article>
-
-            <!-- 2. 09:30 AM – Line Follower Challenge -->
-            <article class="rf-timeline-item">
-              <div class="rf-timeline-node" aria-hidden="true">
-                <i class="fa-solid fa-route"></i>
-              </div>
-              <div class="rf-timeline-card glass-surface">
-                <div class="rf-timeline-meta">
-                  <span class="rf-time-badge">
-                    <i class="fa-regular fa-clock me-1" aria-hidden="true"></i>
-                    09:30 AM
-                  </span>
-                  <span class="rf-cat-pill">Robotics</span>
-                </div>
-                <h3 class="rf-timeline-title">Line Follower Challenge</h3>
-                <p class="rf-timeline-desc mb-0">
-                  [SAMPLE SLOT] Autonomous line-tracking speed trials across sharp curves and junctions.
-                </p>
-              </div>
-            </article>
-
-            <!-- 3. 11:00 AM – Robo Soccer -->
-            <article class="rf-timeline-item">
-              <div class="rf-timeline-node" aria-hidden="true">
-                <i class="fa-solid fa-futbol"></i>
-              </div>
-              <div class="rf-timeline-card glass-surface">
-                <div class="rf-timeline-meta">
-                  <span class="rf-time-badge">
-                    <i class="fa-regular fa-clock me-1" aria-hidden="true"></i>
-                    11:00 AM
-                  </span>
-                  <span class="rf-cat-pill">Robotics</span>
-                </div>
-                <h3 class="rf-timeline-title">Robo Soccer</h3>
-                <p class="rf-timeline-desc mb-0">
-                  [SAMPLE SLOT] Knock-out robotic soccer matches testing agility, control, and team strategy.
-                </p>
-              </div>
-            </article>
-
-            <!-- 4. 12:30 PM – Lunch Break -->
-            <article class="rf-timeline-item">
-              <div class="rf-timeline-node" aria-hidden="true">
-                <i class="fa-solid fa-utensils"></i>
-              </div>
-              <div class="rf-timeline-card glass-surface">
-                <div class="rf-timeline-meta">
-                  <span class="rf-time-badge">
-                    <i class="fa-regular fa-clock me-1" aria-hidden="true"></i>
-                    12:30 PM
-                  </span>
-                  <span class="rf-cat-pill rf-cat-muted">Break</span>
-                </div>
-                <h3 class="rf-timeline-title">Lunch Break</h3>
-                <p class="rf-timeline-desc mb-0">
-                  [SAMPLE SLOT] Midday lunch break and setup window for afternoon project demonstrations.
-                </p>
-              </div>
-            </article>
-
-            <!-- 5. 01:30 PM – Innovation Expo -->
-            <article class="rf-timeline-item">
-              <div class="rf-timeline-node" aria-hidden="true">
-                <i class="fa-solid fa-lightbulb"></i>
-              </div>
-              <div class="rf-timeline-card glass-surface">
-                <div class="rf-timeline-meta">
-                  <span class="rf-time-badge">
-                    <i class="fa-regular fa-clock me-1" aria-hidden="true"></i>
-                    01:30 PM
-                  </span>
-                  <span class="rf-cat-pill">Innovation</span>
-                </div>
-                <h3 class="rf-timeline-title">Innovation Expo</h3>
-                <p class="rf-timeline-desc mb-0">
-                  [SAMPLE SLOT] Live hardware prototype showcase, IoT demonstrations, and jury evaluation.
-                </p>
-              </div>
-            </article>
-
-            <!-- 6. 03:00 PM – Prize Distribution -->
-            <article class="rf-timeline-item">
-              <div class="rf-timeline-node" aria-hidden="true">
-                <i class="fa-solid fa-trophy"></i>
-              </div>
-              <div class="rf-timeline-card glass-surface">
-                <div class="rf-timeline-meta">
-                  <span class="rf-time-badge">
-                    <i class="fa-regular fa-clock me-1" aria-hidden="true"></i>
-                    03:00 PM
-                  </span>
-                  <span class="rf-cat-pill">Awards</span>
-                </div>
-                <h3 class="rf-timeline-title">Prize Distribution</h3>
-                <p class="rf-timeline-desc mb-0">
-                  [SAMPLE SLOT] Felicitation of winning teams, standout innovators, and competition finalists.
-                </p>
-              </div>
-            </article>
-
-            <!-- 7. 04:00 PM – Closing Ceremony -->
-            <article class="rf-timeline-item">
-              <div class="rf-timeline-node" aria-hidden="true">
-                <i class="fa-solid fa-award"></i>
-              </div>
-              <div class="rf-timeline-card glass-surface">
-                <div class="rf-timeline-meta">
-                  <span class="rf-time-badge">
-                    <i class="fa-regular fa-clock me-1" aria-hidden="true"></i>
-                    04:00 PM
-                  </span>
-                  <span class="rf-cat-pill">Ceremony</span>
-                </div>
-                <h3 class="rf-timeline-title">Closing Ceremony</h3>
-                <p class="rf-timeline-desc mb-0">
-                  [SAMPLE SLOT] Vote of thanks, sponsor acknowledgments, and official conclusion of RoboFiesta.
-                </p>
-              </div>
-            </article>
-          </div>
+          <div class="rf-timeline" id="rfTimelineDay2"></div>
         </div>
       </div>
     </section>
@@ -1464,6 +1183,46 @@
 
         <div class="row justify-content-center">
           <div class="col-12 col-lg-10 col-xl-9">
+            <!-- Registration Deadline Countdown Card -->
+            <div
+              class="rf-reg-countdown glass-surface mb-4 rf-scroll-reveal"
+              id="rfRegCountdownCard"
+              aria-label="Registration deadline countdown"
+            >
+              <div class="row g-3 align-items-center">
+                <div class="col-12 col-lg-5">
+                  <div class="rf-countdown-label mb-1">
+                    <i class="fa-solid fa-hourglass-half rf-accent-text me-1" aria-hidden="true"></i>
+                    Registration Deadline Countdown
+                  </div>
+                  <div class="rf-reg-deadline-text">
+                    Deadline: <strong data-config="countdown.registrationDeadlineDisplay">08/01/2027 (Tentative — To Be Confirmed)</strong>
+                  </div>
+                  <p class="rf-reg-status-msg d-none mt-2 mb-0" id="rfRegCountdownMsg" role="status"></p>
+                </div>
+
+                <div class="col-12 col-sm-7 col-lg-4">
+                  <div class="rf-reg-timer-grid">
+                    <div class="rf-time-cell">
+                      <span class="rf-time-value" id="rfRegDays">00</span>
+                      <span class="rf-time-unit">Days Left</span>
+                    </div>
+                    <div class="rf-time-cell">
+                      <span class="rf-time-value" id="rfRegHours">00</span>
+                      <span class="rf-time-unit">Hours Left</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-12 col-sm-5 col-lg-3 text-sm-end">
+                  <button type="button" id="rfRegFocusBtn" class="btn rf-btn-primary w-100">
+                    <i class="fa-solid fa-bolt me-2" aria-hidden="true"></i>
+                    Register Now
+                  </button>
+                </div>
+              </div>
+            </div>
+
             <div class="rf-register-card glass-surface rf-scroll-reveal" data-reveal-delay="80">
               <!-- Card Header Strip -->
               <div class="rf-register-card-header">
@@ -2845,7 +2604,7 @@
   ></script>
 
   <!-- Central Fest Configuration & Main Application Script -->
-  <script src="js/config.js?v=2027.3" defer></script>
-  <script src="js/script.js?v=2027.3" defer></script>
+  <script src="js/config.js?v=2027.5" defer></script>
+  <script src="js/script.js?v=2027.5" defer></script>
 </body>
 </html>
