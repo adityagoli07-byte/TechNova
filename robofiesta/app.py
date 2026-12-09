@@ -22,7 +22,11 @@ from flask import Flask, Response, g, jsonify, render_template, request
 from markupsafe import escape
 
 BASE_DIR = Path(__file__).resolve().parent
-DATABASE_PATH = BASE_DIR / "registrations.db"
+DATABASE_PATH = (
+    Path("/tmp/registrations.db")
+    if os.environ.get("VERCEL")
+    else BASE_DIR / "registrations.db"
+)
 
 # ==============================================================================
 # SINGLE EVENT & FEST CONFIGURATION

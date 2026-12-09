@@ -1,0 +1,7 @@
+# Exclude legacy Flask backend and nested repository copy from Vercel static deployment
+robofiesta/
+TechNova/
+*.db
+__pycache__/
+.venv/
+.env
