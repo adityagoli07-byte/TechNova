@@ -86,6 +86,32 @@ function initSmoothNavigation() {
       }
     });
   });
+
+  // Scroll-spy keeps active navbar link aligned with the visible section
+  const topNavLinks = Array.from(document.querySelectorAll(".rf-nav-link"));
+  const trackedSections = topNavLinks
+    .map((link) => {
+      const id = link.getAttribute("href");
+      const section = id && id.startsWith("#") ? document.querySelector(id) : null;
+      return section ? { link, section } : null;
+    })
+    .filter(Boolean);
+
+  if ("IntersectionObserver" in window && trackedSections.length) {
+    const spyObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const match = trackedSections.find((item) => item.section === entry.target);
+          if (!match) return;
+          topNavLinks.forEach((item) => item.classList.remove("active"));
+          match.link.classList.add("active");
+        });
+      },
+      { rootMargin: "-35% 0px -55% 0px", threshold: 0 }
+    );
+    trackedSections.forEach(({ section }) => spyObserver.observe(section));
+  }
 }
 
 /**
