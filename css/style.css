@@ -8,12 +8,15 @@
   --rf-bg-secondary: #151821;
   --rf-bg-glass: rgba(21, 24, 33, 0.62);
   --rf-bg-nav-scrolled: rgba(14, 16, 21, 0.88);
+  --rf-surface-subtle: rgba(255, 255, 255, 0.04);
+  --rf-grid-line: rgba(255, 255, 255, 0.025);
 
   /* Vibrant Orange Accent */
   --rf-accent: #ff5e1a;
   --rf-accent-hover: #ff773d;
   --rf-accent-soft: rgba(255, 94, 26, 0.14);
   --rf-accent-glow: rgba(255, 94, 26, 0.34);
+  --rf-on-accent: #ffffff;
 
   /* Typography */
   --rf-text-primary: #ffffff;
@@ -33,6 +36,30 @@
   --rf-radius-lg: 1.15rem;
   --rf-radius-md: 0.75rem;
   --rf-transition: 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  --rf-theme-transition: background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+/* Light Theme Token Overrides */
+[data-theme="light"] {
+  --rf-bg-primary: #f4f6fb;
+  --rf-bg-secondary: #eaeef6;
+  --rf-bg-glass: rgba(255, 255, 255, 0.78);
+  --rf-bg-nav-scrolled: rgba(255, 255, 255, 0.9);
+  --rf-surface-subtle: rgba(17, 24, 39, 0.045);
+  --rf-grid-line: rgba(17, 24, 39, 0.045);
+
+  --rf-accent: #eb4d0a;
+  --rf-accent-hover: #ff5e1a;
+  --rf-accent-soft: rgba(235, 77, 10, 0.12);
+  --rf-accent-glow: rgba(235, 77, 10, 0.24);
+  --rf-on-accent: #ffffff;
+
+  --rf-text-primary: #141720;
+  --rf-text-secondary: #3b4254;
+  --rf-text-muted: #5d667b;
+
+  --rf-border-glass: rgba(20, 23, 32, 0.11);
+  --rf-border-accent: rgba(235, 77, 10, 0.42);
 }
 
 /* Base & Mobile-First Reset */
@@ -54,6 +81,7 @@ html {
   background-color: var(--rf-bg-primary);
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
+  transition: var(--rf-theme-transition);
 }
 
 .rf-accent-text {
@@ -65,6 +93,7 @@ html {
   border: 1px solid var(--rf-border-glass);
   backdrop-filter: blur(var(--rf-blur-md));
   -webkit-backdrop-filter: blur(var(--rf-blur-md));
+  transition: var(--rf-theme-transition);
 }
 
 /* ==========================================================================
@@ -224,6 +253,41 @@ html {
   transform: scaleX(1);
 }
 
+/* Navbar Theme Toggle Button */
+.rf-theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.55rem;
+  height: 2.55rem;
+  border-radius: 999px;
+  border: 1px solid var(--rf-border-glass);
+  background: var(--rf-surface-subtle);
+  color: var(--rf-text-primary);
+  cursor: pointer;
+  transition: transform var(--rf-transition), border-color var(--rf-transition),
+    background-color var(--rf-transition), color var(--rf-transition), box-shadow var(--rf-transition);
+}
+
+.rf-theme-toggle:hover,
+.rf-theme-toggle:focus-visible {
+  color: var(--rf-accent);
+  border-color: var(--rf-border-accent);
+  background: var(--rf-accent-soft);
+  transform: translateY(-1px);
+  box-shadow: 0 0 16px var(--rf-accent-glow);
+  outline: none;
+}
+
+.rf-theme-icon {
+  font-size: 0.95rem;
+  transition: transform var(--rf-transition);
+}
+
+.rf-theme-toggle:hover .rf-theme-icon {
+  transform: rotate(18deg);
+}
+
 /* Navbar Register CTA */
 .rf-btn-nav {
   display: inline-flex;
@@ -232,7 +296,7 @@ html {
   padding: 0.58rem 1.15rem;
   font-size: 0.88rem;
   font-weight: 600;
-  color: var(--rf-text-primary);
+  color: var(--rf-on-accent);
   background: var(--rf-accent);
   border: 1px solid var(--rf-accent);
   border-radius: 999px;
@@ -242,7 +306,7 @@ html {
 
 .rf-btn-nav:hover,
 .rf-btn-nav:focus-visible {
-  color: var(--rf-text-primary);
+  color: var(--rf-on-accent);
   background: var(--rf-accent-hover);
   border-color: var(--rf-accent-hover);
   transform: translateY(-2px);
@@ -448,7 +512,7 @@ html {
 .rf-btn-primary {
   background: var(--rf-accent);
   border: 1px solid var(--rf-accent);
-  color: var(--rf-text-primary);
+  color: var(--rf-on-accent);
   box-shadow: 0 10px 28px var(--rf-accent-glow);
 }
 
@@ -456,7 +520,7 @@ html {
 .rf-btn-primary:focus-visible {
   background: var(--rf-accent-hover);
   border-color: var(--rf-accent-hover);
-  color: var(--rf-text-primary);
+  color: var(--rf-on-accent);
   transform: translateY(-2px);
   box-shadow: 0 14px 32px var(--rf-accent-glow);
 }
@@ -538,6 +602,24 @@ html {
   text-transform: uppercase;
   letter-spacing: 0.1em;
   color: var(--rf-accent);
+}
+
+.rf-countdown-wrap.is-complete {
+  border-color: var(--rf-accent);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25), 0 0 24px var(--rf-accent-glow);
+}
+
+.rf-countdown-message {
+  padding: 0.55rem 0.85rem;
+  border-radius: 0.6rem;
+  font-family: var(--rf-font-display);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-align: center;
+  color: var(--rf-on-accent);
+  background: var(--rf-accent);
+  box-shadow: 0 6px 18px var(--rf-accent-glow);
 }
 
 /* ==========================================================================
@@ -1514,6 +1596,658 @@ html {
 }
 
 /* ==========================================================================
+   6. EVENT REGISTRATION SECTION ("YOUR JOURNEY STARTS HERE")
+   ========================================================================== */
+
+.rf-register {
+  position: relative;
+  padding: 5rem 0;
+  background-color: var(--rf-bg-primary);
+  border-top: 1px solid var(--rf-border-glass);
+  background-image:
+    radial-gradient(circle at 20% 25%, rgba(255, 94, 26, 0.11), transparent 42%),
+    radial-gradient(circle at 85% 80%, rgba(255, 94, 26, 0.08), transparent 45%);
+}
+
+.rf-register-header {
+  max-width: 44rem;
+}
+
+.rf-register-card {
+  padding: 1.5rem;
+  border-radius: var(--rf-radius-lg);
+  border: 1px solid rgba(255, 94, 26, 0.25);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5), 0 0 36px rgba(255, 94, 26, 0.08);
+}
+
+.rf-register-card-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding-bottom: 1rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid var(--rf-border-glass);
+}
+
+.rf-form-note {
+  font-size: 0.78rem;
+  color: var(--rf-text-muted);
+}
+
+.rf-required-star {
+  color: var(--rf-accent);
+  font-weight: 700;
+}
+
+.rf-optional-tag {
+  font-size: 0.76rem;
+  font-weight: 400;
+  color: var(--rf-text-muted);
+}
+
+.rf-form-label {
+  font-size: 0.84rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--rf-text-secondary);
+  margin-bottom: 0.45rem;
+}
+
+.rf-input-wrap {
+  position: relative;
+}
+
+.rf-input-icon {
+  position: absolute;
+  left: 0.95rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--rf-accent);
+  font-size: 0.9rem;
+  pointer-events: none;
+  z-index: 2;
+  transition: transform var(--rf-transition), color var(--rf-transition);
+}
+
+.rf-form-control {
+  padding: 0.72rem 0.95rem 0.72rem 2.6rem;
+  font-size: 0.92rem;
+  color: var(--rf-text-primary);
+  background-color: rgba(14, 16, 21, 0.86);
+  border: 1px solid var(--rf-border-glass);
+  border-radius: var(--rf-radius-md);
+  transition: border-color var(--rf-transition), box-shadow var(--rf-transition),
+    background-color var(--rf-transition), transform var(--rf-transition);
+}
+
+.rf-textarea {
+  padding: 0.8rem 1rem;
+  resize: vertical;
+  min-height: 5.5rem;
+}
+
+.rf-form-select {
+  color-scheme: dark;
+}
+
+.rf-form-select option {
+  background-color: #151821;
+  color: #ffffff;
+}
+
+.rf-form-control::placeholder {
+  color: var(--rf-text-muted);
+}
+
+.rf-form-control:hover {
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+.rf-form-control:focus,
+.rf-form-control:focus-visible {
+  color: var(--rf-text-primary);
+  background-color: rgba(14, 16, 21, 0.98);
+  border-color: var(--rf-accent);
+  box-shadow: 0 0 0 0.22rem var(--rf-accent-glow);
+  outline: none;
+}
+
+.rf-input-wrap:focus-within .rf-input-icon {
+  transform: translateY(-50%) scale(1.1);
+}
+
+.rf-form-control.is-invalid {
+  border-color: #ff6b6b;
+  background-image: none;
+  box-shadow: 0 0 0 0.16rem rgba(255, 107, 107, 0.2);
+}
+
+.rf-form-control.is-valid {
+  border-color: rgba(46, 213, 115, 0.65);
+  background-image: none;
+}
+
+.rf-field-hint {
+  margin-top: 0.4rem;
+  font-size: 0.76rem;
+  color: var(--rf-text-muted);
+}
+
+.rf-field-error {
+  min-height: 1.1rem;
+  margin-top: 0.35rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: #ff8585;
+}
+
+.rf-form-alert {
+  padding: 0.85rem 1rem;
+  border-radius: var(--rf-radius-md);
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: #ffd0d0;
+  background: rgba(255, 107, 107, 0.14);
+  border: 1px solid rgba(255, 107, 107, 0.45);
+}
+
+.rf-submit-btn {
+  padding: 0.9rem 1.5rem;
+  font-size: 0.98rem;
+  letter-spacing: 0.03em;
+}
+
+.rf-submit-btn:disabled {
+  opacity: 0.78;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Registration Success Panel & Animated Checkmark */
+.rf-success-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1.25rem;
+  padding: 2rem 1.25rem;
+  border-radius: var(--rf-radius-lg);
+  background: rgba(255, 94, 26, 0.08);
+  border: 1px solid var(--rf-border-accent);
+  animation: rfFadeUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.rf-success-panel:focus {
+  outline: 2px solid var(--rf-accent);
+  outline-offset: 4px;
+}
+
+.rf-success-check {
+  width: 4.5rem;
+  height: 4.5rem;
+}
+
+.rf-check-svg {
+  width: 100%;
+  height: 100%;
+}
+
+.rf-check-circle {
+  stroke: var(--rf-accent);
+  stroke-width: 2.5;
+  stroke-dasharray: 166;
+  stroke-dashoffset: 166;
+  animation: rfStrokeDraw 0.65s cubic-bezier(0.65, 0, 0.45, 1) forwards;
+}
+
+.rf-check-mark {
+  stroke: var(--rf-text-primary);
+  stroke-width: 3.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 48;
+  stroke-dashoffset: 48;
+  animation: rfStrokeDraw 0.4s cubic-bezier(0.65, 0, 0.45, 1) 0.45s forwards;
+}
+
+.rf-success-title {
+  font-family: var(--rf-font-display);
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: var(--rf-text-primary);
+}
+
+.rf-success-text {
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--rf-text-secondary);
+  max-width: 34rem;
+}
+
+.rf-success-disclaimer {
+  font-size: 0.82rem;
+  color: var(--rf-text-muted);
+}
+
+@keyframes rfStrokeDraw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* ==========================================================================
+   7. SPONSORS & PARTNERS SECTION ("POWERED BY INNOVATION")
+   ========================================================================== */
+
+.rf-sponsors {
+  position: relative;
+  padding: 5rem 0;
+  background-color: var(--rf-bg-secondary);
+  border-top: 1px solid var(--rf-border-glass);
+  background-image:
+    radial-gradient(circle at 80% 20%, rgba(255, 94, 26, 0.1), transparent 42%),
+    radial-gradient(circle at 18% 82%, rgba(255, 94, 26, 0.07), transparent 44%);
+}
+
+.rf-sponsors-header {
+  max-width: 44rem;
+}
+
+.rf-tier-header {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1.35rem;
+}
+
+.rf-tier-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.42rem 1rem;
+  border-radius: 999px;
+  font-family: var(--rf-font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--rf-text-primary);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--rf-border-glass);
+}
+
+.rf-tier-badge i {
+  color: var(--rf-accent);
+}
+
+.rf-tier-badge.rf-tier-title {
+  background: var(--rf-accent-soft);
+  border-color: var(--rf-border-accent);
+  box-shadow: 0 0 20px rgba(255, 94, 26, 0.18);
+}
+
+.rf-sponsor-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 1.5rem 1.25rem;
+  border-radius: var(--rf-radius-lg);
+  border: 1px solid rgba(255, 94, 26, 0.2);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+  transition: transform var(--rf-transition), border-color var(--rf-transition), box-shadow var(--rf-transition);
+}
+
+.rf-sponsor-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--rf-accent);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.5), 0 0 28px rgba(255, 94, 26, 0.22);
+}
+
+.rf-sponsor-card-featured {
+  padding: 2rem 1.75rem;
+  border-color: rgba(255, 94, 26, 0.38);
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.45), 0 0 30px rgba(255, 94, 26, 0.12);
+}
+
+.rf-sponsor-logo-box {
+  width: 100%;
+  max-width: 12.5rem;
+  margin-bottom: 1rem;
+  transition: transform var(--rf-transition);
+}
+
+.rf-logo-box-lg {
+  max-width: 15.5rem;
+}
+
+.rf-sponsor-card:hover .rf-sponsor-logo-box {
+  transform: scale(1.06);
+}
+
+.rf-sponsor-logo-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.rf-sponsor-cat {
+  display: inline-block;
+  margin-bottom: 0.45rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--rf-accent);
+}
+
+.rf-sponsor-name {
+  font-family: var(--rf-font-display);
+  font-size: 0.98rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--rf-text-primary);
+  margin-bottom: 0.75rem;
+}
+
+.rf-sponsor-card-featured .rf-sponsor-name {
+  font-size: 1.2rem;
+}
+
+.rf-sponsor-link {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--rf-text-muted);
+  text-decoration: none;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.025);
+  transition: color var(--rf-transition), border-color var(--rf-transition), background-color var(--rf-transition);
+}
+
+.rf-sponsor-link:hover,
+.rf-sponsor-link:focus-visible {
+  color: var(--rf-text-primary);
+  border-color: var(--rf-border-accent);
+  background: rgba(255, 94, 26, 0.12);
+}
+
+/* ==========================================================================
+   8. FAQ SECTION ("QUESTIONS? WE HAVE ANSWERS.")
+   ========================================================================== */
+
+.rf-faq {
+  position: relative;
+  padding: 5rem 0;
+  background-color: var(--rf-bg-primary);
+  border-top: 1px solid var(--rf-border-glass);
+  background-image:
+    radial-gradient(circle at 14% 25%, rgba(255, 94, 26, 0.1), transparent 42%),
+    radial-gradient(circle at 86% 80%, rgba(255, 94, 26, 0.07), transparent 45%);
+}
+
+.rf-faq-header {
+  max-width: 42rem;
+}
+
+.rf-accordion {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.rf-faq-item {
+  border-radius: var(--rf-radius-lg) !important;
+  border: 1px solid rgba(255, 94, 26, 0.2) !important;
+  overflow: hidden;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.32);
+  transition: border-color var(--rf-transition), box-shadow var(--rf-transition);
+}
+
+.rf-faq-item:hover {
+  border-color: rgba(255, 94, 26, 0.45) !important;
+}
+
+.rf-faq-item:has(.rf-faq-btn:not(.collapsed)) {
+  border-color: var(--rf-accent) !important;
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.46), 0 0 24px rgba(255, 94, 26, 0.16);
+}
+
+.rf-faq-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.15rem 1.35rem;
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--rf-text-primary);
+  background: transparent;
+  box-shadow: none !important;
+  transition: color var(--rf-transition), background-color var(--rf-transition);
+}
+
+.rf-faq-btn::after {
+  display: none;
+}
+
+.rf-faq-btn:not(.collapsed) {
+  color: var(--rf-text-primary);
+  background: rgba(255, 94, 26, 0.08);
+}
+
+.rf-faq-btn:focus-visible {
+  outline: 2px solid var(--rf-accent);
+  outline-offset: -2px;
+}
+
+.rf-faq-q-text {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  text-align: left;
+}
+
+.rf-faq-num {
+  font-family: var(--rf-font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--rf-accent);
+}
+
+.rf-faq-icon {
+  flex: 0 0 auto;
+  width: 2rem;
+  height: 2rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.55rem;
+  font-size: 0.85rem;
+  color: var(--rf-accent);
+  background: var(--rf-accent-soft);
+  border: 1px solid var(--rf-border-accent);
+  transition: background-color var(--rf-transition), color var(--rf-transition), transform var(--rf-transition);
+}
+
+.rf-faq-btn:not(.collapsed) .rf-faq-icon {
+  background: var(--rf-accent);
+  color: var(--rf-text-primary);
+}
+
+.rf-faq-btn.collapsed .rf-icon-minus {
+  display: none;
+}
+
+.rf-faq-btn:not(.collapsed) .rf-icon-plus {
+  display: none;
+}
+
+.rf-faq-body {
+  padding: 0.25rem 1.35rem 1.35rem 3.45rem;
+  font-size: 0.94rem;
+  line-height: 1.7;
+  color: var(--rf-text-secondary);
+}
+
+.rf-inline-link {
+  color: var(--rf-accent);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.rf-inline-link:hover {
+  color: var(--rf-accent-hover);
+}
+
+/* ==========================================================================
+   9. CONTACT SECTION ("LET'S BUILD THE FUTURE TOGETHER.")
+   ========================================================================== */
+
+.rf-contact {
+  position: relative;
+  padding: 5rem 0;
+  background-color: var(--rf-bg-secondary);
+  border-top: 1px solid var(--rf-border-glass);
+  background-image:
+    radial-gradient(circle at 85% 20%, rgba(255, 94, 26, 0.1), transparent 42%),
+    radial-gradient(circle at 12% 85%, rgba(255, 94, 26, 0.08), transparent 44%);
+}
+
+.rf-contact-header {
+  max-width: 44rem;
+}
+
+.rf-contact-card,
+.rf-contact-form-card {
+  padding: 1.5rem;
+  border-radius: var(--rf-radius-lg);
+  border: 1px solid rgba(255, 94, 26, 0.22);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.42);
+}
+
+.rf-contact-card-title {
+  font-family: var(--rf-font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--rf-text-primary);
+}
+
+.rf-contact-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.05rem;
+}
+
+.rf-contact-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+}
+
+.rf-contact-icon {
+  flex: 0 0 auto;
+  width: 2.4rem;
+  height: 2.4rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.65rem;
+  font-size: 0.95rem;
+  color: var(--rf-accent);
+  background: var(--rf-accent-soft);
+  border: 1px solid var(--rf-border-accent);
+}
+
+.rf-social-wrap {
+  border-top: 1px solid var(--rf-border-glass);
+}
+
+.rf-social-btn {
+  width: 2.5rem;
+  height: 2.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.65rem;
+  color: var(--rf-text-secondary);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--rf-border-glass);
+  text-decoration: none;
+  transition: transform var(--rf-transition), color var(--rf-transition),
+    border-color var(--rf-transition), background-color var(--rf-transition);
+}
+
+.rf-social-btn:hover,
+.rf-social-btn:focus-visible {
+  color: var(--rf-text-primary);
+  background: var(--rf-accent);
+  border-color: var(--rf-accent);
+  transform: translateY(-2px);
+}
+
+/* Google Maps Placeholder Card */
+.rf-map-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 13.5rem;
+  padding: 1.5rem;
+  border-radius: var(--rf-radius-lg);
+  border: 1px solid rgba(255, 94, 26, 0.22);
+  overflow: hidden;
+}
+
+.rf-map-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 28px 28px;
+  pointer-events: none;
+}
+
+.rf-map-content {
+  position: relative;
+  z-index: 1;
+}
+
+.rf-map-pin {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  font-size: 1.25rem;
+  color: var(--rf-accent);
+  background: var(--rf-accent-soft);
+  border: 1px solid var(--rf-border-accent);
+  box-shadow: 0 0 22px var(--rf-accent-glow);
+}
+
+.rf-map-title {
+  font-family: var(--rf-font-display);
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--rf-text-primary);
+}
+
+.rf-map-sub {
+  font-size: 0.82rem;
+  color: var(--rf-text-muted);
+}
+
+/* ==========================================================================
    ANIMATIONS & RESPONSIVE BREAKPOINTS (MOBILE-FIRST)
    ========================================================================== */
 
@@ -1609,8 +2343,18 @@ html {
 
   .rf-about,
   .rf-events,
-  .rf-schedule {
+  .rf-schedule,
+  .rf-register,
+  .rf-sponsors,
+  .rf-faq,
+  .rf-contact {
     padding: 6.5rem 0;
+  }
+
+  .rf-register-card,
+  .rf-contact-card,
+  .rf-contact-form-card {
+    padding: 2.25rem 2.5rem;
   }
 
   .rf-timeline {
@@ -1640,8 +2384,16 @@ html {
   .rf-float-node,
   .rf-hud-ring,
   .rf-pulse-dot,
-  .rf-timeline-panel {
+  .rf-timeline-panel,
+  .rf-success-panel,
+  .rf-check-circle,
+  .rf-check-mark {
     animation: none;
+  }
+
+  .rf-check-circle,
+  .rf-check-mark {
+    stroke-dashoffset: 0;
   }
 
   .rf-nav-link::after,
@@ -1661,6 +2413,15 @@ html {
   .rf-day-tab,
   .rf-timeline-node,
   .rf-timeline-card,
+  .rf-form-control,
+  .rf-input-icon,
+  .rf-sponsor-card,
+  .rf-sponsor-logo-box,
+  .rf-sponsor-link,
+  .rf-faq-item,
+  .rf-faq-btn,
+  .rf-faq-icon,
+  .rf-social-btn,
   .rf-js .rf-scroll-reveal {
     transition: none;
   }
@@ -1673,4 +2434,159 @@ html {
   .rf-stat-bar-fill {
     width: 100%;
   }
+}
+
+/* ==========================================================================
+   LIGHT THEME ADAPTATIONS ([data-theme="light"])
+   ========================================================================== */
+
+[data-theme="light"] .rf-hero {
+  background-image:
+    linear-gradient(var(--rf-grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--rf-grid-line) 1px, transparent 1px);
+}
+
+[data-theme="light"] .rf-about,
+[data-theme="light"] .rf-schedule,
+[data-theme="light"] .rf-sponsors,
+[data-theme="light"] .rf-contact {
+  transition: var(--rf-theme-transition);
+}
+
+[data-theme="light"] .rf-events,
+[data-theme="light"] .rf-register,
+[data-theme="light"] .rf-faq {
+  transition: var(--rf-theme-transition);
+}
+
+@media (max-width: 991.98px) {
+  [data-theme="light"] .rf-navbar .navbar-collapse {
+    background: rgba(255, 255, 255, 0.96);
+    box-shadow: 0 18px 40px rgba(20, 23, 32, 0.14);
+  }
+}
+
+[data-theme="light"] .glass-surface {
+  box-shadow: 0 12px 32px rgba(20, 23, 32, 0.07);
+}
+
+[data-theme="light"] .rf-time-cell,
+[data-theme="light"] .rf-modal-meta-box,
+[data-theme="light"] .rf-modal-rules-box,
+[data-theme="light"] .rf-btn-secondary,
+[data-theme="light"] .rf-filter-btn,
+[data-theme="light"] .rf-social-btn,
+[data-theme="light"] .rf-sponsor-link,
+[data-theme="light"] .rf-tier-badge,
+[data-theme="light"] .rf-cat-pill.rf-cat-muted,
+[data-theme="light"] .rf-toggler {
+  background: var(--rf-surface-subtle);
+}
+
+[data-theme="light"] .rf-filter-btn.active,
+[data-theme="light"] .rf-day-tab.active,
+[data-theme="light"] .rf-cat-pill:not(.rf-cat-muted),
+[data-theme="light"] .rf-status-pill,
+[data-theme="light"] .rf-btn-details:hover,
+[data-theme="light"] .rf-feature-card:hover .rf-card-icon,
+[data-theme="light"] .rf-timeline-item:hover .rf-timeline-node,
+[data-theme="light"] .rf-timeline-item.is-current .rf-timeline-node,
+[data-theme="light"] .rf-social-btn:hover,
+[data-theme="light"] .rf-faq-btn:not(.collapsed) .rf-faq-icon {
+  color: var(--rf-on-accent);
+  background: var(--rf-accent);
+}
+
+[data-theme="light"] .rf-event-media .rf-event-badge {
+  color: #ffffff;
+  background: rgba(20, 23, 32, 0.78);
+}
+
+[data-theme="light"] .rf-mech-card {
+  background: rgba(22, 26, 36, 0.92);
+  color: #ffffff;
+}
+
+[data-theme="light"] .rf-mech-card .rf-mech-tag,
+[data-theme="light"] .rf-mech-card .rf-telemetry-label {
+  color: #9da6b8;
+}
+
+[data-theme="light"] .rf-mech-card .rf-mech-status,
+[data-theme="light"] .rf-mech-card .rf-telemetry-val {
+  color: #ffffff;
+}
+
+[data-theme="light"] .rf-about-visual {
+  background: rgba(22, 26, 36, 0.92);
+}
+
+[data-theme="light"] .rf-about-visual .rf-mech-tag,
+[data-theme="light"] .rf-about-visual .rf-telemetry-label {
+  color: #9da6b8;
+}
+
+[data-theme="light"] .rf-about-visual .rf-mech-status,
+[data-theme="light"] .rf-about-visual .rf-telemetry-val {
+  color: #ffffff;
+}
+
+[data-theme="light"] .rf-search-input,
+[data-theme="light"] .rf-form-control,
+[data-theme="light"] .rf-form-select {
+  background-color: rgba(255, 255, 255, 0.92);
+  color: var(--rf-text-primary);
+  color-scheme: light;
+}
+
+[data-theme="light"] .rf-form-select option {
+  background-color: #ffffff;
+  color: #141720;
+}
+
+[data-theme="light"] .rf-form-control:focus,
+[data-theme="light"] .rf-form-control:focus-visible,
+[data-theme="light"] .rf-search-input:focus {
+  background-color: #ffffff;
+}
+
+[data-theme="light"] .rf-field-error {
+  color: #c81e1e;
+}
+
+[data-theme="light"] .rf-form-alert {
+  color: #9b1c1c;
+  background: rgba(220, 38, 38, 0.1);
+  border-color: rgba(220, 38, 38, 0.38);
+}
+
+[data-theme="light"] .rf-modal-content {
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 28px 65px rgba(20, 23, 32, 0.22);
+}
+
+[data-theme="light"] .rf-modal-close {
+  filter: none;
+}
+
+[data-theme="light"] .rf-sponsor-logo-svg rect {
+  stroke: rgba(20, 23, 32, 0.22);
+}
+
+[data-theme="light"] .rf-sponsor-logo-svg text:first-of-type {
+  fill: #141720;
+}
+
+[data-theme="light"] .rf-sponsor-logo-svg circle[stroke="#FFFFFF"] {
+  stroke: #141720;
+}
+
+[data-theme="light"] .rf-map-grid {
+  background-image:
+    linear-gradient(rgba(20, 23, 32, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(20, 23, 32, 0.055) 1px, transparent 1px);
+}
+
+[data-theme="light"] .rf-header.is-scrolled {
+  box-shadow: 0 10px 28px rgba(20, 23, 32, 0.08);
 }

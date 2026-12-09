@@ -35,6 +35,17 @@
 
   <!-- Custom Stylesheet -->
   <link rel="stylesheet" href="css/style.css" />
+
+  <!-- Restore saved theme preference before paint (defaults to dark mode) -->
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem("rf-theme") === "light") {
+          document.documentElement.setAttribute("data-theme", "light");
+        }
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body class="rf-body">
   <!-- =====================================================================
@@ -62,23 +73,37 @@
           <span class="rf-brand-text">ROBO<span class="rf-accent-text">FIESTA</span></span>
         </a>
 
-        <!-- Custom Animated Mobile Hamburger Toggle -->
-        <button
-          class="navbar-toggler rf-toggler collapsed"
-          type="button"
-          data-bs-toggle="collapse"
-          data-bs-target="#rfNavCollapse"
-          aria-controls="rfNavCollapse"
-          aria-expanded="false"
-          aria-label="Toggle navigation menu"
-        >
-          <span class="rf-toggler-line"></span>
-          <span class="rf-toggler-line"></span>
-          <span class="rf-toggler-line"></span>
-        </button>
+        <!-- Right Utility Controls: Theme Toggle & Mobile Hamburger -->
+        <div class="d-flex align-items-center gap-2 order-lg-3 ms-lg-3">
+          <button
+            type="button"
+            id="rfThemeToggle"
+            class="rf-theme-toggle"
+            aria-label="Switch to light mode"
+            aria-pressed="false"
+            title="Toggle Dark / Light Theme"
+          >
+            <i class="fa-solid fa-sun rf-theme-icon" id="rfThemeIcon" aria-hidden="true"></i>
+          </button>
+
+          <!-- Custom Animated Mobile Hamburger Toggle -->
+          <button
+            class="navbar-toggler rf-toggler collapsed"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#rfNavCollapse"
+            aria-controls="rfNavCollapse"
+            aria-expanded="false"
+            aria-label="Toggle navigation menu"
+          >
+            <span class="rf-toggler-line"></span>
+            <span class="rf-toggler-line"></span>
+            <span class="rf-toggler-line"></span>
+          </button>
+        </div>
 
         <!-- Navigation Links & CTA -->
-        <div class="collapse navbar-collapse" id="rfNavCollapse">
+        <div class="collapse navbar-collapse order-lg-2" id="rfNavCollapse">
           <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1 mt-3 mt-lg-0">
             <li class="nav-item">
               <a class="nav-link rf-nav-link active" href="#home">Home</a>
@@ -179,11 +204,11 @@
               </div>
 
               <!-- Live Countdown Timer -->
-              <div class="rf-countdown-wrap glass-surface rf-reveal rf-delay-4" aria-label="Event countdown timer">
+              <div class="rf-countdown-wrap glass-surface rf-reveal rf-delay-4" id="rfCountdownWrap" aria-label="Event countdown timer">
                 <div class="rf-countdown-header">
                   <span class="rf-countdown-label">
                     <i class="fa-regular fa-clock me-1 rf-accent-text" aria-hidden="true"></i>
-                    Launch Countdown
+                    THE FUTURE BEGINS IN
                   </span>
                   <span class="rf-countdown-note" id="rfCountdownTargetLabel">[TARGET DATE PLACEHOLDER]</span>
                 </div>
@@ -198,13 +223,14 @@
                   </div>
                   <div class="rf-time-cell">
                     <span class="rf-time-value" id="rfMinutes">00</span>
-                    <span class="rf-time-unit">Mins</span>
+                    <span class="rf-time-unit">Minutes</span>
                   </div>
                   <div class="rf-time-cell">
                     <span class="rf-time-value" id="rfSeconds">00</span>
-                    <span class="rf-time-unit">Secs</span>
+                    <span class="rf-time-unit">Seconds</span>
                   </div>
                 </div>
+                <p id="rfCountdownMessage" class="rf-countdown-message d-none mt-3 mb-0" role="status" aria-live="polite"></p>
               </div>
             </div>
           </div>
@@ -1218,6 +1244,1195 @@
                 </p>
               </div>
             </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         EVENT REGISTRATION SECTION ("YOUR JOURNEY STARTS HERE")
+         =================================================================== -->
+    <section id="register" class="rf-register" aria-labelledby="register-heading">
+      <div class="container position-relative">
+        <!-- Section Header -->
+        <div class="rf-register-header text-center mx-auto mb-4 mb-lg-5 rf-scroll-reveal">
+          <div class="rf-section-eyebrow justify-content-center mb-3">
+            <span class="rf-eyebrow-line" aria-hidden="true"></span>
+            <span>PARTICIPANT REGISTRATION</span>
+            <span class="rf-eyebrow-line" aria-hidden="true"></span>
+          </div>
+          <h2 id="register-heading" class="rf-section-title mb-3">
+            YOUR JOURNEY <span class="rf-title-accent">STARTS HERE</span>
+          </h2>
+          <p class="rf-section-lead mx-auto mb-0">
+            Be part of the next generation of robotics and innovation. Register for RoboFiesta today!
+          </p>
+        </div>
+
+        <div class="row justify-content-center">
+          <div class="col-12 col-lg-10 col-xl-9">
+            <div class="rf-register-card glass-surface rf-scroll-reveal" data-reveal-delay="80">
+              <!-- Card Header Strip -->
+              <div class="rf-register-card-header">
+                <div class="d-flex align-items-center gap-2">
+                  <i class="fa-solid fa-terminal rf-accent-text" aria-hidden="true"></i>
+                  <span class="rf-mech-tag">REGISTRATION PORTAL // FRONTEND VALIDATION READY</span>
+                </div>
+                <span class="rf-form-note">
+                  <span class="rf-required-star" aria-hidden="true">*</span> Mandatory fields
+                </span>
+              </div>
+
+              <!-- Confirmation Banner (shown after valid submission) -->
+              <div
+                id="rfRegisterSuccess"
+                class="rf-success-panel d-none"
+                role="status"
+                aria-live="polite"
+                tabindex="-1"
+              >
+                <div class="rf-success-check" aria-hidden="true">
+                  <svg viewBox="0 0 52 52" class="rf-check-svg">
+                    <circle class="rf-check-circle" cx="26" cy="26" r="24" fill="none" />
+                    <path class="rf-check-mark" fill="none" d="M15 27l7 7 15-15" />
+                  </svg>
+                </div>
+                <div class="rf-success-body">
+                  <h3 class="rf-success-title mb-2">Registration Confirmed!</h3>
+                  <p class="rf-success-text mb-3" id="rfSuccessSummary">
+                    Thank you for registering for RoboFiesta.
+                  </p>
+                  <p class="rf-success-disclaimer mb-3">
+                    <i class="fa-solid fa-circle-info rf-accent-text me-1" aria-hidden="true"></i>
+                    Frontend validation passed. Backend/database storage is not connected yet — form is ready for API integration.
+                  </p>
+                  <button type="button" id="rfRegisterAnotherBtn" class="btn rf-btn-secondary btn-sm">
+                    <i class="fa-solid fa-plus me-2" aria-hidden="true"></i>
+                    Submit Another Registration
+                  </button>
+                </div>
+              </div>
+
+              <!-- Registration Form -->
+              <form id="rfRegisterForm" class="rf-register-form" novalidate>
+                <!-- Form-level Error Summary (screen-reader friendly) -->
+                <div
+                  id="rfFormAlert"
+                  class="rf-form-alert d-none mb-4"
+                  role="alert"
+                  aria-live="assertive"
+                >
+                  <i class="fa-solid fa-triangle-exclamation me-2" aria-hidden="true"></i>
+                  <span id="rfFormAlertText">Please review the highlighted fields below.</span>
+                </div>
+
+                <div class="row g-3 g-md-4">
+                  <!-- Full Name -->
+                  <div class="col-12 col-md-6">
+                    <label for="rfFullName" class="form-label rf-form-label">
+                      Full Name <span class="rf-required-star" aria-hidden="true">*</span>
+                    </label>
+                    <div class="rf-input-wrap">
+                      <i class="fa-regular fa-user rf-input-icon" aria-hidden="true"></i>
+                      <input
+                        type="text"
+                        class="form-control rf-form-control"
+                        id="rfFullName"
+                        name="fullName"
+                        placeholder="Enter your full name"
+                        autocomplete="name"
+                        required
+                        aria-describedby="rfFullNameError"
+                      />
+                    </div>
+                    <div class="rf-field-error" id="rfFullNameError" role="alert"></div>
+                  </div>
+
+                  <!-- Email Address -->
+                  <div class="col-12 col-md-6">
+                    <label for="rfEmail" class="form-label rf-form-label">
+                      Email Address <span class="rf-required-star" aria-hidden="true">*</span>
+                    </label>
+                    <div class="rf-input-wrap">
+                      <i class="fa-regular fa-envelope rf-input-icon" aria-hidden="true"></i>
+                      <input
+                        type="email"
+                        class="form-control rf-form-control"
+                        id="rfEmail"
+                        name="email"
+                        placeholder="you@college.edu"
+                        autocomplete="email"
+                        required
+                        aria-describedby="rfEmailError"
+                      />
+                    </div>
+                    <div class="rf-field-error" id="rfEmailError" role="alert"></div>
+                  </div>
+
+                  <!-- Phone Number -->
+                  <div class="col-12 col-md-6">
+                    <label for="rfPhone" class="form-label rf-form-label">
+                      Phone Number <span class="rf-required-star" aria-hidden="true">*</span>
+                    </label>
+                    <div class="rf-input-wrap">
+                      <i class="fa-solid fa-phone rf-input-icon" aria-hidden="true"></i>
+                      <input
+                        type="tel"
+                        class="form-control rf-form-control"
+                        id="rfPhone"
+                        name="phone"
+                        placeholder="e.g. +91 98765 43210"
+                        autocomplete="tel"
+                        required
+                        aria-describedby="rfPhoneError"
+                      />
+                    </div>
+                    <div class="rf-field-error" id="rfPhoneError" role="alert"></div>
+                  </div>
+
+                  <!-- College Name -->
+                  <div class="col-12 col-md-6">
+                    <label for="rfCollege" class="form-label rf-form-label">
+                      College Name <span class="rf-required-star" aria-hidden="true">*</span>
+                    </label>
+                    <div class="rf-input-wrap">
+                      <i class="fa-solid fa-building-columns rf-input-icon" aria-hidden="true"></i>
+                      <input
+                        type="text"
+                        class="form-control rf-form-control"
+                        id="rfCollege"
+                        name="college"
+                        placeholder="Enter your college / institution"
+                        autocomplete="organization"
+                        required
+                        aria-describedby="rfCollegeError"
+                      />
+                    </div>
+                    <div class="rf-field-error" id="rfCollegeError" role="alert"></div>
+                  </div>
+
+                  <!-- Department / Branch -->
+                  <div class="col-12 col-md-6">
+                    <label for="rfDepartment" class="form-label rf-form-label">
+                      Department / Branch <span class="rf-required-star" aria-hidden="true">*</span>
+                    </label>
+                    <div class="rf-input-wrap">
+                      <i class="fa-solid fa-diagram-project rf-input-icon" aria-hidden="true"></i>
+                      <input
+                        type="text"
+                        class="form-control rf-form-control"
+                        id="rfDepartment"
+                        name="department"
+                        placeholder="e.g. Robotics, CSE, ECE, Mechanical"
+                        required
+                        aria-describedby="rfDepartmentError"
+                      />
+                    </div>
+                    <div class="rf-field-error" id="rfDepartmentError" role="alert"></div>
+                  </div>
+
+                  <!-- Year of Study -->
+                  <div class="col-12 col-md-6">
+                    <label for="rfYear" class="form-label rf-form-label">
+                      Year of Study <span class="rf-required-star" aria-hidden="true">*</span>
+                    </label>
+                    <div class="rf-input-wrap">
+                      <i class="fa-solid fa-graduation-cap rf-input-icon" aria-hidden="true"></i>
+                      <select
+                        class="form-select rf-form-control rf-form-select"
+                        id="rfYear"
+                        name="year"
+                        required
+                        aria-describedby="rfYearError"
+                      >
+                        <option value="" selected disabled>Select year of study</option>
+                        <option value="1st Year">1st Year</option>
+                        <option value="2nd Year">2nd Year</option>
+                        <option value="3rd Year">3rd Year</option>
+                        <option value="4th Year">4th Year</option>
+                        <option value="Postgraduate / Other">Postgraduate / Other</option>
+                      </select>
+                    </div>
+                    <div class="rf-field-error" id="rfYearError" role="alert"></div>
+                  </div>
+
+                  <!-- Team Name -->
+                  <div class="col-12 col-md-6">
+                    <label for="rfTeamName" class="form-label rf-form-label">
+                      Team Name <span class="rf-required-star" aria-hidden="true">*</span>
+                    </label>
+                    <div class="rf-input-wrap">
+                      <i class="fa-solid fa-shield-halved rf-input-icon" aria-hidden="true"></i>
+                      <input
+                        type="text"
+                        class="form-control rf-form-control"
+                        id="rfTeamName"
+                        name="teamName"
+                        placeholder="Enter your team name"
+                        required
+                        aria-describedby="rfTeamNameError"
+                      />
+                    </div>
+                    <div class="rf-field-error" id="rfTeamNameError" role="alert"></div>
+                  </div>
+
+                  <!-- Select Event -->
+                  <div class="col-12 col-md-6">
+                    <label for="rfEventSelect" class="form-label rf-form-label">
+                      Select Event <span class="rf-required-star" aria-hidden="true">*</span>
+                    </label>
+                    <div class="rf-input-wrap">
+                      <i class="fa-solid fa-robot rf-input-icon" aria-hidden="true"></i>
+                      <select
+                        class="form-select rf-form-control rf-form-select"
+                        id="rfEventSelect"
+                        name="event"
+                        required
+                        aria-describedby="rfEventSelectError rfTeamLimitHint"
+                      >
+                        <option value="" selected disabled>Choose an event</option>
+                        <option value="robo-wars">Robo Wars</option>
+                        <option value="line-follower">Line Follower Challenge</option>
+                        <option value="robo-soccer">Robo Soccer</option>
+                        <option value="coding-challenge">Coding Challenge</option>
+                        <option value="innovation-expo">Innovation Expo</option>
+                        <option value="tech-quiz">Tech Quiz</option>
+                      </select>
+                    </div>
+                    <div class="rf-field-error" id="rfEventSelectError" role="alert"></div>
+                  </div>
+
+                  <!-- Number of Team Members -->
+                  <div class="col-12 col-md-6">
+                    <label for="rfTeamSize" class="form-label rf-form-label">
+                      Number of Team Members <span class="rf-required-star" aria-hidden="true">*</span>
+                    </label>
+                    <div class="rf-input-wrap">
+                      <i class="fa-solid fa-users rf-input-icon" aria-hidden="true"></i>
+                      <input
+                        type="number"
+                        class="form-control rf-form-control"
+                        id="rfTeamSize"
+                        name="teamSize"
+                        min="1"
+                        max="10"
+                        step="1"
+                        placeholder="Enter team size"
+                        required
+                        aria-describedby="rfTeamLimitHint rfTeamSizeError"
+                      />
+                    </div>
+                    <div class="rf-field-hint" id="rfTeamLimitHint">
+                      Select an event to view its allowed team size limit (placeholder range).
+                    </div>
+                    <div class="rf-field-error" id="rfTeamSizeError" role="alert"></div>
+                  </div>
+
+                  <!-- Message (Optional) -->
+                  <div class="col-12">
+                    <label for="rfMessage" class="form-label rf-form-label">
+                      Message <span class="rf-optional-tag">(Optional)</span>
+                    </label>
+                    <textarea
+                      class="form-control rf-form-control rf-textarea"
+                      id="rfMessage"
+                      name="message"
+                      rows="3"
+                      placeholder="Any questions, hardware requirements, or notes for the organizers..."
+                    ></textarea>
+                  </div>
+
+                  <!-- Submit Button -->
+                  <div class="col-12 pt-2">
+                    <button type="submit" id="rfRegisterSubmit" class="btn rf-btn-primary rf-submit-btn w-100">
+                      <span class="rf-submit-label">
+                        <i class="fa-solid fa-paper-plane me-2" aria-hidden="true"></i>
+                        Complete Registration
+                      </span>
+                      <span class="rf-submit-spinner d-none" aria-hidden="true">
+                        <i class="fa-solid fa-circle-notch fa-spin me-2"></i>
+                        Validating Submission...
+                      </span>
+                    </button>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SPONSORS & PARTNERS SECTION ("POWERED BY INNOVATION")
+         =================================================================== -->
+    <section id="sponsors" class="rf-sponsors" aria-labelledby="sponsors-heading">
+      <div class="container position-relative">
+        <!-- Section Header -->
+        <div class="rf-sponsors-header text-center mx-auto mb-5 rf-scroll-reveal">
+          <div class="rf-section-eyebrow justify-content-center mb-3">
+            <span class="rf-eyebrow-line" aria-hidden="true"></span>
+            <span>SPONSORS &amp; PARTNERS</span>
+            <span class="rf-eyebrow-line" aria-hidden="true"></span>
+          </div>
+          <h2 id="sponsors-heading" class="rf-section-title mb-3">
+            POWERED BY <span class="rf-title-accent">INNOVATION</span>
+          </h2>
+          <p class="rf-section-lead mx-auto mb-3">
+            Together, we build opportunities, inspire creativity and shape the future of robotics.
+          </p>
+          <div class="rf-schedule-notice glass-surface d-inline-flex align-items-center gap-2">
+            <i class="fa-solid fa-handshake rf-accent-text" aria-hidden="true"></i>
+            <span>Sponsor slots shown below are placeholders — replace logos, names, and links once confirmed.</span>
+          </div>
+        </div>
+
+        <!-- 1. Title Sponsor -->
+        <div class="rf-sponsor-tier mb-5 rf-scroll-reveal">
+          <div class="rf-tier-header">
+            <span class="rf-tier-badge rf-tier-title">
+              <i class="fa-solid fa-crown me-2" aria-hidden="true"></i>
+              Title Sponsor
+            </span>
+          </div>
+          <div class="row justify-content-center">
+            <div class="col-12 col-md-10 col-lg-7">
+              <article class="rf-sponsor-card rf-sponsor-card-featured glass-surface">
+                <div class="rf-sponsor-logo-box rf-logo-box-lg" aria-hidden="true">
+                  <svg class="rf-sponsor-logo-svg" viewBox="0 0 220 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="2" y="2" width="216" height="68" rx="12" stroke="rgba(255,94,26,0.45)" stroke-dasharray="6 5" />
+                    <polygon points="40,18 56,27 56,45 40,54 24,45 24,27" stroke="#FF5E1A" stroke-width="2" fill="rgba(255,94,26,0.12)" />
+                    <circle cx="40" cy="36" r="5" fill="#FF5E1A" />
+                    <text x="72" y="33" fill="#FFFFFF" font-family="Orbitron, sans-serif" font-size="11" font-weight="700" letter-spacing="2">LOGO SLOT</text>
+                    <text x="72" y="49" fill="#8B93A6" font-family="Inter, sans-serif" font-size="9" letter-spacing="1.5">TITLE PARTNER</text>
+                  </svg>
+                </div>
+                <span class="rf-sponsor-cat">Title Sponsor</span>
+                <h3 class="rf-sponsor-name">[TITLE SPONSOR NAME]</h3>
+                <a
+                  href="#sponsors"
+                  class="rf-sponsor-link"
+                  data-sponsor-link
+                  title="Replace href with official Title Sponsor website URL"
+                >
+                  <span>[WEBSITE URL PLACEHOLDER]</span>
+                  <i class="fa-solid fa-arrow-up-right-from-square ms-2" aria-hidden="true"></i>
+                </a>
+              </article>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Gold Sponsors -->
+        <div class="rf-sponsor-tier mb-5 rf-scroll-reveal" data-reveal-delay="60">
+          <div class="rf-tier-header">
+            <span class="rf-tier-badge">
+              <i class="fa-solid fa-medal me-2" aria-hidden="true"></i>
+              Gold Sponsors
+            </span>
+          </div>
+          <div class="row g-4 justify-content-center">
+            <div class="col-12 col-sm-6 col-lg-5">
+              <article class="rf-sponsor-card glass-surface h-100">
+                <div class="rf-sponsor-logo-box" aria-hidden="true">
+                  <svg class="rf-sponsor-logo-svg" viewBox="0 0 180 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="2" y="2" width="176" height="60" rx="10" stroke="rgba(255,255,255,0.18)" stroke-dasharray="5 5" />
+                    <circle cx="34" cy="32" r="13" stroke="#FF5E1A" stroke-width="2" fill="rgba(255,94,26,0.1)" />
+                    <circle cx="34" cy="32" r="4" fill="#FF5E1A" />
+                    <text x="60" y="30" fill="#FFFFFF" font-family="Orbitron, sans-serif" font-size="10" font-weight="700" letter-spacing="1.8">GOLD 01</text>
+                    <text x="60" y="44" fill="#8B93A6" font-family="Inter, sans-serif" font-size="8.5" letter-spacing="1.2">LOGO PLACEHOLDER</text>
+                  </svg>
+                </div>
+                <span class="rf-sponsor-cat">Gold Sponsor</span>
+                <h3 class="rf-sponsor-name">[GOLD SPONSOR 01]</h3>
+                <a href="#sponsors" class="rf-sponsor-link" data-sponsor-link>
+                  <span>[WEBSITE URL PLACEHOLDER]</span>
+                  <i class="fa-solid fa-arrow-up-right-from-square ms-2" aria-hidden="true"></i>
+                </a>
+              </article>
+            </div>
+
+            <div class="col-12 col-sm-6 col-lg-5">
+              <article class="rf-sponsor-card glass-surface h-100">
+                <div class="rf-sponsor-logo-box" aria-hidden="true">
+                  <svg class="rf-sponsor-logo-svg" viewBox="0 0 180 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="2" y="2" width="176" height="60" rx="10" stroke="rgba(255,255,255,0.18)" stroke-dasharray="5 5" />
+                    <circle cx="34" cy="32" r="13" stroke="#FF5E1A" stroke-width="2" fill="rgba(255,94,26,0.1)" />
+                    <circle cx="34" cy="32" r="4" fill="#FF5E1A" />
+                    <text x="60" y="30" fill="#FFFFFF" font-family="Orbitron, sans-serif" font-size="10" font-weight="700" letter-spacing="1.8">GOLD 02</text>
+                    <text x="60" y="44" fill="#8B93A6" font-family="Inter, sans-serif" font-size="8.5" letter-spacing="1.2">LOGO PLACEHOLDER</text>
+                  </svg>
+                </div>
+                <span class="rf-sponsor-cat">Gold Sponsor</span>
+                <h3 class="rf-sponsor-name">[GOLD SPONSOR 02]</h3>
+                <a href="#sponsors" class="rf-sponsor-link" data-sponsor-link>
+                  <span>[WEBSITE URL PLACEHOLDER]</span>
+                  <i class="fa-solid fa-arrow-up-right-from-square ms-2" aria-hidden="true"></i>
+                </a>
+              </article>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Silver Sponsors -->
+        <div class="rf-sponsor-tier mb-5 rf-scroll-reveal" data-reveal-delay="100">
+          <div class="rf-tier-header">
+            <span class="rf-tier-badge">
+              <i class="fa-solid fa-award me-2" aria-hidden="true"></i>
+              Silver Sponsors
+            </span>
+          </div>
+          <div class="row g-4">
+            <div class="col-12 col-sm-6 col-lg-4">
+              <article class="rf-sponsor-card glass-surface h-100">
+                <div class="rf-sponsor-logo-box" aria-hidden="true">
+                  <svg class="rf-sponsor-logo-svg" viewBox="0 0 180 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="2" y="2" width="176" height="60" rx="10" stroke="rgba(255,255,255,0.16)" stroke-dasharray="5 5" />
+                    <rect x="22" y="20" width="24" height="24" rx="5" stroke="#FF5E1A" stroke-width="1.8" fill="rgba(255,94,26,0.08)" />
+                    <text x="58" y="30" fill="#FFFFFF" font-family="Orbitron, sans-serif" font-size="10" font-weight="700" letter-spacing="1.5">SILVER 01</text>
+                    <text x="58" y="44" fill="#8B93A6" font-family="Inter, sans-serif" font-size="8.5" letter-spacing="1.2">LOGO PLACEHOLDER</text>
+                  </svg>
+                </div>
+                <span class="rf-sponsor-cat">Silver Sponsor</span>
+                <h3 class="rf-sponsor-name">[SILVER SPONSOR 01]</h3>
+                <a href="#sponsors" class="rf-sponsor-link" data-sponsor-link>
+                  <span>[WEBSITE URL PLACEHOLDER]</span>
+                  <i class="fa-solid fa-arrow-up-right-from-square ms-2" aria-hidden="true"></i>
+                </a>
+              </article>
+            </div>
+
+            <div class="col-12 col-sm-6 col-lg-4">
+              <article class="rf-sponsor-card glass-surface h-100">
+                <div class="rf-sponsor-logo-box" aria-hidden="true">
+                  <svg class="rf-sponsor-logo-svg" viewBox="0 0 180 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="2" y="2" width="176" height="60" rx="10" stroke="rgba(255,255,255,0.16)" stroke-dasharray="5 5" />
+                    <rect x="22" y="20" width="24" height="24" rx="5" stroke="#FF5E1A" stroke-width="1.8" fill="rgba(255,94,26,0.08)" />
+                    <text x="58" y="30" fill="#FFFFFF" font-family="Orbitron, sans-serif" font-size="10" font-weight="700" letter-spacing="1.5">SILVER 02</text>
+                    <text x="58" y="44" fill="#8B93A6" font-family="Inter, sans-serif" font-size="8.5" letter-spacing="1.2">LOGO PLACEHOLDER</text>
+                  </svg>
+                </div>
+                <span class="rf-sponsor-cat">Silver Sponsor</span>
+                <h3 class="rf-sponsor-name">[SILVER SPONSOR 02]</h3>
+                <a href="#sponsors" class="rf-sponsor-link" data-sponsor-link>
+                  <span>[WEBSITE URL PLACEHOLDER]</span>
+                  <i class="fa-solid fa-arrow-up-right-from-square ms-2" aria-hidden="true"></i>
+                </a>
+              </article>
+            </div>
+
+            <div class="col-12 col-sm-6 col-lg-4">
+              <article class="rf-sponsor-card glass-surface h-100">
+                <div class="rf-sponsor-logo-box" aria-hidden="true">
+                  <svg class="rf-sponsor-logo-svg" viewBox="0 0 180 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="2" y="2" width="176" height="60" rx="10" stroke="rgba(255,255,255,0.16)" stroke-dasharray="5 5" />
+                    <rect x="22" y="20" width="24" height="24" rx="5" stroke="#FF5E1A" stroke-width="1.8" fill="rgba(255,94,26,0.08)" />
+                    <text x="58" y="30" fill="#FFFFFF" font-family="Orbitron, sans-serif" font-size="10" font-weight="700" letter-spacing="1.5">SILVER 03</text>
+                    <text x="58" y="44" fill="#8B93A6" font-family="Inter, sans-serif" font-size="8.5" letter-spacing="1.2">LOGO PLACEHOLDER</text>
+                  </svg>
+                </div>
+                <span class="rf-sponsor-cat">Silver Sponsor</span>
+                <h3 class="rf-sponsor-name">[SILVER SPONSOR 03]</h3>
+                <a href="#sponsors" class="rf-sponsor-link" data-sponsor-link>
+                  <span>[WEBSITE URL PLACEHOLDER]</span>
+                  <i class="fa-solid fa-arrow-up-right-from-square ms-2" aria-hidden="true"></i>
+                </a>
+              </article>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Technology Partners & 5. Community Partners -->
+        <div class="row g-5">
+          <!-- Technology Partners -->
+          <div class="col-12 col-lg-6 rf-scroll-reveal" data-reveal-delay="140">
+            <div class="rf-tier-header">
+              <span class="rf-tier-badge">
+                <i class="fa-solid fa-microchip me-2" aria-hidden="true"></i>
+                Technology Partners
+              </span>
+            </div>
+            <div class="row g-4">
+              <div class="col-12 col-sm-6">
+                <article class="rf-sponsor-card glass-surface h-100">
+                  <div class="rf-sponsor-logo-box" aria-hidden="true">
+                    <svg class="rf-sponsor-logo-svg" viewBox="0 0 180 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <rect x="2" y="2" width="176" height="60" rx="10" stroke="rgba(255,255,255,0.16)" stroke-dasharray="5 5" />
+                      <polygon points="34,18 46,25 46,39 34,46 22,39 22,25" stroke="#FF5E1A" stroke-width="1.8" fill="rgba(255,94,26,0.08)" />
+                      <text x="58" y="30" fill="#FFFFFF" font-family="Orbitron, sans-serif" font-size="9.5" font-weight="700" letter-spacing="1.4">TECH 01</text>
+                      <text x="58" y="44" fill="#8B93A6" font-family="Inter, sans-serif" font-size="8.5" letter-spacing="1.1">LOGO SLOT</text>
+                    </svg>
+                  </div>
+                  <span class="rf-sponsor-cat">Technology Partner</span>
+                  <h3 class="rf-sponsor-name">[TECH PARTNER 01]</h3>
+                  <a href="#sponsors" class="rf-sponsor-link" data-sponsor-link>
+                    <span>[WEBSITE URL PLACEHOLDER]</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square ms-2" aria-hidden="true"></i>
+                  </a>
+                </article>
+              </div>
+
+              <div class="col-12 col-sm-6">
+                <article class="rf-sponsor-card glass-surface h-100">
+                  <div class="rf-sponsor-logo-box" aria-hidden="true">
+                    <svg class="rf-sponsor-logo-svg" viewBox="0 0 180 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <rect x="2" y="2" width="176" height="60" rx="10" stroke="rgba(255,255,255,0.16)" stroke-dasharray="5 5" />
+                      <polygon points="34,18 46,25 46,39 34,46 22,39 22,25" stroke="#FF5E1A" stroke-width="1.8" fill="rgba(255,94,26,0.08)" />
+                      <text x="58" y="30" fill="#FFFFFF" font-family="Orbitron, sans-serif" font-size="9.5" font-weight="700" letter-spacing="1.4">TECH 02</text>
+                      <text x="58" y="44" fill="#8B93A6" font-family="Inter, sans-serif" font-size="8.5" letter-spacing="1.1">LOGO SLOT</text>
+                    </svg>
+                  </div>
+                  <span class="rf-sponsor-cat">Technology Partner</span>
+                  <h3 class="rf-sponsor-name">[TECH PARTNER 02]</h3>
+                  <a href="#sponsors" class="rf-sponsor-link" data-sponsor-link>
+                    <span>[WEBSITE URL PLACEHOLDER]</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square ms-2" aria-hidden="true"></i>
+                  </a>
+                </article>
+              </div>
+            </div>
+          </div>
+
+          <!-- Community Partners -->
+          <div class="col-12 col-lg-6 rf-scroll-reveal" data-reveal-delay="180">
+            <div class="rf-tier-header">
+              <span class="rf-tier-badge">
+                <i class="fa-solid fa-people-arrows me-2" aria-hidden="true"></i>
+                Community Partners
+              </span>
+            </div>
+            <div class="row g-4">
+              <div class="col-12 col-sm-6">
+                <article class="rf-sponsor-card glass-surface h-100">
+                  <div class="rf-sponsor-logo-box" aria-hidden="true">
+                    <svg class="rf-sponsor-logo-svg" viewBox="0 0 180 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <rect x="2" y="2" width="176" height="60" rx="10" stroke="rgba(255,255,255,0.16)" stroke-dasharray="5 5" />
+                      <circle cx="29" cy="32" r="9" stroke="#FF5E1A" stroke-width="1.8" />
+                      <circle cx="40" cy="32" r="9" stroke="#FFFFFF" stroke-opacity="0.65" stroke-width="1.8" />
+                      <text x="58" y="30" fill="#FFFFFF" font-family="Orbitron, sans-serif" font-size="9.5" font-weight="700" letter-spacing="1.2">COMM 01</text>
+                      <text x="58" y="44" fill="#8B93A6" font-family="Inter, sans-serif" font-size="8.5" letter-spacing="1.1">LOGO SLOT</text>
+                    </svg>
+                  </div>
+                  <span class="rf-sponsor-cat">Community Partner</span>
+                  <h3 class="rf-sponsor-name">[COMMUNITY PARTNER 01]</h3>
+                  <a href="#sponsors" class="rf-sponsor-link" data-sponsor-link>
+                    <span>[WEBSITE URL PLACEHOLDER]</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square ms-2" aria-hidden="true"></i>
+                  </a>
+                </article>
+              </div>
+
+              <div class="col-12 col-sm-6">
+                <article class="rf-sponsor-card glass-surface h-100">
+                  <div class="rf-sponsor-logo-box" aria-hidden="true">
+                    <svg class="rf-sponsor-logo-svg" viewBox="0 0 180 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <rect x="2" y="2" width="176" height="60" rx="10" stroke="rgba(255,255,255,0.16)" stroke-dasharray="5 5" />
+                      <circle cx="29" cy="32" r="9" stroke="#FF5E1A" stroke-width="1.8" />
+                      <circle cx="40" cy="32" r="9" stroke="#FFFFFF" stroke-opacity="0.65" stroke-width="1.8" />
+                      <text x="58" y="30" fill="#FFFFFF" font-family="Orbitron, sans-serif" font-size="9.5" font-weight="700" letter-spacing="1.2">COMM 02</text>
+                      <text x="58" y="44" fill="#8B93A6" font-family="Inter, sans-serif" font-size="8.5" letter-spacing="1.1">LOGO SLOT</text>
+                    </svg>
+                  </div>
+                  <span class="rf-sponsor-cat">Community Partner</span>
+                  <h3 class="rf-sponsor-name">[COMMUNITY PARTNER 02]</h3>
+                  <a href="#sponsors" class="rf-sponsor-link" data-sponsor-link>
+                    <span>[WEBSITE URL PLACEHOLDER]</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square ms-2" aria-hidden="true"></i>
+                  </a>
+                </article>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         FAQ SECTION ("QUESTIONS? WE HAVE ANSWERS.")
+         =================================================================== -->
+    <section id="faq" class="rf-faq" aria-labelledby="faq-heading">
+      <div class="container position-relative">
+        <div class="rf-faq-header text-center mx-auto mb-5 rf-scroll-reveal">
+          <div class="rf-section-eyebrow justify-content-center mb-3">
+            <span class="rf-eyebrow-line" aria-hidden="true"></span>
+            <span>FREQUENTLY ASKED QUESTIONS</span>
+            <span class="rf-eyebrow-line" aria-hidden="true"></span>
+          </div>
+          <h2 id="faq-heading" class="rf-section-title mb-3">
+            QUESTIONS? WE HAVE <span class="rf-title-accent">ANSWERS.</span>
+          </h2>
+          <p class="rf-section-lead mx-auto mb-0">
+            Quick guidance on participation, registration, and event logistics.
+          </p>
+        </div>
+
+        <div class="row justify-content-center">
+          <div class="col-12 col-lg-10 col-xl-9">
+            <div class="accordion rf-accordion rf-scroll-reveal" id="rfFaqAccordion" data-reveal-delay="80">
+              <!-- Q1 -->
+              <div class="accordion-item rf-faq-item glass-surface">
+                <h3 class="accordion-header" id="rfFaqHead1">
+                  <button
+                    class="accordion-button rf-faq-btn"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#rfFaqBody1"
+                    aria-expanded="true"
+                    aria-controls="rfFaqBody1"
+                  >
+                    <span class="rf-faq-q-text">
+                      <span class="rf-faq-num">01</span>
+                      What is RoboFiesta?
+                    </span>
+                    <span class="rf-faq-icon" aria-hidden="true">
+                      <i class="fa-solid fa-plus rf-icon-plus"></i>
+                      <i class="fa-solid fa-minus rf-icon-minus"></i>
+                    </span>
+                  </button>
+                </h3>
+                <div
+                  id="rfFaqBody1"
+                  class="accordion-collapse collapse show"
+                  aria-labelledby="rfFaqHead1"
+                  data-bs-parent="#rfFaqAccordion"
+                >
+                  <div class="accordion-body rf-faq-body">
+                    RoboFiesta is a college robotics festival and hackathon hosted at
+                    <strong>[COLLEGE NAME PLACEHOLDER]</strong>, bringing together innovators,
+                    developers, and robotics enthusiasts for competitions, workshops, and showcases.
+                  </div>
+                </div>
+              </div>
+
+              <!-- Q2 -->
+              <div class="accordion-item rf-faq-item glass-surface">
+                <h3 class="accordion-header" id="rfFaqHead2">
+                  <button
+                    class="accordion-button rf-faq-btn collapsed"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#rfFaqBody2"
+                    aria-expanded="false"
+                    aria-controls="rfFaqBody2"
+                  >
+                    <span class="rf-faq-q-text">
+                      <span class="rf-faq-num">02</span>
+                      Who can participate?
+                    </span>
+                    <span class="rf-faq-icon" aria-hidden="true">
+                      <i class="fa-solid fa-plus rf-icon-plus"></i>
+                      <i class="fa-solid fa-minus rf-icon-minus"></i>
+                    </span>
+                  </button>
+                </h3>
+                <div
+                  id="rfFaqBody2"
+                  class="accordion-collapse collapse"
+                  aria-labelledby="rfFaqHead2"
+                  data-bs-parent="#rfFaqAccordion"
+                >
+                  <div class="accordion-body rf-faq-body">
+                    [ELIGIBILITY DETAILS PLACEHOLDER] — Open to students and tech enthusiasts
+                    subject to official organizer eligibility rules and valid institutional ID
+                    verification.
+                  </div>
+                </div>
+              </div>
+
+              <!-- Q3 -->
+              <div class="accordion-item rf-faq-item glass-surface">
+                <h3 class="accordion-header" id="rfFaqHead3">
+                  <button
+                    class="accordion-button rf-faq-btn collapsed"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#rfFaqBody3"
+                    aria-expanded="false"
+                    aria-controls="rfFaqBody3"
+                  >
+                    <span class="rf-faq-q-text">
+                      <span class="rf-faq-num">03</span>
+                      How can I register?
+                    </span>
+                    <span class="rf-faq-icon" aria-hidden="true">
+                      <i class="fa-solid fa-plus rf-icon-plus"></i>
+                      <i class="fa-solid fa-minus rf-icon-minus"></i>
+                    </span>
+                  </button>
+                </h3>
+                <div
+                  id="rfFaqBody3"
+                  class="accordion-collapse collapse"
+                  aria-labelledby="rfFaqHead3"
+                  data-bs-parent="#rfFaqAccordion"
+                >
+                  <div class="accordion-body rf-faq-body">
+                    [REGISTRATION PROCESS PLACEHOLDER] — Complete your details in the
+                    <a href="#register" class="rf-inline-link rf-inline-scroll">Registration section</a>
+                    above or follow the official registration portal guidelines announced by the organizers.
+                  </div>
+                </div>
+              </div>
+
+              <!-- Q4 -->
+              <div class="accordion-item rf-faq-item glass-surface">
+                <h3 class="accordion-header" id="rfFaqHead4">
+                  <button
+                    class="accordion-button rf-faq-btn collapsed"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#rfFaqBody4"
+                    aria-expanded="false"
+                    aria-controls="rfFaqBody4"
+                  >
+                    <span class="rf-faq-q-text">
+                      <span class="rf-faq-num">04</span>
+                      Can I participate individually?
+                    </span>
+                    <span class="rf-faq-icon" aria-hidden="true">
+                      <i class="fa-solid fa-plus rf-icon-plus"></i>
+                      <i class="fa-solid fa-minus rf-icon-minus"></i>
+                    </span>
+                  </button>
+                </h3>
+                <div
+                  id="rfFaqBody4"
+                  class="accordion-collapse collapse"
+                  aria-labelledby="rfFaqHead4"
+                  data-bs-parent="#rfFaqAccordion"
+                >
+                  <div class="accordion-body rf-faq-body">
+                    [INDIVIDUAL &amp; TEAM RULE PLACEHOLDER] — Solo participation depends on the
+                    specific event category. Please check each event's team size limits in the
+                    Events section before registering.
+                  </div>
+                </div>
+              </div>
+
+              <!-- Q5 -->
+              <div class="accordion-item rf-faq-item glass-surface">
+                <h3 class="accordion-header" id="rfFaqHead5">
+                  <button
+                    class="accordion-button rf-faq-btn collapsed"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#rfFaqBody5"
+                    aria-expanded="false"
+                    aria-controls="rfFaqBody5"
+                  >
+                    <span class="rf-faq-q-text">
+                      <span class="rf-faq-num">05</span>
+                      Are there any registration fees?
+                    </span>
+                    <span class="rf-faq-icon" aria-hidden="true">
+                      <i class="fa-solid fa-plus rf-icon-plus"></i>
+                      <i class="fa-solid fa-minus rf-icon-minus"></i>
+                    </span>
+                  </button>
+                </h3>
+                <div
+                  id="rfFaqBody5"
+                  class="accordion-collapse collapse"
+                  aria-labelledby="rfFaqHead5"
+                  data-bs-parent="#rfFaqAccordion"
+                >
+                  <div class="accordion-body rf-faq-body">
+                    [REGISTRATION FEE PLACEHOLDER] — Official fee structure (free or per-team/per-event
+                    charges) will be updated here once confirmed by the organizing committee.
+                  </div>
+                </div>
+              </div>
+
+              <!-- Q6 -->
+              <div class="accordion-item rf-faq-item glass-surface">
+                <h3 class="accordion-header" id="rfFaqHead6">
+                  <button
+                    class="accordion-button rf-faq-btn collapsed"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#rfFaqBody6"
+                    aria-expanded="false"
+                    aria-controls="rfFaqBody6"
+                  >
+                    <span class="rf-faq-q-text">
+                      <span class="rf-faq-num">06</span>
+                      What should I bring to the event?
+                    </span>
+                    <span class="rf-faq-icon" aria-hidden="true">
+                      <i class="fa-solid fa-plus rf-icon-plus"></i>
+                      <i class="fa-solid fa-minus rf-icon-minus"></i>
+                    </span>
+                  </button>
+                </h3>
+                <div
+                  id="rfFaqBody6"
+                  class="accordion-collapse collapse"
+                  aria-labelledby="rfFaqHead6"
+                  data-bs-parent="#rfFaqAccordion"
+                >
+                  <div class="accordion-body rf-faq-body">
+                    [CHECKLIST PLACEHOLDER] — Participants should carry a valid college ID card,
+                    laptop/chargers, and any custom robotics hardware, spare batteries, or tools
+                    required for their competition.
+                  </div>
+                </div>
+              </div>
+
+              <!-- Q7 -->
+              <div class="accordion-item rf-faq-item glass-surface">
+                <h3 class="accordion-header" id="rfFaqHead7">
+                  <button
+                    class="accordion-button rf-faq-btn collapsed"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#rfFaqBody7"
+                    aria-expanded="false"
+                    aria-controls="rfFaqBody7"
+                  >
+                    <span class="rf-faq-q-text">
+                      <span class="rf-faq-num">07</span>
+                      Will participants receive certificates?
+                    </span>
+                    <span class="rf-faq-icon" aria-hidden="true">
+                      <i class="fa-solid fa-plus rf-icon-plus"></i>
+                      <i class="fa-solid fa-minus rf-icon-minus"></i>
+                    </span>
+                  </button>
+                </h3>
+                <div
+                  id="rfFaqBody7"
+                  class="accordion-collapse collapse"
+                  aria-labelledby="rfFaqHead7"
+                  data-bs-parent="#rfFaqAccordion"
+                >
+                  <div class="accordion-body rf-faq-body">
+                    [CERTIFICATES &amp; AWARDS PLACEHOLDER] — Details regarding participation
+                    certificates, merit certificates, and winner awards will be confirmed by the
+                    organizers.
+                  </div>
+                </div>
+              </div>
+
+              <!-- Q8 -->
+              <div class="accordion-item rf-faq-item glass-surface">
+                <h3 class="accordion-header" id="rfFaqHead8">
+                  <button
+                    class="accordion-button rf-faq-btn collapsed"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#rfFaqBody8"
+                    aria-expanded="false"
+                    aria-controls="rfFaqBody8"
+                  >
+                    <span class="rf-faq-q-text">
+                      <span class="rf-faq-num">08</span>
+                      How can I contact the organizers?
+                    </span>
+                    <span class="rf-faq-icon" aria-hidden="true">
+                      <i class="fa-solid fa-plus rf-icon-plus"></i>
+                      <i class="fa-solid fa-minus rf-icon-minus"></i>
+                    </span>
+                  </button>
+                </h3>
+                <div
+                  id="rfFaqBody8"
+                  class="accordion-collapse collapse"
+                  aria-labelledby="rfFaqHead8"
+                  data-bs-parent="#rfFaqAccordion"
+                >
+                  <div class="accordion-body rf-faq-body">
+                    You can reach our organizing team using the placeholders and inquiry form in the
+                    <a href="#contact" class="rf-inline-link rf-inline-scroll">Contact section</a>
+                    below.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         CONTACT SECTION ("LET'S BUILD THE FUTURE TOGETHER.")
+         =================================================================== -->
+    <section id="contact" class="rf-contact" aria-labelledby="contact-heading">
+      <div class="container position-relative">
+        <div class="rf-contact-header text-center mx-auto mb-5 rf-scroll-reveal">
+          <div class="rf-section-eyebrow justify-content-center mb-3">
+            <span class="rf-eyebrow-line" aria-hidden="true"></span>
+            <span>GET IN TOUCH</span>
+            <span class="rf-eyebrow-line" aria-hidden="true"></span>
+          </div>
+          <h2 id="contact-heading" class="rf-section-title mb-3">
+            LET'S BUILD THE <span class="rf-title-accent">FUTURE TOGETHER.</span>
+          </h2>
+          <p class="rf-section-lead mx-auto mb-0">
+            Have questions? Our organizing team is here to help.
+          </p>
+        </div>
+
+        <div class="row g-4 g-lg-5 align-items-stretch">
+          <!-- Left Column: Organizer Placeholders, Map Placeholder & Socials -->
+          <div class="col-12 col-lg-5">
+            <div class="rf-contact-sidebar d-flex flex-column gap-4 h-100 rf-scroll-reveal">
+              <!-- Contact Info Card -->
+              <div class="rf-contact-card glass-surface">
+                <h3 class="rf-contact-card-title mb-3">Organizer Information</h3>
+                <div class="rf-contact-list">
+                  <div class="rf-contact-item">
+                    <span class="rf-contact-icon" aria-hidden="true">
+                      <i class="fa-solid fa-user-tie"></i>
+                    </span>
+                    <div>
+                      <span class="rf-meta-label">Organizer Contact</span>
+                      <strong class="rf-meta-value">[ORGANIZER NAME PLACEHOLDER]</strong>
+                    </div>
+                  </div>
+
+                  <div class="rf-contact-item">
+                    <span class="rf-contact-icon" aria-hidden="true">
+                      <i class="fa-regular fa-envelope"></i>
+                    </span>
+                    <div>
+                      <span class="rf-meta-label">Email</span>
+                      <strong class="rf-meta-value">[CONTACT EMAIL PLACEHOLDER]</strong>
+                    </div>
+                  </div>
+
+                  <div class="rf-contact-item">
+                    <span class="rf-contact-icon" aria-hidden="true">
+                      <i class="fa-solid fa-phone"></i>
+                    </span>
+                    <div>
+                      <span class="rf-meta-label">Phone Number</span>
+                      <strong class="rf-meta-value">[PHONE NUMBER PLACEHOLDER]</strong>
+                    </div>
+                  </div>
+
+                  <div class="rf-contact-item">
+                    <span class="rf-contact-icon" aria-hidden="true">
+                      <i class="fa-solid fa-location-dot"></i>
+                    </span>
+                    <div>
+                      <span class="rf-meta-label">College / Institute Address</span>
+                      <strong class="rf-meta-value">[COLLEGE / INSTITUTE ADDRESS PLACEHOLDER]</strong>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Social Media Placeholder Links -->
+                <div class="rf-social-wrap mt-4 pt-3">
+                  <span class="rf-meta-label d-block mb-2">Connect With Us (Placeholders)</span>
+                  <div class="d-flex flex-wrap gap-2">
+                    <a
+                      href="#contact"
+                      class="rf-social-btn"
+                      data-placeholder-link
+                      aria-label="Instagram placeholder link"
+                      title="[INSTAGRAM URL PLACEHOLDER]"
+                    >
+                      <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+                    </a>
+                    <a
+                      href="#contact"
+                      class="rf-social-btn"
+                      data-placeholder-link
+                      aria-label="LinkedIn placeholder link"
+                      title="[LINKEDIN URL PLACEHOLDER]"
+                    >
+                      <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>
+                    </a>
+                    <a
+                      href="#contact"
+                      class="rf-social-btn"
+                      data-placeholder-link
+                      aria-label="X Twitter placeholder link"
+                      title="[X / TWITTER URL PLACEHOLDER]"
+                    >
+                      <i class="fa-brands fa-x-twitter" aria-hidden="true"></i>
+                    </a>
+                    <a
+                      href="#contact"
+                      class="rf-social-btn"
+                      data-placeholder-link
+                      aria-label="GitHub placeholder link"
+                      title="[GITHUB URL PLACEHOLDER]"
+                    >
+                      <i class="fa-brands fa-github" aria-hidden="true"></i>
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Google Maps Location Placeholder Card -->
+              <div class="rf-map-card glass-surface flex-grow-1">
+                <div class="rf-map-grid" aria-hidden="true"></div>
+                <div class="rf-map-content text-center">
+                  <div class="rf-map-pin mb-2" aria-hidden="true">
+                    <i class="fa-solid fa-map-location-dot"></i>
+                  </div>
+                  <h4 class="rf-map-title mb-1">Venue Map</h4>
+                  <p class="rf-map-sub mb-3">[GOOGLE MAPS LOCATION PLACEHOLDER]</p>
+                  <a href="#contact" class="rf-sponsor-link" data-placeholder-link>
+                    <span>[OPEN IN GOOGLE MAPS PLACEHOLDER]</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square ms-2" aria-hidden="true"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Contact Form -->
+          <div class="col-12 col-lg-7">
+            <div class="rf-contact-form-card glass-surface h-100 rf-scroll-reveal" data-reveal-delay="100">
+              <div class="rf-register-card-header">
+                <div class="d-flex align-items-center gap-2">
+                  <i class="fa-solid fa-paper-plane rf-accent-text" aria-hidden="true"></i>
+                  <span class="rf-mech-tag">DIRECT MESSAGE // FRONTEND VALIDATION</span>
+                </div>
+                <span class="rf-form-note">
+                  <span class="rf-required-star" aria-hidden="true">*</span> All fields required
+                </span>
+              </div>
+
+              <!-- Contact Confirmation Banner -->
+              <div
+                id="rfContactSuccess"
+                class="rf-success-panel d-none"
+                role="status"
+                aria-live="polite"
+                tabindex="-1"
+              >
+                <div class="rf-success-check" aria-hidden="true">
+                  <svg viewBox="0 0 52 52" class="rf-check-svg">
+                    <circle class="rf-check-circle" cx="26" cy="26" r="24" fill="none" />
+                    <path class="rf-check-mark" fill="none" d="M15 27l7 7 15-15" />
+                  </svg>
+                </div>
+                <div class="rf-success-body">
+                  <h3 class="rf-success-title mb-2">Inquiry Validated!</h3>
+                  <p class="rf-success-text mb-3" id="rfContactSuccessSummary">
+                    Your inquiry has been validated.
+                  </p>
+                  <p class="rf-success-disclaimer mb-3">
+                    <i class="fa-solid fa-circle-info rf-accent-text me-1" aria-hidden="true"></i>
+                    Note: No backend mail service is connected yet, so this message has not been transmitted to organizers.
+                  </p>
+                  <button type="button" id="rfContactAnotherBtn" class="btn rf-btn-secondary btn-sm">
+                    <i class="fa-solid fa-pen me-2" aria-hidden="true"></i>
+                    Send Another Inquiry
+                  </button>
+                </div>
+              </div>
+
+              <form id="rfContactForm" class="rf-contact-form" novalidate>
+                <div
+                  id="rfContactAlert"
+                  class="rf-form-alert d-none mb-4"
+                  role="alert"
+                  aria-live="assertive"
+                >
+                  <i class="fa-solid fa-triangle-exclamation me-2" aria-hidden="true"></i>
+                  <span id="rfContactAlertText">Please check the highlighted fields below.</span>
+                </div>
+
+                <div class="row g-3 g-md-4">
+                  <!-- Name -->
+                  <div class="col-12 col-md-6">
+                    <label for="rfContactName" class="form-label rf-form-label">
+                      Name <span class="rf-required-star" aria-hidden="true">*</span>
+                    </label>
+                    <div class="rf-input-wrap">
+                      <i class="fa-regular fa-user rf-input-icon" aria-hidden="true"></i>
+                      <input
+                        type="text"
+                        class="form-control rf-form-control"
+                        id="rfContactName"
+                        name="contactName"
+                        placeholder="Enter your name"
+                        autocomplete="name"
+                        required
+                        aria-describedby="rfContactNameError"
+                      />
+                    </div>
+                    <div class="rf-field-error" id="rfContactNameError" role="alert"></div>
+                  </div>
+
+                  <!-- Email -->
+                  <div class="col-12 col-md-6">
+                    <label for="rfContactEmail" class="form-label rf-form-label">
+                      Email <span class="rf-required-star" aria-hidden="true">*</span>
+                    </label>
+                    <div class="rf-input-wrap">
+                      <i class="fa-regular fa-envelope rf-input-icon" aria-hidden="true"></i>
+                      <input
+                        type="email"
+                        class="form-control rf-form-control"
+                        id="rfContactEmail"
+                        name="contactEmail"
+                        placeholder="you@example.com"
+                        autocomplete="email"
+                        required
+                        aria-describedby="rfContactEmailError"
+                      />
+                    </div>
+                    <div class="rf-field-error" id="rfContactEmailError" role="alert"></div>
+                  </div>
+
+                  <!-- Subject -->
+                  <div class="col-12">
+                    <label for="rfContactSubject" class="form-label rf-form-label">
+                      Subject <span class="rf-required-star" aria-hidden="true">*</span>
+                    </label>
+                    <div class="rf-input-wrap">
+                      <i class="fa-solid fa-tag rf-input-icon" aria-hidden="true"></i>
+                      <input
+                        type="text"
+                        class="form-control rf-form-control"
+                        id="rfContactSubject"
+                        name="contactSubject"
+                        placeholder="What is your inquiry about?"
+                        required
+                        aria-describedby="rfContactSubjectError"
+                      />
+                    </div>
+                    <div class="rf-field-error" id="rfContactSubjectError" role="alert"></div>
+                  </div>
+
+                  <!-- Message -->
+                  <div class="col-12">
+                    <label for="rfContactMessage" class="form-label rf-form-label">
+                      Message <span class="rf-required-star" aria-hidden="true">*</span>
+                    </label>
+                    <textarea
+                      class="form-control rf-form-control rf-textarea"
+                      id="rfContactMessage"
+                      name="contactMessage"
+                      rows="5"
+                      placeholder="Write your question or message for the RoboFiesta team..."
+                      required
+                      aria-describedby="rfContactMessageError"
+                    ></textarea>
+                    <div class="rf-field-error" id="rfContactMessageError" role="alert"></div>
+                  </div>
+
+                  <!-- Submit -->
+                  <div class="col-12 pt-1">
+                    <button type="submit" id="rfContactSubmit" class="btn rf-btn-primary rf-submit-btn w-100">
+                      <span class="rf-submit-label">
+                        <i class="fa-solid fa-paper-plane me-2" aria-hidden="true"></i>
+                        Send Message
+                      </span>
+                      <span class="rf-submit-spinner d-none" aria-hidden="true">
+                        <i class="fa-solid fa-circle-notch fa-spin me-2"></i>
+                        Validating Message...
+                      </span>
+                    </button>
+                  </div>
+                </div>
+              </form>
+            </div>
           </div>
         </div>
       </div>

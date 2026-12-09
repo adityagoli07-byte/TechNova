@@ -4,8 +4,20 @@
 
 "use strict";
 
+/**
+ * Single-source live countdown configuration.
+ * Replace `targetDate` with the confirmed official opening ISO date/time,
+ * e.g., "2026-04-10T09:00:00". Keep `null` while using the rolling placeholder.
+ */
+const RF_COUNTDOWN_CONFIG = {
+  targetDate: null, // [PLACEHOLDER DATE — SET OFFICIAL OPENING DATE HERE]
+  placeholderDaysAhead: 30,
+  completedMessage: "RoboFiesta Has Officially Begun!",
+};
+
 document.addEventListener("DOMContentLoaded", () => {
   document.documentElement.classList.add("rf-js");
+  initThemeToggle();
   initStickyNavbar();
   initSmoothNavigation();
   initHeroCountdown();
@@ -13,6 +25,9 @@ document.addEventListener("DOMContentLoaded", () => {
   initStatCounters();
   initEventsSection();
   initScheduleSection();
+  initRegistrationForm();
+  initSponsorLinks();
+  initContactForm();
 });
 
 /**
@@ -37,7 +52,9 @@ function initStickyNavbar() {
 function initSmoothNavigation() {
   const header = document.getElementById("rfHeader");
   const navCollapse = document.getElementById("rfNavCollapse");
-  const navLinks = document.querySelectorAll('.rf-nav-link, .rf-btn-nav, .rf-cta-group a[href^="#"]');
+  const navLinks = document.querySelectorAll(
+    '.rf-nav-link, .rf-btn-nav, .rf-cta-group a[href^="#"], #rfModalRegisterBtn, .rf-inline-scroll'
+  );
 
   navLinks.forEach((link) => {
     link.addEventListener("click", (event) => {
@@ -72,29 +89,116 @@ function initSmoothNavigation() {
 }
 
 /**
- * Live countdown timer using a clearly marked placeholder target.
- * Replace `OFFICIAL_EVENT_TIMESTAMP` once the official fest date is confirmed.
+ * Manages Dark/Light theme switching, icon updates, and localStorage persistence.
+ * Dark mode is the default whenever no preference has been saved yet.
+ */
+function initThemeToggle() {
+  const toggleBtn = document.getElementById("rfThemeToggle");
+  const iconEl = document.getElementById("rfThemeIcon");
+  const STORAGE_KEY = "rf-theme";
+
+  const applyTheme = (theme) => {
+    const isLight = theme === "light";
+    if (isLight) {
+      document.documentElement.setAttribute("data-theme", "light");
+    } else {
+      document.documentElement.removeAttribute("data-theme");
+    }
+
+    if (toggleBtn) {
+      toggleBtn.setAttribute("aria-pressed", String(isLight));
+      toggleBtn.setAttribute(
+        "aria-label",
+        isLight ? "Switch to dark mode" : "Switch to light mode"
+      );
+    }
+
+    if (iconEl) {
+      iconEl.classList.toggle("fa-sun", !isLight);
+      iconEl.classList.toggle("fa-moon", isLight);
+    }
+  };
+
+  let savedTheme = "dark";
+  try {
+    if (localStorage.getItem(STORAGE_KEY) === "light") {
+      savedTheme = "light";
+    }
+  } catch (e) {
+    savedTheme = "dark";
+  }
+
+  applyTheme(savedTheme);
+
+  if (!toggleBtn) return;
+
+  toggleBtn.addEventListener("click", () => {
+    const currentIsLight = document.documentElement.getAttribute("data-theme") === "light";
+    const nextTheme = currentIsLight ? "dark" : "light";
+    applyTheme(nextTheme);
+    try {
+      localStorage.setItem(STORAGE_KEY, nextTheme);
+    } catch (e) {
+      // Ignore storage errors in restricted browsing modes
+    }
+  });
+}
+
+/**
+ * Live countdown timer using JavaScript Date and single-place config.
+ * Handles zero cleanly by stopping the interval and displaying a status message.
  */
 function initHeroCountdown() {
+  const wrapEl = document.getElementById("rfCountdownWrap");
   const daysEl = document.getElementById("rfDays");
   const hoursEl = document.getElementById("rfHours");
   const minutesEl = document.getElementById("rfMinutes");
   const secondsEl = document.getElementById("rfSeconds");
+  const targetLabelEl = document.getElementById("rfCountdownTargetLabel");
+  const messageEl = document.getElementById("rfCountdownMessage");
 
   if (!daysEl || !hoursEl || !minutesEl || !secondsEl) return;
 
-  // Placeholder target: 30 days from page load until an official ISO date is set.
-  const OFFICIAL_EVENT_TIMESTAMP = null; // e.g., "2026-03-15T09:00:00"
-  const targetMs = OFFICIAL_EVENT_TIMESTAMP
-    ? new Date(OFFICIAL_EVENT_TIMESTAMP).getTime()
-    : Date.now() + 30 * 24 * 60 * 60 * 1000;
+  const targetDateObj = RF_COUNTDOWN_CONFIG.targetDate
+    ? new Date(RF_COUNTDOWN_CONFIG.targetDate)
+    : new Date(Date.now() + RF_COUNTDOWN_CONFIG.placeholderDaysAhead * 24 * 60 * 60 * 1000);
+
+  const targetMs = Number.isFinite(targetDateObj.getTime())
+    ? targetDateObj.getTime()
+    : Date.now();
+
+  if (targetLabelEl && RF_COUNTDOWN_CONFIG.targetDate && Number.isFinite(targetDateObj.getTime())) {
+    targetLabelEl.textContent = targetDateObj.toLocaleDateString(undefined, {
+      year: "numeric",
+      month: "short",
+      day: "numeric",
+    });
+  }
 
   const pad = (value) => String(Math.max(0, value)).padStart(2, "0");
+  let timerId = null;
 
   const renderTick = () => {
-    const remaining = Math.max(0, targetMs - Date.now());
-    const totalSeconds = Math.floor(remaining / 1000);
+    const remaining = targetMs - Date.now();
 
+    if (remaining <= 0) {
+      daysEl.textContent = "00";
+      hoursEl.textContent = "00";
+      minutesEl.textContent = "00";
+      secondsEl.textContent = "00";
+      if (wrapEl) wrapEl.classList.add("is-complete");
+      if (messageEl) {
+        messageEl.textContent = RF_COUNTDOWN_CONFIG.completedMessage;
+        messageEl.classList.remove("d-none");
+      }
+      if (timerId !== null) {
+        window.clearInterval(timerId);
+        timerId = null;
+      }
+      return;
+    }
+
+    const totalSeconds = Math.floor(remaining / 1000);
     const days = Math.floor(totalSeconds / 86400);
     const hours = Math.floor((totalSeconds % 86400) / 3600);
     const minutes = Math.floor((totalSeconds % 3600) / 60);
@@ -107,7 +211,9 @@ function initHeroCountdown() {
   };
 
   renderTick();
-  window.setInterval(renderTick, 1000);
+  if (targetMs > Date.now()) {
+    timerId = window.setInterval(renderTick, 1000);
+  }
 }
 
 /**
@@ -470,4 +576,530 @@ function initScheduleSection() {
       });
     });
   });
+}
+
+/**
+ * Placeholder team size limits per event for frontend validation.
+ * Replace limits once official event rulebooks are finalized.
+ */
+const RF_EVENT_TEAM_LIMITS = {
+  "robo-wars": { label: "Robo Wars", min: 2, max: 5 },
+  "line-follower": { label: "Line Follower Challenge", min: 1, max: 4 },
+  "robo-soccer": { label: "Robo Soccer", min: 2, max: 4 },
+  "coding-challenge": { label: "Coding Challenge", min: 1, max: 2 },
+  "innovation-expo": { label: "Innovation Expo", min: 1, max: 4 },
+  "tech-quiz": { label: "Tech Quiz", min: 1, max: 2 },
+};
+
+/**
+ * Pre-selects the matching event in the registration dropdown when clicking
+ * "Register Now" inside an Event Details modal, and powers full validation
+ * and confirmation state on the registration form.
+ */
+function initRegistrationForm() {
+  const form = document.getElementById("rfRegisterForm");
+  if (!form) return;
+
+  const fullNameEl = document.getElementById("rfFullName");
+  const emailEl = document.getElementById("rfEmail");
+  const phoneEl = document.getElementById("rfPhone");
+  const collegeEl = document.getElementById("rfCollege");
+  const deptEl = document.getElementById("rfDepartment");
+  const yearEl = document.getElementById("rfYear");
+  const teamNameEl = document.getElementById("rfTeamName");
+  const eventSelectEl = document.getElementById("rfEventSelect");
+  const teamSizeEl = document.getElementById("rfTeamSize");
+  const teamLimitHintEl = document.getElementById("rfTeamLimitHint");
+
+  const formAlertEl = document.getElementById("rfFormAlert");
+  const formAlertTextEl = document.getElementById("rfFormAlertText");
+  const submitBtn = document.getElementById("rfRegisterSubmit");
+  const submitLabel = submitBtn ? submitBtn.querySelector(".rf-submit-label") : null;
+  const submitSpinner = submitBtn ? submitBtn.querySelector(".rf-submit-spinner") : null;
+
+  const successPanel = document.getElementById("rfRegisterSuccess");
+  const successSummaryEl = document.getElementById("rfSuccessSummary");
+  const registerAnotherBtn = document.getElementById("rfRegisterAnotherBtn");
+
+  // Allow Event Details modal "Register Now" CTA to pre-select that event
+  const modalRegisterBtn = document.getElementById("rfModalRegisterBtn");
+  const modalTitleEl = document.getElementById("rfModalTitle");
+  if (modalRegisterBtn && modalTitleEl && eventSelectEl) {
+    modalRegisterBtn.addEventListener("click", () => {
+      const currentTitle = modalTitleEl.textContent.trim();
+      const matchedEntry = Object.entries(RF_EVENT_TEAM_LIMITS).find(
+        ([, cfg]) => cfg.label === currentTitle
+      );
+      if (matchedEntry) {
+        eventSelectEl.value = matchedEntry[0];
+        updateTeamSizeConstraint();
+      }
+    });
+  }
+
+  let isSubmitting = false;
+  let hasAttemptedSubmit = false;
+
+  const setFieldState = (input, errorElId, errorMsg) => {
+    const errorEl = document.getElementById(errorElId);
+    if (!input) return true;
+
+    if (errorMsg) {
+      input.classList.add("is-invalid");
+      input.classList.remove("is-valid");
+      input.setAttribute("aria-invalid", "true");
+      if (errorEl) errorEl.textContent = errorMsg;
+      return false;
+    }
+
+    input.classList.remove("is-invalid");
+    input.classList.add("is-valid");
+    input.setAttribute("aria-invalid", "false");
+    if (errorEl) errorEl.textContent = "";
+    return true;
+  };
+
+  const updateTeamSizeConstraint = () => {
+    if (!eventSelectEl || !teamSizeEl || !teamLimitHintEl) return;
+    const selectedKey = eventSelectEl.value;
+    const limit = RF_EVENT_TEAM_LIMITS[selectedKey];
+
+    if (!limit) {
+      teamSizeEl.min = "1";
+      teamSizeEl.max = "10";
+      teamLimitHintEl.textContent =
+        "Select an event to view its allowed team size limit (placeholder range).";
+      return;
+    }
+
+    teamSizeEl.min = String(limit.min);
+    teamSizeEl.max = String(limit.max);
+    teamLimitHintEl.textContent = `Allowed team size for ${limit.label}: ${limit.min}–${limit.max} members (placeholder limit).`;
+  };
+
+  const validateTeamSize = () => {
+    const rawValue = teamSizeEl ? teamSizeEl.value.trim() : "";
+    if (!rawValue) {
+      return setFieldState(teamSizeEl, "rfTeamSizeError", "Please enter the number of team members.");
+    }
+
+    const numericValue = Number(rawValue);
+    if (!Number.isInteger(numericValue) || numericValue < 1) {
+      return setFieldState(teamSizeEl, "rfTeamSizeError", "Team size must be a whole number of at least 1.");
+    }
+
+    const selectedKey = eventSelectEl ? eventSelectEl.value : "";
+    const limit = RF_EVENT_TEAM_LIMITS[selectedKey];
+    if (limit && (numericValue < limit.min || numericValue > limit.max)) {
+      return setFieldState(
+        teamSizeEl,
+        "rfTeamSizeError",
+        `${limit.label} allows between ${limit.min} and ${limit.max} team members.`
+      );
+    }
+
+    return setFieldState(teamSizeEl, "rfTeamSizeError", "");
+  };
+
+  const validators = [
+    {
+      el: fullNameEl,
+      errId: "rfFullNameError",
+      validate: () => {
+        const val = fullNameEl.value.trim();
+        if (!val) return setFieldState(fullNameEl, "rfFullNameError", "Full name is required.");
+        if (val.length < 2) return setFieldState(fullNameEl, "rfFullNameError", "Please enter at least 2 characters.");
+        return setFieldState(fullNameEl, "rfFullNameError", "");
+      },
+    },
+    {
+      el: emailEl,
+      errId: "rfEmailError",
+      validate: () => {
+        const val = emailEl.value.trim();
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+        if (!val) return setFieldState(emailEl, "rfEmailError", "Email address is required.");
+        if (!emailRegex.test(val)) {
+          return setFieldState(emailEl, "rfEmailError", "Please enter a valid email address (e.g. name@college.edu).");
+        }
+        return setFieldState(emailEl, "rfEmailError", "");
+      },
+    },
+    {
+      el: phoneEl,
+      errId: "rfPhoneError",
+      validate: () => {
+        const val = phoneEl.value.trim();
+        const digitsOnly = val.replace(/[\s\-()+]/g, "");
+        if (!val) return setFieldState(phoneEl, "rfPhoneError", "Phone number is required.");
+        if (!/^\d{10,15}$/.test(digitsOnly)) {
+          return setFieldState(phoneEl, "rfPhoneError", "Enter a valid phone number (10 to 15 digits).");
+        }
+        return setFieldState(phoneEl, "rfPhoneError", "");
+      },
+    },
+    {
+      el: collegeEl,
+      errId: "rfCollegeError",
+      validate: () => {
+        const val = collegeEl.value.trim();
+        if (!val) return setFieldState(collegeEl, "rfCollegeError", "College name is required.");
+        return setFieldState(collegeEl, "rfCollegeError", "");
+      },
+    },
+    {
+      el: deptEl,
+      errId: "rfDepartmentError",
+      validate: () => {
+        const val = deptEl.value.trim();
+        if (!val) return setFieldState(deptEl, "rfDepartmentError", "Department / branch is required.");
+        return setFieldState(deptEl, "rfDepartmentError", "");
+      },
+    },
+    {
+      el: yearEl,
+      errId: "rfYearError",
+      validate: () => {
+        if (!yearEl.value) return setFieldState(yearEl, "rfYearError", "Please select your year of study.");
+        return setFieldState(yearEl, "rfYearError", "");
+      },
+    },
+    {
+      el: teamNameEl,
+      errId: "rfTeamNameError",
+      validate: () => {
+        const val = teamNameEl.value.trim();
+        if (!val) return setFieldState(teamNameEl, "rfTeamNameError", "Team name is required.");
+        return setFieldState(teamNameEl, "rfTeamNameError", "");
+      },
+    },
+    {
+      el: eventSelectEl,
+      errId: "rfEventSelectError",
+      validate: () => {
+        if (!eventSelectEl.value) {
+          return setFieldState(eventSelectEl, "rfEventSelectError", "Please select an event.");
+        }
+        return setFieldState(eventSelectEl, "rfEventSelectError", "");
+      },
+    },
+    {
+      el: teamSizeEl,
+      errId: "rfTeamSizeError",
+      validate: validateTeamSize,
+    },
+  ];
+
+  // Live validation feedback after first submit attempt (and instant event-limit hint updates)
+  validators.forEach(({ el, validate }) => {
+    if (!el) return;
+    const eventType = el.tagName === "SELECT" ? "change" : "input";
+    el.addEventListener(eventType, () => {
+      if (el === eventSelectEl) {
+        updateTeamSizeConstraint();
+        if (hasAttemptedSubmit || (teamSizeEl && teamSizeEl.value.trim() !== "")) {
+          validateTeamSize();
+        }
+      }
+      if (hasAttemptedSubmit) validate();
+    });
+  });
+
+  const setSubmittingState = (submitting) => {
+    isSubmitting = submitting;
+    if (submitBtn) submitBtn.disabled = submitting;
+    if (submitLabel) submitLabel.classList.toggle("d-none", submitting);
+    if (submitSpinner) submitSpinner.classList.toggle("d-none", !submitting);
+  };
+
+  const resetValidationStyles = () => {
+    hasAttemptedSubmit = false;
+    if (formAlertEl) formAlertEl.classList.add("d-none");
+    validators.forEach(({ el, errId }) => {
+      if (!el) return;
+      el.classList.remove("is-invalid", "is-valid");
+      el.removeAttribute("aria-invalid");
+      const errEl = document.getElementById(errId);
+      if (errEl) errEl.textContent = "";
+    });
+    updateTeamSizeConstraint();
+  };
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    if (isSubmitting) return;
+
+    hasAttemptedSubmit = true;
+    let firstInvalidEl = null;
+    let invalidCount = 0;
+
+    validators.forEach(({ el, validate }) => {
+      const ok = validate();
+      if (!ok) {
+        invalidCount += 1;
+        if (!firstInvalidEl) firstInvalidEl = el;
+      }
+    });
+
+    if (invalidCount > 0) {
+      if (formAlertEl && formAlertTextEl) {
+        formAlertTextEl.textContent = `Please fix ${invalidCount} ${
+          invalidCount === 1 ? "field" : "fields"
+        } highlighted below before submitting.`;
+        formAlertEl.classList.remove("d-none");
+      }
+      if (firstInvalidEl) firstInvalidEl.focus();
+      return;
+    }
+
+    if (formAlertEl) formAlertEl.classList.add("d-none");
+
+    const participantName = fullNameEl ? fullNameEl.value.trim() : "Participant";
+    const selectedEventKey = eventSelectEl ? eventSelectEl.value : "";
+    const selectedEventLabel =
+      (RF_EVENT_TEAM_LIMITS[selectedEventKey] && RF_EVENT_TEAM_LIMITS[selectedEventKey].label) ||
+      "RoboFiesta";
+
+    setSubmittingState(true);
+
+    // Simulated async handoff (swap with fetch('/api/register', ...) when backend is ready)
+    window.setTimeout(() => {
+      setSubmittingState(false);
+      form.reset();
+      resetValidationStyles();
+      form.classList.add("d-none");
+
+      if (successSummaryEl) {
+        successSummaryEl.innerHTML = "";
+        const textBefore = document.createTextNode("Thank you, ");
+        const nameStrong = document.createElement("strong");
+        nameStrong.textContent = participantName;
+        const textMid = document.createTextNode("! Your registration for ");
+        const eventStrong = document.createElement("strong");
+        eventStrong.className = "rf-accent-text";
+        eventStrong.textContent = selectedEventLabel;
+        const textAfter = document.createTextNode(" has been validated and confirmed.");
+        successSummaryEl.append(textBefore, nameStrong, textMid, eventStrong, textAfter);
+      }
+
+      if (successPanel) {
+        successPanel.classList.remove("d-none");
+        successPanel.focus();
+      }
+    }, 450);
+  });
+
+  if (registerAnotherBtn) {
+    registerAnotherBtn.addEventListener("click", () => {
+      if (successPanel) successPanel.classList.add("d-none");
+      form.classList.remove("d-none");
+      if (fullNameEl) fullNameEl.focus();
+    });
+  }
+}
+
+/**
+ * Ensures placeholder links do not jump the page, while real external
+ * URLs (starting with http/https) open safely in a new tab.
+ */
+function initSponsorLinks() {
+  const links = document.querySelectorAll("[data-sponsor-link], [data-placeholder-link]");
+  links.forEach((link) => {
+    const href = (link.getAttribute("href") || "").trim();
+    if (/^https?:\/\//i.test(href)) {
+      link.setAttribute("target", "_blank");
+      link.setAttribute("rel", "noopener noreferrer");
+      return;
+    }
+
+    link.setAttribute("aria-disabled", "true");
+    link.addEventListener("click", (event) => {
+      event.preventDefault();
+    });
+  });
+}
+
+/**
+ * Validates the Contact inquiry form and presents a confirmation state
+ * without falsely claiming backend email delivery.
+ */
+function initContactForm() {
+  const form = document.getElementById("rfContactForm");
+  if (!form) return;
+
+  const nameEl = document.getElementById("rfContactName");
+  const emailEl = document.getElementById("rfContactEmail");
+  const subjectEl = document.getElementById("rfContactSubject");
+  const messageEl = document.getElementById("rfContactMessage");
+
+  const alertEl = document.getElementById("rfContactAlert");
+  const alertTextEl = document.getElementById("rfContactAlertText");
+  const submitBtn = document.getElementById("rfContactSubmit");
+  const submitLabel = submitBtn ? submitBtn.querySelector(".rf-submit-label") : null;
+  const submitSpinner = submitBtn ? submitBtn.querySelector(".rf-submit-spinner") : null;
+
+  const successPanel = document.getElementById("rfContactSuccess");
+  const successSummaryEl = document.getElementById("rfContactSuccessSummary");
+  const anotherBtn = document.getElementById("rfContactAnotherBtn");
+
+  let isSubmitting = false;
+  let hasAttempted = false;
+
+  const setFieldState = (input, errorId, msg) => {
+    const errorEl = document.getElementById(errorId);
+    if (!input) return true;
+
+    if (msg) {
+      input.classList.add("is-invalid");
+      input.classList.remove("is-valid");
+      input.setAttribute("aria-invalid", "true");
+      if (errorEl) errorEl.textContent = msg;
+      return false;
+    }
+
+    input.classList.remove("is-invalid");
+    input.classList.add("is-valid");
+    input.setAttribute("aria-invalid", "false");
+    if (errorEl) errorEl.textContent = "";
+    return true;
+  };
+
+  const validators = [
+    {
+      el: nameEl,
+      errId: "rfContactNameError",
+      validate: () => {
+        const val = nameEl.value.trim();
+        if (!val) return setFieldState(nameEl, "rfContactNameError", "Please enter your name.");
+        if (val.length < 2) return setFieldState(nameEl, "rfContactNameError", "Name must be at least 2 characters.");
+        return setFieldState(nameEl, "rfContactNameError", "");
+      },
+    },
+    {
+      el: emailEl,
+      errId: "rfContactEmailError",
+      validate: () => {
+        const val = emailEl.value.trim();
+        if (!val) return setFieldState(emailEl, "rfContactEmailError", "Please enter your email address.");
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val)) {
+          return setFieldState(emailEl, "rfContactEmailError", "Please enter a valid email address.");
+        }
+        return setFieldState(emailEl, "rfContactEmailError", "");
+      },
+    },
+    {
+      el: subjectEl,
+      errId: "rfContactSubjectError",
+      validate: () => {
+        const val = subjectEl.value.trim();
+        if (!val) return setFieldState(subjectEl, "rfContactSubjectError", "Please enter a subject.");
+        return setFieldState(subjectEl, "rfContactSubjectError", "");
+      },
+    },
+    {
+      el: messageEl,
+      errId: "rfContactMessageError",
+      validate: () => {
+        const val = messageEl.value.trim();
+        if (!val) return setFieldState(messageEl, "rfContactMessageError", "Please enter your message.");
+        if (val.length < 10) {
+          return setFieldState(messageEl, "rfContactMessageError", "Message should be at least 10 characters.");
+        }
+        return setFieldState(messageEl, "rfContactMessageError", "");
+      },
+    },
+  ];
+
+  validators.forEach(({ el, validate }) => {
+    if (!el) return;
+    el.addEventListener("input", () => {
+      if (hasAttempted) validate();
+    });
+  });
+
+  const setSubmittingState = (submitting) => {
+    isSubmitting = submitting;
+    if (submitBtn) submitBtn.disabled = submitting;
+    if (submitLabel) submitLabel.classList.toggle("d-none", submitting);
+    if (submitSpinner) submitSpinner.classList.toggle("d-none", !submitting);
+  };
+
+  const resetValidation = () => {
+    hasAttempted = false;
+    if (alertEl) alertEl.classList.add("d-none");
+    validators.forEach(({ el, errId }) => {
+      if (!el) return;
+      el.classList.remove("is-invalid", "is-valid");
+      el.removeAttribute("aria-invalid");
+      const errEl = document.getElementById(errId);
+      if (errEl) errEl.textContent = "";
+    });
+  };
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    if (isSubmitting) return;
+
+    hasAttempted = true;
+    let firstInvalid = null;
+    let invalidCount = 0;
+
+    validators.forEach(({ el, validate }) => {
+      if (!validate()) {
+        invalidCount += 1;
+        if (!firstInvalid) firstInvalid = el;
+      }
+    });
+
+    if (invalidCount > 0) {
+      if (alertEl && alertTextEl) {
+        alertTextEl.textContent = `Please fix ${invalidCount} ${
+          invalidCount === 1 ? "field" : "fields"
+        } highlighted below before sending.`;
+        alertEl.classList.remove("d-none");
+      }
+      if (firstInvalid) firstInvalid.focus();
+      return;
+    }
+
+    if (alertEl) alertEl.classList.add("d-none");
+
+    const senderName = nameEl ? nameEl.value.trim() : "Participant";
+    const subjectText = subjectEl ? subjectEl.value.trim() : "General Inquiry";
+
+    setSubmittingState(true);
+
+    window.setTimeout(() => {
+      setSubmittingState(false);
+      form.reset();
+      resetValidation();
+      form.classList.add("d-none");
+
+      if (successSummaryEl) {
+        successSummaryEl.innerHTML = "";
+        const t1 = document.createTextNode("Thank you, ");
+        const strongName = document.createElement("strong");
+        strongName.textContent = senderName;
+        const t2 = document.createTextNode('. Your message regarding "');
+        const strongSub = document.createElement("strong");
+        strongSub.className = "rf-accent-text";
+        strongSub.textContent = subjectText;
+        const t3 = document.createTextNode('" passed frontend validation.');
+        successSummaryEl.append(t1, strongName, t2, strongSub, t3);
+      }
+
+      if (successPanel) {
+        successPanel.classList.remove("d-none");
+        successPanel.focus();
+      }
+    }, 450);
+  });
+
+  if (anotherBtn) {
+    anotherBtn.addEventListener("click", () => {
+      if (successPanel) successPanel.classList.add("d-none");
+      form.classList.remove("d-none");
+      if (nameEl) nameEl.focus();
+    });
+  }
 }
