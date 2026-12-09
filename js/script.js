@@ -5,9 +5,12 @@
 "use strict";
 
 document.addEventListener("DOMContentLoaded", () => {
+  document.documentElement.classList.add("rf-js");
   initStickyNavbar();
   initSmoothNavigation();
   initHeroCountdown();
+  initScrollAnimations();
+  initStatCounters();
 });
 
 /**
@@ -103,4 +106,92 @@ function initHeroCountdown() {
 
   renderTick();
   window.setInterval(renderTick, 1000);
+}
+
+/**
+ * Reveals scroll-triggered elements smoothly when they enter the viewport.
+ */
+function initScrollAnimations() {
+  const revealItems = document.querySelectorAll(".rf-scroll-reveal");
+  if (!revealItems.length) return;
+
+  if (!("IntersectionObserver" in window)) {
+    revealItems.forEach((el) => el.classList.add("is-visible"));
+    return;
+  }
+
+  const observer = new IntersectionObserver(
+    (entries, obs) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const delay = Number(entry.target.dataset.revealDelay || 0);
+        window.setTimeout(() => {
+          entry.target.classList.add("is-visible");
+        }, delay);
+        obs.unobserve(entry.target);
+      });
+    },
+    { threshold: 0.16, rootMargin: "0px 0px -40px 0px" }
+  );
+
+  revealItems.forEach((el) => observer.observe(el));
+}
+
+/**
+ * Animates statistic cards when they enter the viewport.
+ * Preserves placeholder labels until numeric `data-stat-target` values are provided.
+ */
+function initStatCounters() {
+  const statCards = document.querySelectorAll(".rf-stat-card");
+  if (!statCards.length) return;
+
+  const animateCard = (card) => {
+    const delay = Number(card.dataset.revealDelay || 0);
+    const rawTarget = (card.dataset.statTarget || "").trim();
+    const suffix = card.dataset.statSuffix || "";
+    const displayEl = card.querySelector("[data-stat-display]");
+    const numericTarget = rawTarget !== "" ? Number(rawTarget) : NaN;
+
+    window.setTimeout(() => {
+      card.classList.add("is-counted");
+
+      if (!displayEl || !Number.isFinite(numericTarget) || numericTarget < 0) {
+        return;
+      }
+
+      const durationMs = 1200;
+      const startTime = performance.now();
+
+      const step = (now) => {
+        const progress = Math.min((now - startTime) / durationMs, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const currentValue = Math.round(eased * numericTarget);
+        displayEl.textContent = `${currentValue.toLocaleString()}${suffix}`;
+
+        if (progress < 1) {
+          window.requestAnimationFrame(step);
+        }
+      };
+
+      window.requestAnimationFrame(step);
+    }, delay);
+  };
+
+  if (!("IntersectionObserver" in window)) {
+    statCards.forEach(animateCard);
+    return;
+  }
+
+  const observer = new IntersectionObserver(
+    (entries, obs) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        animateCard(entry.target);
+        obs.unobserve(entry.target);
+      });
+    },
+    { threshold: 0.25 }
+  );
+
+  statCards.forEach((card) => observer.observe(card));
 }
