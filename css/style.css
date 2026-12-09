@@ -1,39 +1,41 @@
 /* ==========================================================================
-   RoboFiesta - Design System & Mobile-First Base Styles
+   RoboFiesta — Design System, Sticky Navbar & Futuristic Hero
    ========================================================================== */
 
 :root {
-  /* Core Palette */
-  --rf-bg-primary: #111318;
-  --rf-bg-secondary: #181b22;
-  --rf-bg-elevated: rgba(28, 32, 41, 0.65);
+  /* Core Dark Charcoal Surfaces */
+  --rf-bg-primary: #0e1015;
+  --rf-bg-secondary: #151821;
+  --rf-bg-glass: rgba(21, 24, 33, 0.62);
+  --rf-bg-nav-scrolled: rgba(14, 16, 21, 0.88);
 
-  /* Accent Colors */
+  /* Vibrant Orange Accent */
   --rf-accent: #ff5e1a;
   --rf-accent-hover: #ff773d;
-  --rf-accent-glow: rgba(255, 94, 26, 0.35);
+  --rf-accent-soft: rgba(255, 94, 26, 0.14);
+  --rf-accent-glow: rgba(255, 94, 26, 0.34);
 
-  /* Typography Colors */
+  /* Typography */
   --rf-text-primary: #ffffff;
-  --rf-text-secondary: #c5cbd8;
-  --rf-text-muted: #8b94a7;
+  --rf-text-secondary: #c7cdd9;
+  --rf-text-muted: #8b93a6;
 
-  /* Borders & Glassmorphism */
-  --rf-border-glass: rgba(255, 255, 255, 0.12);
+  /* Borders & Blur */
+  --rf-border-glass: rgba(255, 255, 255, 0.11);
   --rf-border-accent: rgba(255, 94, 26, 0.45);
-  --rf-glass-blur: 16px;
+  --rf-blur-md: 16px;
 
-  /* Typography Families */
+  /* Font Families */
   --rf-font-display: "Orbitron", sans-serif;
   --rf-font-body: "Inter", system-ui, -apple-system, sans-serif;
 
   /* Radii & Motion */
-  --rf-radius-lg: 1rem;
+  --rf-radius-lg: 1.15rem;
   --rf-radius-md: 0.75rem;
   --rf-transition: 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Mobile-First Base Reset */
+/* Base & Mobile-First Reset */
 *,
 *::before,
 *::after {
@@ -45,157 +47,645 @@ html {
 }
 
 .rf-body {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
   margin: 0;
+  min-height: 100vh;
   font-family: var(--rf-font-body);
   color: var(--rf-text-primary);
   background-color: var(--rf-bg-primary);
-  background-image:
-    radial-gradient(circle at 15% 15%, rgba(255, 94, 26, 0.14), transparent 40%),
-    radial-gradient(circle at 85% 80%, rgba(255, 94, 26, 0.08), transparent 45%),
-    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+  overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
 }
 
-.rf-main {
-  flex: 1 0 auto;
+.rf-accent-text {
+  color: var(--rf-accent);
 }
 
-/* Header & Brand */
+.glass-surface {
+  background: var(--rf-bg-glass);
+  border: 1px solid var(--rf-border-glass);
+  backdrop-filter: blur(var(--rf-blur-md));
+  -webkit-backdrop-filter: blur(var(--rf-blur-md));
+}
+
+/* ==========================================================================
+   1. STICKY RESPONSIVE NAVBAR
+   ========================================================================== */
+
 .rf-header {
-  border-bottom: 1px solid var(--rf-border-glass);
-  background: rgba(17, 19, 24, 0.75);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1030;
+  background: transparent;
+  border-bottom: 1px solid transparent;
+  transition: background-color var(--rf-transition), border-color var(--rf-transition),
+    backdrop-filter var(--rf-transition), box-shadow var(--rf-transition);
 }
 
+.rf-header.is-scrolled {
+  background: var(--rf-bg-nav-scrolled);
+  border-bottom-color: var(--rf-border-glass);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.45);
+}
+
+.rf-navbar {
+  padding-block: 0.9rem;
+  transition: padding var(--rf-transition);
+}
+
+.rf-header.is-scrolled .rf-navbar {
+  padding-block: 0.65rem;
+}
+
+/* Brand & Custom Robot Emblem */
 .rf-brand {
-  font-family: var(--rf-font-display);
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  font-size: 1.125rem;
+  color: var(--rf-text-primary);
+  text-decoration: none;
+}
+
+.rf-brand:hover,
+.rf-brand:focus-visible {
   color: var(--rf-text-primary);
 }
 
-.rf-accent-text,
-.rf-accent-icon {
-  color: var(--rf-accent);
+.rf-logo-mark {
+  display: inline-flex;
+  width: 2.2rem;
+  height: 2.2rem;
+  color: var(--rf-text-primary);
+  transition: transform var(--rf-transition);
 }
 
-.rf-status-badge {
-  font-size: 0.75rem;
-  font-weight: 500;
-  color: var(--rf-text-secondary);
-  background: rgba(255, 94, 26, 0.14);
-  border: 1px solid var(--rf-border-accent);
-  padding: 0.4rem 0.75rem;
-  border-radius: 999px;
+.rf-brand:hover .rf-logo-mark {
+  transform: rotate(-6deg) scale(1.05);
 }
 
-/* Typography (Mobile-First Scale) */
-.rf-eyebrow {
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  color: var(--rf-accent);
-}
-
-.rf-title {
+.rf-brand-text {
   font-family: var(--rf-font-display);
   font-weight: 800;
-  font-size: clamp(2rem, 6vw, 3.5rem);
-  letter-spacing: 0.06em;
-  line-height: 1.15;
+  font-size: 1.15rem;
+  letter-spacing: 0.08em;
 }
 
-.rf-subtitle {
-  font-size: 0.95rem;
-  line-height: 1.65;
-  color: var(--rf-text-secondary);
-  max-width: 38rem;
-  margin-inline: auto;
-}
-
-/* Glassmorphism Components */
-.glass-card {
-  background: var(--rf-bg-elevated);
+/* Mobile Hamburger Toggle */
+.rf-toggler {
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 2.6rem;
+  height: 2.6rem;
+  padding: 0.5rem;
+  border-radius: 0.6rem;
   border: 1px solid var(--rf-border-glass);
-  border-radius: var(--rf-radius-lg);
-  backdrop-filter: blur(var(--rf-glass-blur));
-  -webkit-backdrop-filter: blur(var(--rf-glass-blur));
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
-  transition: transform var(--rf-transition), border-color var(--rf-transition);
+  background: rgba(255, 255, 255, 0.04);
+  transition: border-color var(--rf-transition), background-color var(--rf-transition);
 }
 
-.glass-card:hover {
+.rf-toggler:focus {
+  box-shadow: 0 0 0 0.2rem var(--rf-accent-glow);
+}
+
+.rf-toggler-line {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background-color: var(--rf-text-primary);
+  border-radius: 2px;
+  transition: transform var(--rf-transition), opacity var(--rf-transition), background-color var(--rf-transition);
+}
+
+.rf-toggler:not(.collapsed) {
   border-color: var(--rf-border-accent);
 }
 
-.glass-subcard {
+.rf-toggler:not(.collapsed) .rf-toggler-line:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+  background-color: var(--rf-accent);
+}
+
+.rf-toggler:not(.collapsed) .rf-toggler-line:nth-child(2) {
+  opacity: 0;
+}
+
+.rf-toggler:not(.collapsed) .rf-toggler-line:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+  background-color: var(--rf-accent);
+}
+
+/* Mobile Collapse Panel */
+@media (max-width: 991.98px) {
+  .rf-navbar .navbar-collapse {
+    margin-top: 0.85rem;
+    padding: 1rem 1.15rem 1.25rem;
+    border-radius: var(--rf-radius-md);
+    background: rgba(18, 21, 29, 0.94);
+    border: 1px solid var(--rf-border-glass);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+  }
+}
+
+/* Nav Links & Hover Underline */
+.rf-nav-link {
+  position: relative;
+  color: var(--rf-text-secondary);
+  font-size: 0.92rem;
+  font-weight: 500;
+  padding: 0.55rem 0.85rem !important;
+  transition: color var(--rf-transition);
+}
+
+.rf-nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0.85rem;
+  right: 0.85rem;
+  bottom: 0.28rem;
+  height: 2px;
+  background: var(--rf-accent);
+  border-radius: 2px;
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform var(--rf-transition);
+}
+
+.rf-nav-link:hover,
+.rf-nav-link:focus-visible,
+.rf-nav-link.active {
+  color: var(--rf-text-primary);
+}
+
+.rf-nav-link:hover::after,
+.rf-nav-link.active::after {
+  transform: scaleX(1);
+}
+
+/* Navbar Register CTA */
+.rf-btn-nav {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.58rem 1.15rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--rf-text-primary);
+  background: var(--rf-accent);
+  border: 1px solid var(--rf-accent);
+  border-radius: 999px;
+  box-shadow: 0 6px 20px var(--rf-accent-glow);
+  transition: transform var(--rf-transition), background-color var(--rf-transition), box-shadow var(--rf-transition);
+}
+
+.rf-btn-nav:hover,
+.rf-btn-nav:focus-visible {
+  color: var(--rf-text-primary);
+  background: var(--rf-accent-hover);
+  border-color: var(--rf-accent-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 26px var(--rf-accent-glow);
+}
+
+.rf-btn-nav i {
+  transition: transform var(--rf-transition);
+}
+
+.rf-btn-nav:hover i {
+  transform: translateX(3px);
+}
+
+/* ==========================================================================
+   2. FUTURISTIC HERO SECTION
+   ========================================================================== */
+
+.rf-hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 6.5rem 0 3.5rem;
+  overflow: hidden;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 46px 46px;
+}
+
+.rf-hero-backdrop {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.rf-glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+}
+
+.rf-glow-primary {
+  width: 24rem;
+  height: 24rem;
+  top: -6rem;
+  left: -6rem;
+  background: rgba(255, 94, 26, 0.18);
+}
+
+.rf-glow-secondary {
+  width: 28rem;
+  height: 28rem;
+  right: -8rem;
+  bottom: -6rem;
+  background: rgba(255, 94, 26, 0.12);
+}
+
+/* Floating Micro Telemetry Nodes */
+.rf-float-node {
+  display: none;
+  position: absolute;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--rf-text-muted);
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid var(--rf-border-glass);
+}
+
+.rf-float-node i {
+  color: var(--rf-accent);
+}
+
+.rf-float-1 {
+  top: 22%;
+  left: 4%;
+  animation: rfFloatSlow 7s ease-in-out infinite;
+}
+
+.rf-float-2 {
+  bottom: 14%;
+  left: 42%;
+  animation: rfFloatSlow 8.5s ease-in-out infinite reverse;
+}
+
+/* Eyebrow Pill */
+.rf-eyebrow-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.42rem 0.9rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--rf-text-secondary);
+  background: var(--rf-accent-soft);
+  border: 1px solid var(--rf-border-accent);
+}
+
+.rf-pulse-dot {
+  width: 0.48rem;
+  height: 0.48rem;
+  border-radius: 50%;
+  background: var(--rf-accent);
+  box-shadow: 0 0 10px var(--rf-accent);
+  animation: rfPulse 2.2s ease-in-out infinite;
+}
+
+/* Hero Headline & Subheading */
+.rf-hero-title {
+  font-family: var(--rf-font-display);
+  font-weight: 900;
+  font-size: clamp(2rem, 6.2vw, 3.75rem);
+  line-height: 1.1;
+  letter-spacing: 0.03em;
+  color: var(--rf-text-primary);
+}
+
+.rf-title-accent {
+  display: block;
+  background: linear-gradient(95deg, #ff5e1a 0%, #ff935c 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 18px rgba(255, 94, 26, 0.25));
+}
+
+.rf-hero-subtitle {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--rf-text-secondary);
+  max-width: 35rem;
+}
+
+/* Date & Venue Placeholders */
+.rf-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+.rf-meta-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.65rem 1rem;
   border-radius: var(--rf-radius-md);
+  transition: border-color var(--rf-transition), transform var(--rf-transition);
+}
+
+.rf-meta-chip:hover {
+  border-color: var(--rf-border-accent);
+  transform: translateY(-2px);
+}
+
+.rf-meta-chip i {
+  font-size: 1.1rem;
 }
 
 .rf-meta-label {
-  font-size: 0.75rem;
+  display: block;
+  font-size: 0.68rem;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.1em;
   color: var(--rf-text-muted);
 }
 
 .rf-meta-value {
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   font-weight: 600;
   color: var(--rf-text-primary);
 }
 
-/* Buttons */
+/* Hero Action Buttons */
+.rf-cta-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.rf-btn-primary,
+.rf-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.85rem 1.6rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border-radius: var(--rf-radius-md);
+  transition: transform var(--rf-transition), background-color var(--rf-transition),
+    border-color var(--rf-transition), box-shadow var(--rf-transition);
+}
+
 .rf-btn-primary {
-  background-color: var(--rf-accent);
+  background: var(--rf-accent);
   border: 1px solid var(--rf-accent);
   color: var(--rf-text-primary);
-  font-weight: 600;
-  padding: 0.7rem 1.5rem;
-  border-radius: var(--rf-radius-md);
-  box-shadow: 0 8px 24px var(--rf-accent-glow);
-  transition: transform var(--rf-transition), background-color var(--rf-transition), box-shadow var(--rf-transition);
+  box-shadow: 0 10px 28px var(--rf-accent-glow);
 }
 
 .rf-btn-primary:hover,
 .rf-btn-primary:focus-visible {
-  background-color: var(--rf-accent-hover);
+  background: var(--rf-accent-hover);
   border-color: var(--rf-accent-hover);
   color: var(--rf-text-primary);
   transform: translateY(-2px);
-  box-shadow: 0 12px 28px var(--rf-accent-glow);
+  box-shadow: 0 14px 32px var(--rf-accent-glow);
 }
 
-.rf-js-status {
-  min-height: 1.5rem;
-  font-size: 0.875rem;
+.rf-btn-secondary {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--rf-border-glass);
+  color: var(--rf-text-primary);
+  backdrop-filter: blur(10px);
+}
+
+.rf-btn-secondary:hover,
+.rf-btn-secondary:focus-visible {
+  background: rgba(255, 94, 26, 0.12);
+  border-color: var(--rf-border-accent);
+  color: var(--rf-text-primary);
+  transform: translateY(-2px);
+}
+
+/* Countdown Timer */
+.rf-countdown-wrap {
+  padding: 1rem 1.15rem;
+  border-radius: var(--rf-radius-lg);
+  max-width: 31rem;
+}
+
+.rf-countdown-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.8rem;
+  flex-wrap: wrap;
+}
+
+.rf-countdown-label {
+  font-size: 0.74rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
   color: var(--rf-text-secondary);
 }
 
-/* Footer */
-.rf-footer {
-  border-top: 1px solid var(--rf-border-glass);
-  background: rgba(17, 19, 24, 0.75);
-}
-
-.rf-muted-text {
+.rf-countdown-note {
+  font-size: 0.7rem;
+  font-weight: 500;
   color: var(--rf-text-muted);
 }
 
-/* Animations */
-@keyframes fadeInUp {
+.rf-countdown-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.6rem;
+}
+
+.rf-time-cell {
+  text-align: center;
+  padding: 0.65rem 0.35rem;
+  border-radius: 0.65rem;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.rf-time-value {
+  display: block;
+  font-family: var(--rf-font-display);
+  font-weight: 700;
+  font-size: clamp(1.2rem, 3.2vw, 1.7rem);
+  font-variant-numeric: tabular-nums;
+  color: var(--rf-text-primary);
+  line-height: 1.15;
+}
+
+.rf-time-unit {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 0.66rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--rf-accent);
+}
+
+/* ==========================================================================
+   ROBOTICS VISUAL STAGE (RIGHT COLUMN)
+   ========================================================================== */
+
+.rf-visual-stage {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1.25rem 0.5rem;
+}
+
+.rf-hud-ring {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.rf-hud-ring-outer {
+  width: 94%;
+  aspect-ratio: 1;
+  max-width: 26rem;
+  border: 1px dashed rgba(255, 255, 255, 0.12);
+  animation: rfSpinSlow 36s linear infinite;
+}
+
+.rf-hud-ring-inner {
+  width: 78%;
+  aspect-ratio: 1;
+  max-width: 21rem;
+  border: 1px solid rgba(255, 94, 26, 0.22);
+  border-top-color: transparent;
+  border-bottom-color: transparent;
+  animation: rfSpinSlow 20s linear infinite reverse;
+}
+
+.rf-mech-card {
+  position: relative;
+  width: 100%;
+  max-width: 23.5rem;
+  padding: 1.15rem;
+  border-radius: var(--rf-radius-lg);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 0 40px rgba(255, 94, 26, 0.08);
+  animation: rfFloatSlow 6.5s ease-in-out infinite;
+}
+
+.rf-mech-header,
+.rf-mech-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.rf-mech-tag {
+  font-family: var(--rf-font-display);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  color: var(--rf-text-muted);
+}
+
+.rf-mech-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--rf-text-secondary);
+}
+
+.rf-mech-svg-wrap {
+  padding-block: 0.45rem;
+}
+
+.rf-mech-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.rf-mech-footer {
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--rf-border-glass);
+}
+
+.rf-telemetry-label {
+  display: block;
+  font-size: 0.62rem;
+  letter-spacing: 0.11em;
+  color: var(--rf-text-muted);
+}
+
+.rf-telemetry-val {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--rf-text-primary);
+}
+
+/* Floating Glass Badges around the Visual */
+.rf-floating-badge {
+  display: none;
+  position: absolute;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.65rem 0.9rem;
+  border-radius: var(--rf-radius-md);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+}
+
+.rf-floating-badge i {
+  font-size: 1.05rem;
+}
+
+.rf-badge-title {
+  display: block;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--rf-text-primary);
+}
+
+.rf-badge-sub {
+  display: block;
+  font-size: 0.68rem;
+  color: var(--rf-text-muted);
+}
+
+.rf-badge-top {
+  top: 10%;
+  right: -0.5rem;
+  animation: rfFloatSlow 5.8s ease-in-out infinite reverse;
+}
+
+.rf-badge-bottom {
+  bottom: 10%;
+  left: -0.5rem;
+  animation: rfFloatSlow 6.8s ease-in-out infinite;
+}
+
+/* ==========================================================================
+   ANIMATIONS & RESPONSIVE BREAKPOINTS (MOBILE-FIRST)
+   ========================================================================== */
+
+@keyframes rfFadeUp {
   from {
     opacity: 0;
-    transform: translateY(16px);
+    transform: translateY(18px);
   }
   to {
     opacity: 1;
@@ -203,18 +693,83 @@ html {
   }
 }
 
-.fade-in-up {
-  animation: fadeInUp 0.6s ease-out both;
+@keyframes rfFloatSlow {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-9px);
+  }
 }
 
-/* Responsive Breakpoints (Mobile-First) */
-@media (min-width: 768px) {
-  .rf-brand {
+@keyframes rfSpinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes rfPulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.5;
+    transform: scale(0.85);
+  }
+}
+
+.rf-reveal {
+  animation: rfFadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.rf-delay-1 {
+  animation-delay: 0.08s;
+}
+
+.rf-delay-2 {
+  animation-delay: 0.16s;
+}
+
+.rf-delay-3 {
+  animation-delay: 0.24s;
+}
+
+.rf-delay-4 {
+  animation-delay: 0.32s;
+}
+
+@media (min-width: 576px) {
+  .rf-cta-group {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .rf-floating-badge {
+    display: inline-flex;
+  }
+}
+
+@media (min-width: 992px) {
+  .rf-hero {
+    padding: 7.5rem 0 4rem;
+  }
+
+  .rf-brand-text {
     font-size: 1.25rem;
   }
 
-  .rf-subtitle {
-    font-size: 1.05rem;
+  .rf-hero-subtitle {
+    font-size: 1.08rem;
+  }
+
+  .rf-float-node {
+    display: inline-flex;
   }
 }
 
@@ -223,10 +778,20 @@ html {
     scroll-behavior: auto;
   }
 
-  .fade-in-up,
-  .glass-card,
-  .rf-btn-primary {
+  .rf-reveal,
+  .rf-mech-card,
+  .rf-floating-badge,
+  .rf-float-node,
+  .rf-hud-ring,
+  .rf-pulse-dot {
     animation: none;
+  }
+
+  .rf-nav-link::after,
+  .rf-btn-primary,
+  .rf-btn-secondary,
+  .rf-btn-nav,
+  .rf-meta-chip {
     transition: none;
   }
 }

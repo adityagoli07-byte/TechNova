@@ -1,0 +1,589 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ config.name }} — College Robotics Fest</title>
+  <meta name="description" content="Official website for RoboFiesta, the annual college robotics fest. Explore events, schedule, FAQs, and register your team in under a minute.">
+
+  <!-- Shared & section-specific stylesheets for parallel team development -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/events.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/register.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/lower.css') }}">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- ==================== STICKY HEADER & NAVIGATION ==================== -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#home" aria-label="RoboFiesta home">
+        <img src="{{ url_for('static', filename='images/robofiesta-emblem.svg') }}" alt="" width="36" height="36" class="brand-emblem">
+        <span class="brand-text">Robo<span class="brand-accent">Fiesta</span></span>
+      </a>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        id="nav-toggle"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+        aria-label="Open navigation menu"
+      >
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+      </button>
+
+      <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="#home">Home</a></li>
+          <li><a class="nav-link" href="#events">Events</a></li>
+          <li><a class="nav-link" href="#schedule">Schedule</a></li>
+          <li><a class="nav-link" href="#sponsors">Sponsors</a></li>
+          <li><a class="nav-link" href="#faq">FAQ</a></li>
+          <li><a class="nav-link" href="#contact">Contact</a></li>
+          <li><a class="nav-link nav-cta" href="#register">Register</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- ==================== SECTION 1: HOME / HERO (#home) ==================== -->
+    <section id="home" class="section hero-section" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="hero-eyebrow">
+            <span class="status-dot" aria-hidden="true"></span>
+            Annual College Robotics Fest
+          </p>
+          <h1 id="hero-title" class="hero-title">{{ config.name }}</h1>
+          <p class="hero-tagline">{{ config.tagline }}</p>
+
+          <dl class="hero-meta">
+            <div class="meta-chip">
+              <dt>Date</dt>
+              <dd id="hero-date-text">{{ config.event_date_display }}</dd>
+            </div>
+            <div class="meta-chip">
+              <dt>Venue</dt>
+              <dd id="hero-venue-text">{{ config.venue }}</dd>
+            </div>
+          </dl>
+
+          <div class="countdown-box" aria-live="polite" aria-label="Opening day countdown">
+            <p class="countdown-label">Opening Day Countdown</p>
+            <div id="countdown-display" class="countdown-display">
+              <span class="countdown-tbd">[DATE TO BE CONFIRMED]</span>
+            </div>
+          </div>
+
+          <div class="hero-actions">
+            <a href="#register" class="btn btn-primary">Register Now</a>
+            <a href="#events" class="btn btn-secondary">Explore Events</a>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-card-frame">
+            <img
+              src="{{ url_for('static', filename='images/hero-bot.svg') }}"
+              alt="RoboFiesta original autonomous robot illustration with dual optical sensors and circuit chassis"
+              width="420"
+              height="340"
+              class="hero-illustration"
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="circuit-sep" aria-hidden="true">
+      <img src="{{ url_for('static', filename='images/circuit-divider.svg') }}" alt="" width="600" height="24">
+    </div>
+
+    <!-- ==================== SECTION 2: EVENTS (#events) ==================== -->
+    <section id="events" class="section" aria-labelledby="events-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">Competitions &amp; Challenges</p>
+          <h2 id="events-heading" class="section-title">Events Lineup</h2>
+          <p class="section-lead">
+            Filter by track or search by keyword. Click any event card to view rules, team size, prize pool, and coordinator details.
+          </p>
+        </div>
+
+        <div class="events-controls">
+          <div class="search-field">
+            <label for="event-search" class="sr-only">Search events by name or keyword</label>
+            <input
+              type="search"
+              id="event-search"
+              class="input-control"
+              placeholder="Search events (e.g., Line, Combat, CAD)..."
+              autocomplete="off"
+            >
+          </div>
+
+          <div class="filter-chips" role="group" aria-label="Filter events by category" id="event-category-filters">
+            <button type="button" class="filter-btn is-active" data-category="All" aria-pressed="true">All</button>
+            <button type="button" class="filter-btn" data-category="Autonomous" aria-pressed="false">Autonomous</button>
+            <button type="button" class="filter-btn" data-category="Combat" aria-pressed="false">Combat</button>
+            <button type="button" class="filter-btn" data-category="Design" aria-pressed="false">Design</button>
+            <button type="button" class="filter-btn" data-category="RC & Aerial" aria-pressed="false">RC &amp; Aerial</button>
+            <button type="button" class="filter-btn" data-category="Coding" aria-pressed="false">Coding</button>
+          </div>
+        </div>
+
+        <p id="events-status" class="events-status" aria-live="polite">Showing 6 events</p>
+
+        <div id="events-grid" class="events-grid">
+          <!-- Populated dynamically by static/js/events.js -->
+        </div>
+
+        <div id="events-empty" class="events-empty" hidden>
+          <p>No events match your current search or category filter.</p>
+          <button type="button" id="reset-events-filter" class="btn btn-secondary">Reset Filters</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 3: SCHEDULE (#schedule) ==================== -->
+    <section id="schedule" class="section section-alt" aria-labelledby="schedule-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">Provisional Run Sheet</p>
+          <h2 id="schedule-heading" class="section-title">Fest Schedule</h2>
+          <p class="section-lead">
+            Exact slot timings and rooms marked <code>[TIME TBD]</code> will be locked once final registrations close.
+          </p>
+        </div>
+
+        <div class="schedule-tabs" role="tablist" aria-label="Schedule days">
+          <button
+            type="button"
+            class="tab-btn is-active"
+            role="tab"
+            id="tab-day-1"
+            aria-selected="true"
+            aria-controls="panel-day-1"
+            data-tab="day-1"
+          >
+            Day 1 — [DATE TBD]
+          </button>
+          <button
+            type="button"
+            class="tab-btn"
+            role="tab"
+            id="tab-day-2"
+            aria-selected="false"
+            aria-controls="panel-day-2"
+            data-tab="day-2"
+          >
+            Day 2 — [DATE TBD]
+          </button>
+        </div>
+
+        <div id="panel-day-1" class="schedule-panel" role="tabpanel" aria-labelledby="tab-day-1">
+          <div class="table-scroll">
+            <table class="schedule-table">
+              <thead>
+                <tr>
+                  <th scope="col">Time</th>
+                  <th scope="col">Event / Session</th>
+                  <th scope="col">Venue / Room</th>
+                  <th scope="col">Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="mono-cell">[TIME TBD] – [TIME TBD]</td>
+                  <td>Check-in, Bot Inspection &amp; Inauguration</td>
+                  <td>[MAIN AUDITORIUM TBD]</td>
+                  <td><span class="badge badge-tbd">Provisional</span></td>
+                </tr>
+                <tr>
+                  <td class="mono-cell">[TIME TBD] – [TIME TBD]</td>
+                  <td>[EVENT 1: LINE FOLLOWER — NAME TBD] (Qualifiers)</td>
+                  <td>[ARENA / LAB TBD]</td>
+                  <td><span class="badge badge-tbd">Provisional</span></td>
+                </tr>
+                <tr>
+                  <td class="mono-cell">[TIME TBD] – [TIME TBD]</td>
+                  <td>[EVENT 4: CAD &amp; BOT DESIGN — NAME TBD]</td>
+                  <td>[CAD LAB TBD]</td>
+                  <td><span class="badge badge-tbd">Provisional</span></td>
+                </tr>
+                <tr>
+                  <td class="mono-cell">[TIME TBD] – [TIME TBD]</td>
+                  <td>[EVENT 6: EMBEDDED SPRINT — NAME TBD]</td>
+                  <td>[ELECTRONICS LAB TBD]</td>
+                  <td><span class="badge badge-tbd">Provisional</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="panel-day-2" class="schedule-panel" role="tabpanel" aria-labelledby="tab-day-2" hidden>
+          <div class="table-scroll">
+            <table class="schedule-table">
+              <thead>
+                <tr>
+                  <th scope="col">Time</th>
+                  <th scope="col">Event / Session</th>
+                  <th scope="col">Venue / Room</th>
+                  <th scope="col">Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="mono-cell">[TIME TBD] – [TIME TBD]</td>
+                  <td>[EVENT 3: MAZE SOLVER — NAME TBD]</td>
+                  <td>[ARENA / LAB TBD]</td>
+                  <td><span class="badge badge-tbd">Provisional</span></td>
+                </tr>
+                <tr>
+                  <td class="mono-cell">[TIME TBD] – [TIME TBD]</td>
+                  <td>[EVENT 5: DRONE / RC TRACK — NAME TBD]</td>
+                  <td>[OUTDOOR GROUND TBD]</td>
+                  <td><span class="badge badge-tbd">Provisional</span></td>
+                </tr>
+                <tr>
+                  <td class="mono-cell">[TIME TBD] – [TIME TBD]</td>
+                  <td>[EVENT 2: ROBO WARS — NAME TBD] (Finals)</td>
+                  <td>[MAIN ARENA TBD]</td>
+                  <td><span class="badge badge-tbd">Provisional</span></td>
+                </tr>
+                <tr>
+                  <td class="mono-cell">[TIME TBD] – [TIME TBD]</td>
+                  <td>Valedictory &amp; Prize Distribution</td>
+                  <td>[MAIN AUDITORIUM TBD]</td>
+                  <td><span class="badge badge-tbd">Provisional</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 4: REGISTRATION (#register) ==================== -->
+    <section id="register" class="section" aria-labelledby="register-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">Join the Arena</p>
+          <h2 id="register-heading" class="section-title">Participant Registration</h2>
+          <p class="section-lead">
+            Select your event and submit your details. Team fields appear automatically when a team competition is selected.
+          </p>
+        </div>
+
+        <div class="register-card">
+          <form id="register-form" novalidate>
+            <div id="form-feedback" class="form-feedback" role="status" aria-live="polite" hidden></div>
+
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="reg-name">Full Name (Team Lead) <span class="req" aria-hidden="true">*</span></label>
+                <input type="text" id="reg-name" name="name" class="input-control" required maxlength="100" autocomplete="name" aria-describedby="err-name">
+                <p id="err-name" class="field-error" aria-live="polite"></p>
+              </div>
+
+              <div class="form-field">
+                <label for="reg-email">Email Address <span class="req" aria-hidden="true">*</span></label>
+                <input type="email" id="reg-email" name="email" class="input-control" required maxlength="150" autocomplete="email" aria-describedby="err-email">
+                <p id="err-email" class="field-error" aria-live="polite"></p>
+              </div>
+
+              <div class="form-field">
+                <label for="reg-phone">10-Digit Phone Number <span class="req" aria-hidden="true">*</span></label>
+                <input type="tel" id="reg-phone" name="phone" class="input-control" required maxlength="15" inputmode="numeric" placeholder="e.g., 9876543210" autocomplete="tel" aria-describedby="err-phone">
+                <p id="err-phone" class="field-error" aria-live="polite"></p>
+              </div>
+
+              <div class="form-field">
+                <label for="reg-college">College / Institution <span class="req" aria-hidden="true">*</span></label>
+                <input type="text" id="reg-college" name="college" class="input-control" required maxlength="150" autocomplete="organization" aria-describedby="err-college">
+                <p id="err-college" class="field-error" aria-live="polite"></p>
+              </div>
+
+              <div class="form-field">
+                <label for="reg-year">Academic Year <span class="req" aria-hidden="true">*</span></label>
+                <select id="reg-year" name="year" class="input-control" required aria-describedby="err-year">
+                  <option value="">Select year...</option>
+                  {% for yr in years %}
+                  <option value="{{ yr }}">{{ yr }}</option>
+                  {% endfor %}
+                </select>
+                <p id="err-year" class="field-error" aria-live="polite"></p>
+              </div>
+
+              <div class="form-field">
+                <label for="reg-event">Select Event <span class="req" aria-hidden="true">*</span></label>
+                <select id="reg-event" name="event" class="input-control" required aria-describedby="err-event">
+                  <option value="">Select an event...</option>
+                  <!-- Populated from EVENTS_DATA by static/js/register.js -->
+                </select>
+                <p id="err-event" class="field-error" aria-live="polite"></p>
+              </div>
+            </div>
+
+            <!-- Dynamic Team Details Panel (shown for team events) -->
+            <div id="team-section" class="team-section" hidden>
+              <div class="team-header">
+                <div>
+                  <h3 class="team-title">Team Details</h3>
+                  <p id="team-size-hint" class="team-hint">Add your teammate details below.</p>
+                </div>
+                <button type="button" id="add-member-btn" class="btn btn-secondary btn-sm">+ Add Teammate</button>
+              </div>
+
+              <div class="form-field">
+                <label for="reg-team-name">Team Name <span class="req" aria-hidden="true">*</span></label>
+                <input type="text" id="reg-team-name" name="team_name" class="input-control" maxlength="80" aria-describedby="err-team_name">
+                <p id="err-team_name" class="field-error" aria-live="polite"></p>
+              </div>
+
+              <div id="team-members-list" class="team-members-list">
+                <!-- Dynamic teammate rows inserted by static/js/register.js -->
+              </div>
+              <p id="err-team_members" class="field-error" aria-live="polite"></p>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" id="register-submit" class="btn btn-primary">Submit Registration</button>
+              <p class="form-note">Registration fee &amp; check-in instructions: [ORGANIZER TO CONFIRM]</p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 5: SPONSORS (#sponsors) ==================== -->
+    <section id="sponsors" class="section section-alt" aria-labelledby="sponsors-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">Partners &amp; Supporters</p>
+          <h2 id="sponsors-heading" class="section-title">Sponsors</h2>
+          <p class="section-lead">Official fest partners will be announced once agreements are finalized.</p>
+        </div>
+
+        <div class="sponsors-grid">
+          <div class="sponsor-tile">
+            <span class="sponsor-tier">Title Partner</span>
+            <p class="sponsor-name">[SPONSOR TO BE CONFIRMED]</p>
+          </div>
+          <div class="sponsor-tile">
+            <span class="sponsor-tier">Hardware Partner</span>
+            <p class="sponsor-name">[SPONSOR TO BE CONFIRMED]</p>
+          </div>
+          <div class="sponsor-tile">
+            <span class="sponsor-tier">Innovation Partner</span>
+            <p class="sponsor-name">[SPONSOR TO BE CONFIRMED]</p>
+          </div>
+          <div class="sponsor-tile">
+            <span class="sponsor-tier">Community Partner</span>
+            <p class="sponsor-name">[SPONSOR TO BE CONFIRMED]</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 6: FAQ (#faq) ==================== -->
+    <section id="faq" class="section" aria-labelledby="faq-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">Participant Guide</p>
+          <h2 id="faq-heading" class="section-title">Frequently Asked Questions</h2>
+          <p class="section-lead">Key details for teams and solo entrants. Unconfirmed items are marked clearly.</p>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item">
+            <h3 class="faq-question">
+              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-1" id="faq-btn-1">
+                <span>Who is eligible to participate in RoboFiesta?</span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+            </h3>
+            <div id="faq-panel-1" class="faq-panel" role="region" aria-labelledby="faq-btn-1" hidden>
+              <p>Open to undergraduate and postgraduate students with a valid college ID card. Inter-college teams and alumni rules: [ORGANIZER TO CONFIRM].</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <h3 class="faq-question">
+              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-2" id="faq-btn-2">
+                <span>How does team formation work? Can members be from different colleges?</span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+            </h3>
+            <div id="faq-panel-2" class="faq-panel" role="region" aria-labelledby="faq-btn-2" hidden>
+              <p>Team sizes vary by event (check each event card for limits). Cross-college team eligibility: [ORGANIZER TO CONFIRM].</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <h3 class="faq-question">
+              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-3" id="faq-btn-3">
+                <span>Are there registration fees or payment steps?</span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+            </h3>
+            <div id="faq-panel-3" class="faq-panel" role="region" aria-labelledby="faq-btn-3" hidden>
+              <p>Entry fee per team/participant and accepted payment modes (UPI / on-spot desk): [ORGANIZER TO CONFIRM].</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <h3 class="faq-question">
+              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-4" id="faq-btn-4">
+                <span>What should participants bring on fest day?</span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+            </h3>
+            <div id="faq-panel-4" class="faq-panel" role="region" aria-labelledby="faq-btn-4" hidden>
+              <p>Bring your valid college ID, registration confirmation ID, robot/hardware, spare batteries, chargers, and basic tools. Safety gear &amp; power socket specs: [ORGANIZER TO CONFIRM].</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <h3 class="faq-question">
+              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-5" id="faq-btn-5">
+                <span>Will participants receive certificates?</span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+            </h3>
+            <div id="faq-panel-5" class="faq-panel" role="region" aria-labelledby="faq-btn-5" hidden>
+              <p>Participation and merit certificate formats (digital vs. printed): [ORGANIZER TO CONFIRM].</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <h3 class="faq-question">
+              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-6" id="faq-btn-6">
+                <span>What is the registration deadline?</span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+            </h3>
+            <div id="faq-panel-6" class="faq-panel" role="region" aria-labelledby="faq-btn-6" hidden>
+              <p>Online registration cutoff date and on-spot registration availability: [ORGANIZER TO CONFIRM].</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <h3 class="faq-question">
+              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-7" id="faq-btn-7">
+                <span>How do we reach the campus venue?</span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+            </h3>
+            <div id="faq-panel-7" class="faq-panel" role="region" aria-labelledby="faq-btn-7" hidden>
+              <p>Campus address, nearest transit stop, and gate entry instructions: [ORGANIZER TO CONFIRM].</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== SECTION 7: CONTACT & FOOTER (#contact) ==================== -->
+  <footer id="contact" class="site-footer" aria-labelledby="contact-heading">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="contact-intro">
+          <div class="brand footer-brand">
+            <img src="{{ url_for('static', filename='images/robofiesta-emblem.svg') }}" alt="" width="34" height="34" class="brand-emblem">
+            <span class="brand-text">Robo<span class="brand-accent">Fiesta</span></span>
+          </div>
+          <h2 id="contact-heading" class="contact-title">Organizer Contact</h2>
+          <p class="contact-desc">Questions about bot specifications, travel, or sponsorship? Reach out to the fest desk.</p>
+        </div>
+
+        <dl class="contact-details">
+          <div class="contact-card">
+            <dt>Official Email</dt>
+            <dd>{{ config.official_email }}</dd>
+          </div>
+          <div class="contact-card">
+            <dt>Official Phone</dt>
+            <dd>{{ config.official_phone }}</dd>
+          </div>
+          <div class="contact-card">
+            <dt>Venue / Hall</dt>
+            <dd>{{ config.campus_address }}</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="footer-bottom">
+        <nav aria-label="Footer navigation">
+          <ul class="footer-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#events">Events</a></li>
+            <li><a href="#schedule">Schedule</a></li>
+            <li><a href="#register">Register</a></li>
+            <li><a href="#sponsors">Sponsors</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+        <p class="footer-copy">RoboFiesta Robotics Fest — Official Event Portal</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== ACCESSIBLE EVENT DETAIL MODAL ==================== -->
+  <div id="event-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-event-title" hidden>
+    <div class="modal-backdrop" data-modal-close></div>
+    <div class="modal-dialog" role="document">
+      <div class="modal-header">
+        <div>
+          <span id="modal-event-category" class="badge badge-category">Category</span>
+          <h2 id="modal-event-title" class="modal-title">[EVENT NAME]</h2>
+        </div>
+        <button type="button" id="modal-close-btn" class="modal-close" aria-label="Close event details">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <p id="modal-event-desc" class="modal-desc"></p>
+
+        <dl class="modal-specs">
+          <div class="spec-item">
+            <dt>Rules &amp; Format</dt>
+            <dd id="modal-event-rules"></dd>
+          </div>
+          <div class="spec-item">
+            <dt>Team Size</dt>
+            <dd id="modal-event-team"></dd>
+          </div>
+          <div class="spec-item">
+            <dt>Prize Pool</dt>
+            <dd id="modal-event-prize"></dd>
+          </div>
+          <div class="spec-item">
+            <dt>Coordinator Contact</dt>
+            <dd id="modal-event-contact"></dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" id="modal-register-btn" class="btn btn-primary">Register for this Event</button>
+        <button type="button" class="btn btn-secondary" data-modal-close>Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Single config payload from server -->
+  <script id="fest-config" type="application/json">{{ config | tojson }}</script>
+
+  <!-- Section-specific JS modules -->
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/events.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/register.js') }}"></script>
+</body>
+</html>

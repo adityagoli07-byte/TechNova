@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # RoboFiesta — Robotics Festival & College Hackathon
 
 Official frontend web project for **RoboFiesta**, a college robotics festival and hackathon.
@@ -38,3 +39,6 @@ RoboFiesta/
 ## Getting Started
 
 Open `index.html` directly in a browser or serve the project directory with a local static server (e.g., VS Code Live Server).
+=======
+# TechNova
+>>>>>>> dd7f71a623145bb7b4700f285c7dffa5fc986a2e
