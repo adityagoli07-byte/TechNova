@@ -218,7 +218,7 @@ function initHeroCountdown() {
         messageEl.classList.remove("d-none");
       }
       if (timerId !== null) {
-        window.clearInterval(timerId);
+        window.clearTimeout(timerId);
         timerId = null;
       }
       return;
@@ -234,12 +234,13 @@ function initHeroCountdown() {
     hoursEl.textContent = pad(hours);
     minutesEl.textContent = pad(minutes);
     secondsEl.textContent = pad(seconds);
+
+    // Align next tick just past the next whole-second boundary to prevent timer drift
+    const msToNextSecond = (remaining % 1000) || 1000;
+    timerId = window.setTimeout(renderTick, msToNextSecond + 20);
   };
 
   renderTick();
-  if (targetMs > Date.now()) {
-    timerId = window.setInterval(renderTick, 1000);
-  }
 }
 
 /**
@@ -618,6 +619,54 @@ const RF_EVENT_TEAM_LIMITS = {
 };
 
 /**
+ * Updates validation classes, ARIA error state, and error message text for a field.
+ */
+function setFormFieldState(input, errorElId, errorMsg) {
+  const errorEl = document.getElementById(errorElId);
+  if (!input) return true;
+
+  if (errorMsg) {
+    input.classList.add("is-invalid");
+    input.classList.remove("is-valid");
+    input.setAttribute("aria-invalid", "true");
+    if (errorEl) errorEl.textContent = errorMsg;
+    return false;
+  }
+
+  input.classList.remove("is-invalid");
+  input.classList.add("is-valid");
+  input.setAttribute("aria-invalid", "false");
+  if (errorEl) errorEl.textContent = "";
+  return true;
+}
+
+/**
+ * Toggles button disabled state and spinner visibility during form submission.
+ */
+function setFormSubmittingState(submitBtn, submitting) {
+  if (!submitBtn) return;
+  submitBtn.disabled = submitting;
+  const submitLabel = submitBtn.querySelector(".rf-submit-label");
+  const submitSpinner = submitBtn.querySelector(".rf-submit-spinner");
+  if (submitLabel) submitLabel.classList.toggle("d-none", submitting);
+  if (submitSpinner) submitSpinner.classList.toggle("d-none", !submitting);
+}
+
+/**
+ * Clears validation styling, ARIA invalid flags, and error text across validators.
+ */
+function resetFormValidation(alertEl, validators) {
+  if (alertEl) alertEl.classList.add("d-none");
+  validators.forEach(({ el, errId }) => {
+    if (!el) return;
+    el.classList.remove("is-invalid", "is-valid");
+    el.removeAttribute("aria-invalid");
+    const errEl = document.getElementById(errId);
+    if (errEl) errEl.textContent = "";
+  });
+}
+
+/**
  * Pre-selects the matching event in the registration dropdown when clicking
  * "Register Now" inside an Event Details modal, and powers full validation
  * and confirmation state on the registration form.
@@ -640,8 +689,6 @@ function initRegistrationForm() {
   const formAlertEl = document.getElementById("rfFormAlert");
   const formAlertTextEl = document.getElementById("rfFormAlertText");
   const submitBtn = document.getElementById("rfRegisterSubmit");
-  const submitLabel = submitBtn ? submitBtn.querySelector(".rf-submit-label") : null;
-  const submitSpinner = submitBtn ? submitBtn.querySelector(".rf-submit-spinner") : null;
 
   const successPanel = document.getElementById("rfRegisterSuccess");
   const successSummaryEl = document.getElementById("rfSuccessSummary");
@@ -666,25 +713,6 @@ function initRegistrationForm() {
   let isSubmitting = false;
   let hasAttemptedSubmit = false;
 
-  const setFieldState = (input, errorElId, errorMsg) => {
-    const errorEl = document.getElementById(errorElId);
-    if (!input) return true;
-
-    if (errorMsg) {
-      input.classList.add("is-invalid");
-      input.classList.remove("is-valid");
-      input.setAttribute("aria-invalid", "true");
-      if (errorEl) errorEl.textContent = errorMsg;
-      return false;
-    }
-
-    input.classList.remove("is-invalid");
-    input.classList.add("is-valid");
-    input.setAttribute("aria-invalid", "false");
-    if (errorEl) errorEl.textContent = "";
-    return true;
-  };
-
   const updateTeamSizeConstraint = () => {
     if (!eventSelectEl || !teamSizeEl || !teamLimitHintEl) return;
     const selectedKey = eventSelectEl.value;
@@ -706,25 +734,25 @@ function initRegistrationForm() {
   const validateTeamSize = () => {
     const rawValue = teamSizeEl ? teamSizeEl.value.trim() : "";
     if (!rawValue) {
-      return setFieldState(teamSizeEl, "rfTeamSizeError", "Please enter the number of team members.");
+      return setFormFieldState(teamSizeEl, "rfTeamSizeError", "Please enter the number of team members.");
     }
 
     const numericValue = Number(rawValue);
     if (!Number.isInteger(numericValue) || numericValue < 1) {
-      return setFieldState(teamSizeEl, "rfTeamSizeError", "Team size must be a whole number of at least 1.");
+      return setFormFieldState(teamSizeEl, "rfTeamSizeError", "Team size must be a whole number of at least 1.");
     }
 
     const selectedKey = eventSelectEl ? eventSelectEl.value : "";
     const limit = RF_EVENT_TEAM_LIMITS[selectedKey];
     if (limit && (numericValue < limit.min || numericValue > limit.max)) {
-      return setFieldState(
+      return setFormFieldState(
         teamSizeEl,
         "rfTeamSizeError",
         `${limit.label} allows between ${limit.min} and ${limit.max} team members.`
       );
     }
 
-    return setFieldState(teamSizeEl, "rfTeamSizeError", "");
+    return setFormFieldState(teamSizeEl, "rfTeamSizeError", "");
   };
 
   const validators = [
@@ -733,9 +761,9 @@ function initRegistrationForm() {
       errId: "rfFullNameError",
       validate: () => {
         const val = fullNameEl.value.trim();
-        if (!val) return setFieldState(fullNameEl, "rfFullNameError", "Full name is required.");
-        if (val.length < 2) return setFieldState(fullNameEl, "rfFullNameError", "Please enter at least 2 characters.");
-        return setFieldState(fullNameEl, "rfFullNameError", "");
+        if (!val) return setFormFieldState(fullNameEl, "rfFullNameError", "Full name is required.");
+        if (val.length < 2) return setFormFieldState(fullNameEl, "rfFullNameError", "Please enter at least 2 characters.");
+        return setFormFieldState(fullNameEl, "rfFullNameError", "");
       },
     },
     {
@@ -744,11 +772,11 @@ function initRegistrationForm() {
       validate: () => {
         const val = emailEl.value.trim();
         const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-        if (!val) return setFieldState(emailEl, "rfEmailError", "Email address is required.");
+        if (!val) return setFormFieldState(emailEl, "rfEmailError", "Email address is required.");
         if (!emailRegex.test(val)) {
-          return setFieldState(emailEl, "rfEmailError", "Please enter a valid email address (e.g. name@college.edu).");
+          return setFormFieldState(emailEl, "rfEmailError", "Please enter a valid email address (e.g. name@college.edu).");
         }
-        return setFieldState(emailEl, "rfEmailError", "");
+        return setFormFieldState(emailEl, "rfEmailError", "");
       },
     },
     {
@@ -757,11 +785,11 @@ function initRegistrationForm() {
       validate: () => {
         const val = phoneEl.value.trim();
         const digitsOnly = val.replace(/[\s\-()+]/g, "");
-        if (!val) return setFieldState(phoneEl, "rfPhoneError", "Phone number is required.");
+        if (!val) return setFormFieldState(phoneEl, "rfPhoneError", "Phone number is required.");
         if (!/^\d{10,15}$/.test(digitsOnly)) {
-          return setFieldState(phoneEl, "rfPhoneError", "Enter a valid phone number (10 to 15 digits).");
+          return setFormFieldState(phoneEl, "rfPhoneError", "Enter a valid phone number (10 to 15 digits).");
         }
-        return setFieldState(phoneEl, "rfPhoneError", "");
+        return setFormFieldState(phoneEl, "rfPhoneError", "");
       },
     },
     {
@@ -769,8 +797,8 @@ function initRegistrationForm() {
       errId: "rfCollegeError",
       validate: () => {
         const val = collegeEl.value.trim();
-        if (!val) return setFieldState(collegeEl, "rfCollegeError", "College name is required.");
-        return setFieldState(collegeEl, "rfCollegeError", "");
+        if (!val) return setFormFieldState(collegeEl, "rfCollegeError", "College name is required.");
+        return setFormFieldState(collegeEl, "rfCollegeError", "");
       },
     },
     {
@@ -778,16 +806,16 @@ function initRegistrationForm() {
       errId: "rfDepartmentError",
       validate: () => {
         const val = deptEl.value.trim();
-        if (!val) return setFieldState(deptEl, "rfDepartmentError", "Department / branch is required.");
-        return setFieldState(deptEl, "rfDepartmentError", "");
+        if (!val) return setFormFieldState(deptEl, "rfDepartmentError", "Department / branch is required.");
+        return setFormFieldState(deptEl, "rfDepartmentError", "");
       },
     },
     {
       el: yearEl,
       errId: "rfYearError",
       validate: () => {
-        if (!yearEl.value) return setFieldState(yearEl, "rfYearError", "Please select your year of study.");
-        return setFieldState(yearEl, "rfYearError", "");
+        if (!yearEl.value) return setFormFieldState(yearEl, "rfYearError", "Please select your year of study.");
+        return setFormFieldState(yearEl, "rfYearError", "");
       },
     },
     {
@@ -795,8 +823,8 @@ function initRegistrationForm() {
       errId: "rfTeamNameError",
       validate: () => {
         const val = teamNameEl.value.trim();
-        if (!val) return setFieldState(teamNameEl, "rfTeamNameError", "Team name is required.");
-        return setFieldState(teamNameEl, "rfTeamNameError", "");
+        if (!val) return setFormFieldState(teamNameEl, "rfTeamNameError", "Team name is required.");
+        return setFormFieldState(teamNameEl, "rfTeamNameError", "");
       },
     },
     {
@@ -804,9 +832,9 @@ function initRegistrationForm() {
       errId: "rfEventSelectError",
       validate: () => {
         if (!eventSelectEl.value) {
-          return setFieldState(eventSelectEl, "rfEventSelectError", "Please select an event.");
+          return setFormFieldState(eventSelectEl, "rfEventSelectError", "Please select an event.");
         }
-        return setFieldState(eventSelectEl, "rfEventSelectError", "");
+        return setFormFieldState(eventSelectEl, "rfEventSelectError", "");
       },
     },
     {
@@ -830,26 +858,6 @@ function initRegistrationForm() {
       if (hasAttemptedSubmit) validate();
     });
   });
-
-  const setSubmittingState = (submitting) => {
-    isSubmitting = submitting;
-    if (submitBtn) submitBtn.disabled = submitting;
-    if (submitLabel) submitLabel.classList.toggle("d-none", submitting);
-    if (submitSpinner) submitSpinner.classList.toggle("d-none", !submitting);
-  };
-
-  const resetValidationStyles = () => {
-    hasAttemptedSubmit = false;
-    if (formAlertEl) formAlertEl.classList.add("d-none");
-    validators.forEach(({ el, errId }) => {
-      if (!el) return;
-      el.classList.remove("is-invalid", "is-valid");
-      el.removeAttribute("aria-invalid");
-      const errEl = document.getElementById(errId);
-      if (errEl) errEl.textContent = "";
-    });
-    updateTeamSizeConstraint();
-  };
 
   form.addEventListener("submit", (event) => {
     event.preventDefault();
@@ -886,13 +894,17 @@ function initRegistrationForm() {
       (RF_EVENT_TEAM_LIMITS[selectedEventKey] && RF_EVENT_TEAM_LIMITS[selectedEventKey].label) ||
       "RoboFiesta";
 
-    setSubmittingState(true);
+    isSubmitting = true;
+    setFormSubmittingState(submitBtn, true);
 
     // Simulated async handoff (swap with fetch('/api/register', ...) when backend is ready)
     window.setTimeout(() => {
-      setSubmittingState(false);
+      isSubmitting = false;
+      setFormSubmittingState(submitBtn, false);
       form.reset();
-      resetValidationStyles();
+      hasAttemptedSubmit = false;
+      resetFormValidation(formAlertEl, validators);
+      updateTeamSizeConstraint();
       form.classList.add("d-none");
 
       if (successSummaryEl) {
@@ -961,8 +973,6 @@ function initContactForm() {
   const alertEl = document.getElementById("rfContactAlert");
   const alertTextEl = document.getElementById("rfContactAlertText");
   const submitBtn = document.getElementById("rfContactSubmit");
-  const submitLabel = submitBtn ? submitBtn.querySelector(".rf-submit-label") : null;
-  const submitSpinner = submitBtn ? submitBtn.querySelector(".rf-submit-spinner") : null;
 
   const successPanel = document.getElementById("rfContactSuccess");
   const successSummaryEl = document.getElementById("rfContactSuccessSummary");
@@ -971,34 +981,15 @@ function initContactForm() {
   let isSubmitting = false;
   let hasAttempted = false;
 
-  const setFieldState = (input, errorId, msg) => {
-    const errorEl = document.getElementById(errorId);
-    if (!input) return true;
-
-    if (msg) {
-      input.classList.add("is-invalid");
-      input.classList.remove("is-valid");
-      input.setAttribute("aria-invalid", "true");
-      if (errorEl) errorEl.textContent = msg;
-      return false;
-    }
-
-    input.classList.remove("is-invalid");
-    input.classList.add("is-valid");
-    input.setAttribute("aria-invalid", "false");
-    if (errorEl) errorEl.textContent = "";
-    return true;
-  };
-
   const validators = [
     {
       el: nameEl,
       errId: "rfContactNameError",
       validate: () => {
         const val = nameEl.value.trim();
-        if (!val) return setFieldState(nameEl, "rfContactNameError", "Please enter your name.");
-        if (val.length < 2) return setFieldState(nameEl, "rfContactNameError", "Name must be at least 2 characters.");
-        return setFieldState(nameEl, "rfContactNameError", "");
+        if (!val) return setFormFieldState(nameEl, "rfContactNameError", "Please enter your name.");
+        if (val.length < 2) return setFormFieldState(nameEl, "rfContactNameError", "Name must be at least 2 characters.");
+        return setFormFieldState(nameEl, "rfContactNameError", "");
       },
     },
     {
@@ -1006,11 +997,11 @@ function initContactForm() {
       errId: "rfContactEmailError",
       validate: () => {
         const val = emailEl.value.trim();
-        if (!val) return setFieldState(emailEl, "rfContactEmailError", "Please enter your email address.");
+        if (!val) return setFormFieldState(emailEl, "rfContactEmailError", "Please enter your email address.");
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val)) {
-          return setFieldState(emailEl, "rfContactEmailError", "Please enter a valid email address.");
+          return setFormFieldState(emailEl, "rfContactEmailError", "Please enter a valid email address.");
         }
-        return setFieldState(emailEl, "rfContactEmailError", "");
+        return setFormFieldState(emailEl, "rfContactEmailError", "");
       },
     },
     {
@@ -1018,8 +1009,8 @@ function initContactForm() {
       errId: "rfContactSubjectError",
       validate: () => {
         const val = subjectEl.value.trim();
-        if (!val) return setFieldState(subjectEl, "rfContactSubjectError", "Please enter a subject.");
-        return setFieldState(subjectEl, "rfContactSubjectError", "");
+        if (!val) return setFormFieldState(subjectEl, "rfContactSubjectError", "Please enter a subject.");
+        return setFormFieldState(subjectEl, "rfContactSubjectError", "");
       },
     },
     {
@@ -1027,11 +1018,11 @@ function initContactForm() {
       errId: "rfContactMessageError",
       validate: () => {
         const val = messageEl.value.trim();
-        if (!val) return setFieldState(messageEl, "rfContactMessageError", "Please enter your message.");
+        if (!val) return setFormFieldState(messageEl, "rfContactMessageError", "Please enter your message.");
         if (val.length < 10) {
-          return setFieldState(messageEl, "rfContactMessageError", "Message should be at least 10 characters.");
+          return setFormFieldState(messageEl, "rfContactMessageError", "Message should be at least 10 characters.");
         }
-        return setFieldState(messageEl, "rfContactMessageError", "");
+        return setFormFieldState(messageEl, "rfContactMessageError", "");
       },
     },
   ];
@@ -1042,25 +1033,6 @@ function initContactForm() {
       if (hasAttempted) validate();
     });
   });
-
-  const setSubmittingState = (submitting) => {
-    isSubmitting = submitting;
-    if (submitBtn) submitBtn.disabled = submitting;
-    if (submitLabel) submitLabel.classList.toggle("d-none", submitting);
-    if (submitSpinner) submitSpinner.classList.toggle("d-none", !submitting);
-  };
-
-  const resetValidation = () => {
-    hasAttempted = false;
-    if (alertEl) alertEl.classList.add("d-none");
-    validators.forEach(({ el, errId }) => {
-      if (!el) return;
-      el.classList.remove("is-invalid", "is-valid");
-      el.removeAttribute("aria-invalid");
-      const errEl = document.getElementById(errId);
-      if (errEl) errEl.textContent = "";
-    });
-  };
 
   form.addEventListener("submit", (event) => {
     event.preventDefault();
@@ -1093,12 +1065,15 @@ function initContactForm() {
     const senderName = nameEl ? nameEl.value.trim() : "Participant";
     const subjectText = subjectEl ? subjectEl.value.trim() : "General Inquiry";
 
-    setSubmittingState(true);
+    isSubmitting = true;
+    setFormSubmittingState(submitBtn, true);
 
     window.setTimeout(() => {
-      setSubmittingState(false);
+      isSubmitting = false;
+      setFormSubmittingState(submitBtn, false);
       form.reset();
-      resetValidation();
+      hasAttempted = false;
+      resetFormValidation(alertEl, validators);
       form.classList.add("d-none");
 
       if (successSummaryEl) {
